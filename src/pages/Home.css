@@ -888,7 +888,7 @@
 
 /* The title, the selected number and the card take the selected question's colour. The card is
    the same in both themes; on the light page the title and number use a darker Ember and Blaze
-   (700) to reach 3:1, and the number on Afterglow is a shade lighter (500). */
+   (700) to reach 3:1. On the dark page the number on Afterglow is a shade lighter (500). */
 .home-faq[data-tone='inferno'] {
   --faq-card-bg: var(--color-inferno-600);
   --faq-card-ink: var(--color-cinder-600);
@@ -914,7 +914,7 @@
   --faq-card-bg: var(--color-afterglow-600);
   --faq-card-ink: var(--color-kindling-100);
   --faq-accent: var(--color-afterglow-600);
-  --faq-number: var(--color-afterglow-500);
+  --faq-number: var(--faq-accent);
 }
 
 /* The dark page has room for the bright 600s. */
@@ -924,6 +924,11 @@
 
 [data-theme='dark'] .home-faq[data-tone='blaze'] {
   --faq-accent: var(--color-blaze-600);
+}
+
+/* A shade lighter for the small number: Afterglow 600 is only 3.64 on Cinder. */
+[data-theme='dark'] .home-faq[data-tone='afterglow'] {
+  --faq-number: var(--color-afterglow-500);
 }
 
 /* Every answer in one grid cell: the cell is as tall as the longest, at any width or text
