@@ -370,7 +370,7 @@ function FaqTeaser() {
   }
 
   return (
-    <section className="home-faq" aria-labelledby="home-faq-title">
+    <section className="home-faq" data-tone={tone} aria-labelledby="home-faq-title">
       <div className="home-faq__list-col">
         <h2 id="home-faq-title" className="home-faq__title">
           Questions?
@@ -407,7 +407,6 @@ function FaqTeaser() {
         ref={cardRef}
         id="home-faq-card"
         className="home-faq__card"
-        data-tone={tone}
         role="tabpanel"
         aria-labelledby={`home-faq-tab-${selected}`}
       >
