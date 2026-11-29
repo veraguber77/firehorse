@@ -61,8 +61,8 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/timeline` Winners body, 85% cream on Afterglow | Both | 4.33 | 90% is 4.65 |
 | `/timeline` inactive steps, 55% cream on Afterglow | Both | 2.73 | 65% is 3.21 |
 | Inactive chips at 390, 55% Cinder | Light | 4.38 `/timeline`, 4.45 `/faq` | 60% (5.19 on Kindling 300) |
-| `/` FAQ "Questions?" title and selected number, in the selected question's colour | Light | Title in the 600s: Inferno 3.08, Afterglow 4.98 pass; Ember 2.01, Blaze 2.40 fail (kept on request, Nov 29). Selected number: Ember 700 3.09, Blaze 700 3.63 (fixed, please check), Inferno 3.08, Afterglow 4.98 | Title: Ember 700 is 3.09, Blaze 700 3.63 |
-| `/` FAQ title and selected number, as above | Dark | Pass: Inferno 5.89, Ember 9.03, Blaze 7.58, Afterglow title 3.64, number on Afterglow 500 5.37 | — |
+| `/` FAQ "Questions?" title, in the selected question's colour (Nov 29) | Light | Inferno 3.08, Afterglow 4.98 pass; Ember 2.01, Blaze 2.40 fail (large text, needs 3; kept on request) | Ember 700 is 3.09, Blaze 700 3.63 |
+| `/` FAQ "Questions?" title, as above | Dark | Pass: Inferno 5.89, Ember 9.03, Blaze 7.58, Afterglow 3.64 | — |
 | `/` FAQ answer card (Nov 29): Cinder on Inferno 5.89, Ember 9.03, Blaze 7.58; Kindling 100 on Afterglow 5.32 | Both | Pass | — |
 | Wheel labels #8a8a93 at 390 (15px) | Light | 3.34 (passes at 1280; Dark is 5.88) | Cinder 400 is 5.20 |
 

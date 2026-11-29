@@ -783,7 +783,7 @@
   font-weight: 900;
   line-height: 0.8333;
   text-transform: uppercase;
-  color: var(--faq-accent);
+  color: var(--faq-card-bg);
   transition: color 0.3s ease;
 }
 
@@ -848,7 +848,6 @@
   padding-right: 0.25em;
   white-space: nowrap;
   font-size: var(--fs-h4);
-  transition: color 0.3s ease;
   line-height: 0.78;
   letter-spacing: -0.06em;
 }
@@ -862,9 +861,6 @@
   letter-spacing: -0.06em;
 }
 
-.home-faq__question[aria-selected='true'] .home-faq__number {
-  color: var(--faq-number);
-}
 
 .home-faq__all {
   margin-top: var(--spacing-32);
@@ -886,46 +882,25 @@
     color 0.3s ease;
 }
 
-/* The title, the selected number and the card take the selected question's colour. The card is
-   the same in both themes; on the light page the small number on Ember and Blaze is a shade
-   darker (700) to reach 3:1. On the dark page the number on Afterglow is a shade lighter (500). */
+/* The title and the card take the selected question's colour (the same in both themes). */
 .home-faq[data-tone='inferno'] {
   --faq-card-bg: var(--color-inferno-600);
   --faq-card-ink: var(--color-cinder-600);
-  --faq-accent: var(--color-inferno-600);
-  --faq-number: var(--faq-accent);
 }
 
 .home-faq[data-tone='ember'] {
   --faq-card-bg: var(--color-ember-600);
   --faq-card-ink: var(--color-cinder-600);
-  --faq-accent: var(--color-ember-600);
-  --faq-number: var(--color-ember-700);
 }
 
 .home-faq[data-tone='blaze'] {
   --faq-card-bg: var(--color-blaze-600);
   --faq-card-ink: var(--color-cinder-600);
-  --faq-accent: var(--color-blaze-600);
-  --faq-number: var(--color-blaze-700);
 }
 
 .home-faq[data-tone='afterglow'] {
   --faq-card-bg: var(--color-afterglow-600);
   --faq-card-ink: var(--color-kindling-100);
-  --faq-accent: var(--color-afterglow-600);
-  --faq-number: var(--faq-accent);
-}
-
-/* The dark page has room for the bright 600s. */
-[data-theme='dark'] .home-faq[data-tone='ember'],
-[data-theme='dark'] .home-faq[data-tone='blaze'] {
-  --faq-number: var(--faq-accent);
-}
-
-/* A shade lighter for the small number: Afterglow 600 is only 3.64 on Cinder. */
-[data-theme='dark'] .home-faq[data-tone='afterglow'] {
-  --faq-number: var(--color-afterglow-500);
 }
 
 /* Every answer in one grid cell: the cell is as tall as the longest, at any width or text
@@ -956,7 +931,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-faq__title,
-  .home-faq__number,
   .home-faq__question,
   .home-faq__card,
   .home-faq__slide,
