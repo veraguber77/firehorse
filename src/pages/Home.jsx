@@ -1,9 +1,11 @@
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
 import { categories, categoryVars, getCategory } from '../categories.js'
 import { stages as milestones } from '../timeline.js'
+import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
 import gradientHeroLeft from '../assets/home/gradient-hero-left.webp'
 import gradientIntro from '../assets/home/gradient-intro.webp'
@@ -38,13 +40,10 @@ const yearBars = [
   { year: '2086', label: 'Too Late', tone: 'future' },
 ]
 
-const questions = [
-  'Who can enter?',
-  'Is AI allowed?',
-  'When do submissions open and close?',
-  'How many categories can I enter?',
-  'Is there an entry fee?',
-]
+// Answer card colours, in order; a sixth question would start again at red.
+const FAQ_CARD_TONES = ['inferno', 'ember', 'blaze', 'afterglow']
+
+const twoDigits = (index) => String(index + 1).padStart(2, '0')
 
 /** Homepage — Figma "Homepage" (light 262:4137, dark 322:9254). */
 export default function Home() {
@@ -329,41 +328,115 @@ export default function Home() {
         <p className="home-beat__text">Let your flame run wild.</p>
       </section>
 
-      {/* FAQ teaser */}
-      <section className="home-faq" aria-labelledby="home-faq-title">
-        <div className="home-faq__list-col">
-          <h2 id="home-faq-title" className="home-faq__title">
-            Questions?
-          </h2>
-          {/* Static: question 1 shown as selected, as in Figma. */}
-          <ol className="home-faq__list">
-            {questions.map((question, index) => (
-              <li key={question} className="home-faq__question" data-selected={index === 0}>
-                <span className="home-faq__number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="home-faq__question-text">{question}</span>
-              </li>
-            ))}
-          </ol>
-          <Button color="red" className="home-faq__all btn-dark-cream" to="/faq">
-            See all questions
+      <FaqTeaser />
+    </div>
+  )
+}
+
+/**
+ * FAQ teaser: the questions are tabs, the answer card is their panel (manual activation:
+ * arrows move focus, Enter or Space selects, as on the category wheel).
+ */
+function FaqTeaser() {
+  const [selected, setSelected] = useState(0)
+  const tabRefs = useRef([])
+  const cardRef = useRef(null)
+  const active = homeFaqItems[selected]
+  const tone = FAQ_CARD_TONES[selected % FAQ_CARD_TONES.length]
+
+  const select = (index, event) => {
+    setSelected(index)
+    // Stacked layout, tapped or clicked (not a key press): bring the card into view if it's
+    // off-screen, so the answer isn't hidden below the list.
+    const card = cardRef.current
+    if (!card || event.detail === 0 || !window.matchMedia('(width < 1024px)').matches) return
+    const { top, bottom } = card.getBoundingClientRect()
+    if (top >= 0 && bottom <= window.innerHeight) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    card.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'instant' : 'smooth' })
+  }
+
+  const onKeyDown = (event, index) => {
+    const last = homeFaqItems.length - 1
+    const next = {
+      ArrowDown: index === last ? 0 : index + 1,
+      ArrowUp: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key]
+    if (next === undefined) return
+    event.preventDefault()
+    tabRefs.current[next]?.focus()
+  }
+
+  return (
+    <section className="home-faq" aria-labelledby="home-faq-title">
+      <div className="home-faq__list-col">
+        <h2 id="home-faq-title" className="home-faq__title">
+          Questions?
+        </h2>
+        <ol className="home-faq__list" role="tablist" aria-orientation="vertical" aria-labelledby="home-faq-title">
+          {homeFaqItems.map((item, index) => (
+            <li key={item.question} className="home-faq__item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id={`home-faq-tab-${index}`}
+                ref={(node) => {
+                  tabRefs.current[index] = node
+                }}
+                className="home-faq__question"
+                aria-selected={index === selected}
+                aria-controls="home-faq-card"
+                tabIndex={index === selected ? 0 : -1}
+                onClick={(event) => select(index, event)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+              >
+                <span className="home-faq__number">{twoDigits(index)}</span>
+                <span className="home-faq__question-text">{item.question}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <Button color="red" className="home-faq__all btn-dark-cream" to="/faq">
+          See all questions
+        </Button>
+      </div>
+
+      <div
+        ref={cardRef}
+        id="home-faq-card"
+        className="home-faq__card"
+        data-tone={tone}
+        role="tabpanel"
+        aria-labelledby={`home-faq-tab-${selected}`}
+      >
+        {/* Every answer sits in the same grid cell, so the card is as tall as the longest one
+            and doesn't jump; only the selected one shows. Screen readers get the live copy.
+            TODO(motion): swap the CSS crossfade for a GSAP one. */}
+        <div className="home-faq__stack" aria-hidden="true">
+          {homeFaqItems.map((item, index) => (
+            <div key={item.question} className="home-faq__slide" data-active={index === selected}>
+              <p className="home-faq__card-number">{twoDigits(index)}</p>
+              <div className="home-faq__answer">
+                <p className="home-faq__answer-question">{item.question}</p>
+                <p className="home-faq__answer-text">{item.shortAnswer}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="visually-hidden" aria-live="polite">
+          <h3>{active.question}</h3>
+          <p>{active.shortAnswer}</p>
+        </div>
+        <div className="home-faq__card-footer">
+          <p className="home-faq__card-prompt">Still wondering?</p>
+          {/* TODO(ai-assistant): opens the Ask Firehorse AI assistant. Goes to the FAQ page for now. */}
+          <Button color="cinder" to="/faq">
+            Ask Firehorse
           </Button>
         </div>
-
-        <div className="home-faq__card">
-          <p className="home-faq__card-number" aria-hidden="true">
-            01
-          </p>
-          <div className="home-faq__answer">
-            <h3 className="home-faq__answer-question">Who can enter?</h3>
-            <p className="home-faq__answer-text">The competition is open to designers worldwide.</p>
-          </div>
-          <div className="home-faq__card-footer">
-            <p className="home-faq__card-prompt">Still wondering?</p>
-            {/* TODO(ai-assistant): opens the Ask Firehorse AI assistant. */}
-            <Button color="cinder">Ask Firehorse</Button>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }

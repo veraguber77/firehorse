@@ -30,9 +30,11 @@ November 25, 2026. Production build of this branch (started from commit 1621a5b)
 | Focus ring 3:1 on the colour bands | Fixed. Buttons were 1.0 to 2.5 on Inferno, Ember, Blaze, Afterglow; now in the band's ink. ALL's ring moved onto its disc |
 | Wheel: radio group, arrow keys, Home/End, Enter/Space, live readout | Pass (arrows move focus, Enter or Space selects) |
 | Drawer: focus, Esc, return of focus, name | Pass |
+| Home FAQ teaser (Nov 29): tablist, arrows Up/Down (and Home/End) move focus, Enter or Space selects, answer card live | Pass in Chrome: 1280, 1024, 768, 390, both themes, all five questions; card height never changes; on phones a tap scrolls the card into view |
 | Reduced motion | Pass by reading the CSS and JS: every transition has a rule for it |
 | 200% browser zoom (1280) | Pass: no sideways scroll, no text past the edge |
 | Text-only 200% at 1280 | Fixed (Nov 27): long words break, nowrap labels and buttons wrap when they don't fit. The big years in the Home bars are sized to their bar (container units), and each label under a bar now says its year too |
+| Text-only 200%, home FAQ teaser (Nov 29) | Fixed: the list numbers broke into "0 / 1" and ran into the next row; they now grow. The card's number and answer stay inside the card at 1280 and 390. A long word in the answer can break mid-word (the site-wide rule) |
 | Text-only 200% at 390 | Fixed (Nov 27): no sideways scroll on any page, no text cut off. Simulated in Chrome (every font size doubled); real Firefox and Safari text zoom not run. At normal size, every page and width is pixel-identical apart from a 0.02px rounding change in the reel |
 | Screen readers, real iOS Safari, real Android | Not run |
 
@@ -52,13 +54,14 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/` "Your turn." and 2086 on Blaze | Both | 2.56 | Cinder text is 7.58 |
 | `/` statement text, neutral-300 on Afterglow | Light | 3.40 | Kindling 100 is 5.32 |
 | `/` grey labels "Open categories", "Timeline — step 1 of 4" (neutral-500) | Light | 3.66 | neutral-600 is 7.72 |
-| `/` grey questions, 17px at 390 | Light | 3.66 (passes at 1280, where it's large) | neutral-600 |
+| `/` FAQ teaser inactive questions, now 55% Cinder (was grey neutral-500, 3.66), 17px below about 930px | Light | 4.38 (passes at 1024 and up, where it's large; Dark is 6.08) | 60% (5.19), as for the chips below |
 | `/faq` "Firehorse", 12px Inferno | Light | 3.29 | Inferno 700 is 4.89 |
 | Footer copyright, 12px neutral-500 | Light | 3.91 | neutral-600 is 8.24 |
 | Footer column titles, 17px Inferno at 390 | Light | 3.29 (passes at 1280, where it's large) | Inferno 700 |
 | `/timeline` Winners body, 85% cream on Afterglow | Both | 4.33 | 90% is 4.65 |
 | `/timeline` inactive steps, 55% cream on Afterglow | Both | 2.73 | 65% is 3.21 |
 | Inactive chips at 390, 55% Cinder | Light | 4.38 `/timeline`, 4.45 `/faq` | 60% (5.19 on Kindling 300) |
+| `/` FAQ answer card (Nov 29): Cinder on Inferno 5.89, Ember 9.03, Blaze 7.58; Kindling 100 on Afterglow 5.32 | Both | Pass | — |
 | Wheel labels #8a8a93 at 390 (15px) | Light | 3.34 (passes at 1280; Dark is 5.88) | Cinder 400 is 5.20 |
 
 ## Performance
@@ -101,4 +104,4 @@ Fixed (added): title, description, Open Graph and Twitter tags per page (written
 
 **Placeholder links:** `#submit` (nav, home hero, footer, brief bands, Timeline), `#create-account` (Timeline), `#prizes`, `#judges`, `#about`, `#past-winners`, `#press`, `#instagram`, `#linkedin` (footer). There are no external links yet, so no `rel` to check.
 
-**TODOs:** `ai-assistant`: both "Start a chat" buttons (`Faq.jsx`) and "Ask Firehorse" (`Home.jsx`). `motion`: the step cycle and the category reel (`Home.jsx`).
+**TODOs:** `ai-assistant`: both "Start a chat" buttons (`Faq.jsx`) and "Ask Firehorse" (`Home.jsx`, links to `/faq` for now). `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).

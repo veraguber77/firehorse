@@ -757,18 +757,12 @@
 
 /* ---------- FAQ teaser ---------- */
 .home-faq {
-  --faq-card-bg: var(--color-inferno-600);
-
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-24);
   min-height: 820px;
   padding: 0 var(--gutter) 0 calc(var(--gutter) - 2px);
-}
-
-[data-theme='dark'] .home-faq {
-  --faq-card-bg: var(--color-afterglow-600);
 }
 
 .home-faq__list-col {
@@ -799,19 +793,46 @@
   list-style: none;
 }
 
+.home-faq__item {
+  border-top: 1px solid var(--color-neutral-300);
+}
+
+.home-faq__item:last-child {
+  border-bottom: 1px solid var(--color-neutral-300);
+}
+
+/* A tab. Inactive questions are dimmed to 55%, as on the Timeline rail. */
 .home-faq__question {
   display: flex;
   align-items: center;
+  width: 100%;
+  margin: 0;
   padding: 20px 0;
-  border-top: 1px solid var(--color-neutral-300);
+  border: 0;
+  background: none;
   font-family: var(--font-heading);
   font-weight: 700;
+  text-align: left;
   text-transform: uppercase;
-  color: var(--color-neutral-500);
+  color: var(--text-brand-primary);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s ease-out;
 }
 
-.home-faq__question:last-child {
-  border-bottom: 1px solid var(--color-neutral-300);
+.home-faq__question[aria-selected='true'] {
+  opacity: 1;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-faq__question:hover {
+    opacity: 1;
+  }
+}
+
+.home-faq__question:focus-visible {
+  opacity: 1; /* the ring too */
 }
 
 /* Firehorse/Heading 4 */
@@ -820,8 +841,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 48px;
-  height: 27px;
+  /* 48 x 27 in Figma; grows with large text zoom instead of breaking "01" over two lines. */
+  min-width: 48px;
+  min-height: 27px;
+  padding-right: 0.25em;
+  white-space: nowrap;
   font-size: var(--fs-h4);
   line-height: 0.78;
   letter-spacing: -0.06em;
@@ -836,12 +860,8 @@
   letter-spacing: -0.06em;
 }
 
-.home-faq__question[data-selected='true'] .home-faq__number {
+.home-faq__question[aria-selected='true'] .home-faq__number {
   color: var(--color-inferno-600);
-}
-
-.home-faq__question[data-selected='true'] .home-faq__question-text {
-  color: var(--text-brand-primary);
 }
 
 .home-faq__all {
@@ -857,7 +877,67 @@
   min-height: 692px;
   margin: var(--spacing-64) 0;
   padding: 56px clamp(24px, 3.75vw, 48px) clamp(24px, 3.75vw, 48px);
-  background: var(--faq-card-bg);
+  background-color: var(--faq-card-bg);
+  color: var(--faq-card-ink);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* The card takes the selected question's colour (the same in both themes). */
+.home-faq__card[data-tone='inferno'] {
+  --faq-card-bg: var(--color-inferno-600);
+  --faq-card-ink: var(--color-cinder-600);
+}
+
+.home-faq__card[data-tone='ember'] {
+  --faq-card-bg: var(--color-ember-600);
+  --faq-card-ink: var(--color-cinder-600);
+}
+
+.home-faq__card[data-tone='blaze'] {
+  --faq-card-bg: var(--color-blaze-600);
+  --faq-card-ink: var(--color-cinder-600);
+}
+
+.home-faq__card[data-tone='afterglow'] {
+  --faq-card-bg: var(--color-afterglow-600);
+  --faq-card-ink: var(--color-kindling-100);
+}
+
+/* Every answer in one grid cell: the cell is as tall as the longest, at any width or text
+   size, so switching questions never changes the card's height. */
+.home-faq__stack {
+  display: grid;
+  align-self: stretch;
+}
+
+.home-faq__slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+.home-faq__slide[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-faq__question,
+  .home-faq__card,
+  .home-faq__slide,
+  .home-faq__slide[data-active='true'] {
+    transition: none;
+  }
 }
 
 .home-faq__card-number {
@@ -869,7 +949,6 @@
   font-size: clamp(88px, 9.375vw, 120px);
   font-weight: 700;
   line-height: 0.8;
-  color: var(--color-neutral-0);
   translate: 0 var(--home-tight-shift);
 }
 
@@ -890,14 +969,12 @@
   font-size: var(--fs-h4);
   font-weight: 700;
   letter-spacing: -0.06em;
-  color: var(--text-brand-primary);
 }
 
 /* Firehorse/Heading 2 */
 .home-faq__answer-text {
   font-size: var(--fs-h2);
   letter-spacing: -0.06em;
-  color: var(--color-neutral-0);
 }
 
 .home-faq__card-footer {
@@ -912,13 +989,9 @@
   border-top: 1px solid rgb(0 0 0 / 0.25);
 }
 
-/* Focus ring: the usual Afterglow / Blaze is too faint on the card. */
+/* Focus ring: the usual Afterglow / Blaze is too faint on the card, so it takes the card's ink. */
 .home .home-faq__card .btn {
-  --btn-ring: var(--text-brand-primary);
-}
-
-.home-faq__card-prompt {
-  color: var(--text-brand-primary);
+  --btn-ring: var(--faq-card-ink);
 }
 
 @media (width < 1280px) {
