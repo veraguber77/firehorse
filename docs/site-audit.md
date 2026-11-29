@@ -59,7 +59,7 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | Footer copyright, 12px neutral-500 | Light | 3.91 | neutral-600 is 8.24 |
 | Footer column titles, 17px Inferno at 390 | Light | 3.29 (passes at 1280, where it's large) | Inferno 700 |
 | `/timeline` Winners body, 85% cream on Afterglow | Both | 4.33 | 90% is 4.65 |
-| `/timeline` inactive steps, 55% cream on Afterglow | Both | 2.73 | 65% is 3.21 |
+| `/timeline` inactive steps, 55% cream on Afterglow | Both | 2.73, accepted (Nov 29): inactive steps, kept at 55% on request | — |
 | Inactive chips at 390, 55% Cinder | Light | 4.38 `/timeline`, 4.45 `/faq` | 60% (5.19 on Kindling 300) |
 | `/` FAQ "Questions?" title, in the selected question's colour (Nov 29) | Light | Inferno 3.08, Afterglow 4.98 pass; Ember 2.01, Blaze 2.40 fail (large text, needs 3; kept on request) | Ember 700 is 3.09, Blaze 700 3.63 |
 | `/` FAQ "Questions?" title, as above | Dark | Pass: Inferno 5.89, Ember 9.03, Blaze 7.58, Afterglow 3.64 | — |
