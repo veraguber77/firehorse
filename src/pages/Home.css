@@ -887,8 +887,8 @@
 }
 
 /* The title, the selected number and the card take the selected question's colour. The card is
-   the same in both themes; on the light page the title and number use a darker Ember and Blaze
-   (700) to reach 3:1. On the dark page the number on Afterglow is a shade lighter (500). */
+   the same in both themes; on the light page the small number on Ember and Blaze is a shade
+   darker (700) to reach 3:1. On the dark page the number on Afterglow is a shade lighter (500). */
 .home-faq[data-tone='inferno'] {
   --faq-card-bg: var(--color-inferno-600);
   --faq-card-ink: var(--color-cinder-600);
@@ -899,15 +899,15 @@
 .home-faq[data-tone='ember'] {
   --faq-card-bg: var(--color-ember-600);
   --faq-card-ink: var(--color-cinder-600);
-  --faq-accent: var(--color-ember-700);
-  --faq-number: var(--faq-accent);
+  --faq-accent: var(--color-ember-600);
+  --faq-number: var(--color-ember-700);
 }
 
 .home-faq[data-tone='blaze'] {
   --faq-card-bg: var(--color-blaze-600);
   --faq-card-ink: var(--color-cinder-600);
-  --faq-accent: var(--color-blaze-700);
-  --faq-number: var(--faq-accent);
+  --faq-accent: var(--color-blaze-600);
+  --faq-number: var(--color-blaze-700);
 }
 
 .home-faq[data-tone='afterglow'] {
@@ -918,12 +918,9 @@
 }
 
 /* The dark page has room for the bright 600s. */
-[data-theme='dark'] .home-faq[data-tone='ember'] {
-  --faq-accent: var(--color-ember-600);
-}
-
+[data-theme='dark'] .home-faq[data-tone='ember'],
 [data-theme='dark'] .home-faq[data-tone='blaze'] {
-  --faq-accent: var(--color-blaze-600);
+  --faq-number: var(--faq-accent);
 }
 
 /* A shade lighter for the small number: Afterglow 600 is only 3.64 on Cinder. */
