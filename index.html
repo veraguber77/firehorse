@@ -15,7 +15,9 @@
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F5EC" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030625" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <!-- For browsers without SVG favicons: black horse on a light tab bar, white on a dark one. -->
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon-32-dark.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://use.typekit.net" crossorigin />
