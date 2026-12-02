@@ -37,8 +37,7 @@ export default function Faq() {
             Read the questions other designers have asked. Still wondering about something? Start a chat with the
             Firehorse assistant.
           </p>
-          {/* TODO(ai-assistant): opens the Firehorse assistant chat. */}
-          <Button color="red" className="faq-header__button">
+          <Button color="red" className="faq-header__button" to="/ask" state={{ from: '/faq' }}>
             Start a chat
           </Button>
         </div>
@@ -93,8 +92,7 @@ export default function Faq() {
               Firehorse.
             </p>
           </div>
-          {/* TODO(ai-assistant): opens the chat, which replaces this block (Figma 262:4393 / 322:10502). */}
-          <Button color="cinder" className="faq-closing__button">
+          <Button color="cinder" className="faq-closing__button" to="/ask" state={{ from: '/faq' }}>
             Start a chat
           </Button>
         </section>

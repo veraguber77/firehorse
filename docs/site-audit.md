@@ -1,6 +1,6 @@
 # Site audit
 
-November 25, 2026. Production build of this branch (started from commit 1621a5b). Pages: `/`, `/categories` (Poster, Web App, Mobile App, Illustration, Motion, All), `/timeline`, `/faq`, 404. Rechecked after merging the later Homepage and Timeline changes (fire graphic removed, hero gradients, horses); contrast ratios over the hero art are from before those changes.
+November 25, 2026. Production build of this branch (started from commit 1621a5b). Pages: `/`, `/categories` (Poster, Web App, Mobile App, Illustration, Motion, All), `/timeline`, `/faq`, 404, and `/ask` (added Dec 1, its own section below). Rechecked after merging the later Homepage and Timeline changes (fire graphic removed, hero gradients, horses); contrast ratios over the hero art are from before those changes.
 
 **Pass** = checked, fine. **Fixed** = was wrong, changed here. **Fail** = still wrong, needs a decision. **Not run** = not checked.
 
@@ -65,6 +65,33 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/` FAQ "Questions?" title, as above | Dark | Pass: Inferno 5.89, Ember 9.03, Blaze 7.58, Afterglow 3.64 | — |
 | `/` FAQ answer card (Nov 29): Cinder on Inferno 5.89, Ember 9.03, Blaze 7.58; Kindling 100 on Afterglow 5.32 | Both | Pass | — |
 | Wheel labels #8a8a93 at 390 (15px) | Light | 3.34 (passes at 1280; Dark is 5.88) | Cinder 400 is 5.20 |
+| `/ask` "ASK FIREHORSE" header overline, 14px bold Inferno (Dec 1) | Light | 3.08 (Dark is 5.89) | Inferno 700 is 4.89 |
+| `/ask` "Firehorse" label above its bubbles, 12px Inferno (Dec 1, as on `/faq`) | Light | 3.08 (Dark uses Kindling 100) | Inferno 700 |
+| `/ask` typing dots, Inferno on Kindling 600 (Dec 1; there's also screen-reader text) | Light | 2.66 (Dark, Ember on Cinder 500, is 5.20) | Inferno 700 |
+
+## Ask Firehorse (`/ask`), Dec 1
+
+New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:1863 / 477:1893, dark 477:1937 / 477:1967). UI only: the replies are a placeholder until the AI is wired. All the chat logic is in `src/lib/useChat.js`; the API call goes in `fetchReply` (TODO(ai-assistant)).
+
+| Check | Result |
+| --- | --- |
+| Entry points: home FAQ card "Ask Firehorse", `/faq` header and "Still have a question?" "Start a chat" | Pass: all go to `/ask` (Link state remembers the page) |
+| X and Esc: back to the page the user came from, at the same scroll spot; direct visit goes to `/faq` | Pass at 1280 and 390, also after a refresh of `/ask` |
+| Back button returns to where the page was scrolled (all pages now, kept for the tab) | Fixed (added for the chat's X; also covers Firefox, which didn't restore it) |
+| Focus mode: no nav, footer or Settings; theme from the saved setting | Pass |
+| Not in the nav; own title and description in `src/pageMeta.js` (new copy, please check) | Pass |
+| h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, focus on the input on load, X "Close chat", chips and buttons on the site focus ring | Pass |
+| Enter or a chip sends; empty or spaces-only can't be sent; 500 character limit with a counter from 400 | Pass |
+| Typing indicator about 1s, then the placeholder reply with a link to `/faq`; asked chips disappear | Pass |
+| Auto-scroll to the newest message | Pass |
+| Conversation survives a refresh (sessionStorage); X keeps it | Pass |
+| Reduced motion: typing dots static, scrolling instant | Pass |
+| Light and Dark at 1280, 1024, 768, 390 | Pass: matches the Figma screens; no sideways scroll |
+| Simulated 200% text at 1280 and 390, both states and themes | Pass: everything wraps, nothing sideways (the chip row on phones scrolls inside itself, on purpose); the messages area gets short at 390 but scrolls |
+| Phones: input kept above the on-screen keyboard (visualViewport) | Not run on a real phone |
+| Contrast | Bubbles, chips, input, disclaimer pass in both themes (lowest 5.32, You bubble in Dark). Light fails added to the table above |
+
+Notes: the input's focus ring shows whenever it's focused, including on load (text fields always count as keyboard focus). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
 
 ## Performance
 
@@ -106,4 +133,4 @@ Fixed (added): title, description, Open Graph and Twitter tags per page (written
 
 **Placeholder links:** `#submit` (nav, home hero, footer, brief bands, Timeline), `#create-account` (Timeline), `#prizes`, `#judges`, `#about`, `#past-winners`, `#press`, `#instagram`, `#linkedin` (footer). There are no external links yet, so no `rel` to check.
 
-**TODOs:** `ai-assistant`: both "Start a chat" buttons (`Faq.jsx`) and "Ask Firehorse" (`Home.jsx`, links to `/faq` for now). `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).
+**TODOs:** `ai-assistant`: the real API call in `fetchReply` (`src/lib/useChat.js`); the entry buttons now link to `/ask`. `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).

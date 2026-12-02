@@ -430,8 +430,7 @@ function FaqTeaser() {
         </div>
         <div className="home-faq__card-footer">
           <p className="home-faq__card-prompt">Still wondering?</p>
-          {/* TODO(ai-assistant): opens the Ask Firehorse AI assistant. Goes to the FAQ page for now. */}
-          <Button color="cinder" to="/faq">
+          <Button color="cinder" to="/ask" state={{ from: '/' }}>
             Ask Firehorse
           </Button>
         </div>

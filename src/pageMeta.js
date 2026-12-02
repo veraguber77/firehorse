@@ -35,6 +35,13 @@ export const pageMeta = {
       'Who can enter, whether AI is allowed, the key dates, the categories, judging and prizes: everything people ask us about Firehorse.',
     preload: ['faq/gradient.webp'],
   },
+  ask: {
+    path: '/ask',
+    title: 'Ask Firehorse — Firehorse',
+    description:
+      'Ask the Firehorse assistant about the 2026 competition: categories, dates, rules and judging.',
+    preload: [],
+  },
 }
 
 export const notFoundMeta = {

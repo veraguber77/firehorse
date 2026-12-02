@@ -1,0 +1,430 @@
+/*
+ * Ask Firehorse — Figma 477:1863 / 477:1893 (light), 477:1937 / 477:1967 (dark).
+ * One screen: header and composer stay put, the messages scroll between them.
+ * On phones the page follows the visual viewport (--ask-top / --ask-height, set in Ask.jsx),
+ * so the composer stays above the on-screen keyboard.
+ */
+
+.ask {
+  /* Light */
+  --ask-hairline: var(--color-kindling-600);
+  --ask-ink: var(--color-cinder-600);
+  --ask-firehorse-bg: var(--color-kindling-600);
+  --ask-firehorse-ink: var(--color-cinder-600);
+  --ask-firehorse-label: var(--color-inferno-600);
+  --ask-you-bg: var(--color-cinder-600);
+  --ask-you-ink: var(--color-kindling-100);
+  --ask-dot: var(--color-inferno-600);
+  --ask-input-bg: var(--color-kindling-100);
+  --ask-input-border: var(--color-kindling-600);
+  --ask-input-shadow: 0 4px 8px rgb(3 6 37 / 0.08);
+  --ask-chip-hover: var(--color-kindling-600);
+
+  position: fixed;
+  inset-inline: 0;
+  top: var(--ask-top, 0);
+  height: var(--ask-height, 100vh);
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  color: var(--ask-ink);
+  font-family: var(--font-body);
+}
+
+@supports (height: 100dvh) {
+  .ask {
+    height: var(--ask-height, 100dvh);
+  }
+}
+
+[data-theme='dark'] .ask {
+  --ask-hairline: var(--color-cinder-500);
+  --ask-ink: var(--color-kindling-100);
+  --ask-firehorse-bg: var(--color-cinder-500);
+  --ask-firehorse-ink: var(--color-kindling-100);
+  --ask-firehorse-label: var(--color-kindling-100);
+  --ask-you-bg: var(--color-afterglow-600);
+  --ask-you-ink: var(--color-kindling-100);
+  --ask-dot: var(--color-ember-600);
+  --ask-input-bg: var(--color-cinder-500);
+  --ask-input-border: transparent;
+  --ask-input-shadow: none;
+  --ask-chip-hover: var(--color-cinder-500);
+}
+
+/* Centre column: 760px, with the site's side gutter below that. */
+.ask-column {
+  width: min(760px, 100% - 2 * var(--gutter-inner));
+  margin-inline: auto;
+}
+
+/* ---------- Header: logo · overline · close ---------- */
+.ask-header {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--spacing-12);
+  min-height: var(--nav-height);
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--ask-hairline);
+}
+
+/* Same logo and crop as the site nav. */
+.ask-header__logo {
+  position: relative;
+  justify-self: start;
+  width: var(--logo-width);
+  height: var(--logo-height);
+  overflow: hidden;
+}
+
+.ask-header__logo-img {
+  position: absolute;
+  top: -17.57%;
+  left: -17.57%;
+  width: 135.14%;
+  height: 135.14%;
+  max-width: none;
+}
+
+/* Firehorse/Button-UI in Inferno */
+.ask-header__overline {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+/* 48 × 48, 8px radius: Kindling 100 / Cinder 500 with the Ember-rise hover. */
+.ask-header__close.btn {
+  justify-self: end;
+  width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+[data-theme='dark'] .ask-header__close.btn {
+  --btn-fill: var(--color-cinder-500);
+  --btn-label: var(--color-kindling-100);
+  --btn-glow: var(--color-afterglow-600);
+}
+
+/* ---------- Messages (the part that scrolls) ---------- */
+.ask-main {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--spacing-40) var(--spacing-24);
+}
+
+.ask-main:focus {
+  outline: none;
+}
+
+.ask[data-state='welcome'] .ask-main {
+  padding-top: clamp(var(--spacing-40), 12vh, 98px);
+}
+
+/* Firehorse/Display, two-tone */
+.ask-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 900;
+  line-height: 0.8333;
+  text-transform: uppercase;
+  color: var(--ask-ink);
+}
+
+.ask-title__accent {
+  color: var(--color-inferno-600);
+}
+
+/* Firehorse/Body Large */
+.ask-intro {
+  max-width: 560px;
+  margin-top: 20px;
+  font-size: var(--fs-body-lg);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.ask-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ask-message--you {
+  align-items: flex-end;
+}
+
+/* Firehorse/Caption-Label */
+.ask-message__from {
+  font-size: var(--fs-caption);
+  line-height: 15px;
+  color: var(--ask-firehorse-label);
+}
+
+.ask-message--you .ask-message__from {
+  color: var(--ask-ink);
+}
+
+/* Firehorse/Body. Answers wrap at 560px, like Figma's text box. */
+.ask-message__bubble {
+  max-width: min(596px, 100%);
+  padding: 14px 18px;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--ask-firehorse-bg);
+  color: var(--ask-firehorse-ink);
+  font-size: var(--fs-body);
+  line-height: 20px;
+  white-space: pre-wrap;
+}
+
+.ask-message--you .ask-message__bubble {
+  border-radius: 18px 18px 4px;
+  background: var(--ask-you-bg);
+  color: var(--ask-you-ink);
+}
+
+.ask-message__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.ask-message__link:hover {
+  text-decoration-color: var(--color-inferno-600);
+}
+
+/* Typing: three dots in a 72 × 36 Firehorse bubble */
+.ask-typing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 18px;
+}
+
+.ask-typing__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ask-dot);
+  animation: ask-bounce 1.2s ease-in-out infinite;
+}
+
+.ask-typing__dot:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.ask-typing__dot:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ask-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-typing__dot {
+    animation: none;
+  }
+}
+
+/* ---------- Starter chips ---------- */
+.ask-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask-chips--welcome {
+  margin-top: 20px;
+}
+
+.ask-chips--composer {
+  margin-bottom: 10px;
+}
+
+/* Firehorse/Body, outlined pill */
+.ask-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--ask-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ask-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 20px;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ask-chip:not([aria-disabled='true']):hover {
+    background: var(--ask-chip-hover);
+  }
+}
+
+.ask-chip[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Composer, pinned to the bottom ---------- */
+.ask-composer {
+  flex: none;
+  padding: var(--spacing-12) 0 max(var(--spacing-24), env(safe-area-inset-bottom));
+}
+
+/* Pill input with the send button inside: 60px tall */
+.ask-input {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: 60px;
+  padding: 7px 7px 7px 24px;
+  border: 1px solid var(--ask-input-border);
+  border-radius: 30px;
+  background: var(--ask-input-bg);
+  box-shadow: var(--ask-input-shadow);
+}
+
+.ask-input:has(.ask-input__field:focus-visible) {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.ask-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ask-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 20px;
+}
+
+.ask-input__field::placeholder {
+  color: var(--ask-ink);
+  opacity: 1;
+}
+
+.ask-input__field:focus {
+  outline: none;
+}
+
+/* Firehorse/Caption-Label, from 400 characters */
+.ask-input__counter {
+  flex: none;
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.ask-input__counter[data-full] {
+  font-weight: 700;
+}
+
+/* 44px Inferno circle, Cinder arrow; Ember-rise hover and 40% when disabled (Button.css). */
+.ask-input__send.btn {
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Firehorse/Caption-Label */
+.ask-disclaimer {
+  margin-top: 10px;
+  font-size: var(--fs-caption);
+  line-height: 15px;
+}
+
+.ask[data-state='conversation'] .ask-disclaimer {
+  text-align: center;
+}
+
+/* ---------- Phones ---------- */
+@media (width < 768px) {
+  .ask-message__bubble {
+    max-width: 85%;
+  }
+
+  /* One row that scrolls sideways, running to the screen's edges. */
+  .ask-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter-inner));
+    padding: 3px var(--gutter-inner);
+    scroll-padding-inline: var(--gutter-inner);
+    scrollbar-width: none;
+  }
+
+  .ask-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ask-chips > li {
+    flex: none;
+  }
+
+  .ask-chip {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .ask-chips--welcome {
+    margin-top: var(--spacing-16);
+  }
+
+  .ask-chips--composer {
+    margin-bottom: 7px;
+  }
+
+  .ask-composer {
+    padding-bottom: max(var(--spacing-16), env(safe-area-inset-bottom));
+  }
+}
+
+/* Touch: 44px chips */
+@media (pointer: coarse) {
+  .ask-chip {
+    min-height: 44px;
+  }
+}
