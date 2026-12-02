@@ -11,14 +11,15 @@
   --ask-ink: var(--color-cinder-600);
   --ask-firehorse-bg: var(--color-kindling-600);
   --ask-firehorse-ink: var(--color-cinder-600);
-  --ask-firehorse-label: var(--color-inferno-600);
+  /* The label is Inferno 700 (600 is 3.08 here); the overline and dots stay 600 by choice. */
+  --ask-firehorse-label: var(--color-inferno-700);
   --ask-you-bg: var(--color-cinder-600);
   --ask-you-ink: var(--color-kindling-100);
   --ask-dot: var(--color-inferno-600);
+  --ask-overline: var(--color-inferno-600);
   --ask-input-bg: var(--color-kindling-100);
   --ask-input-border: var(--color-kindling-600);
   --ask-input-shadow: 0 4px 8px rgb(3 6 37 / 0.08);
-  --ask-chip-hover: var(--color-kindling-600);
 
   position: fixed;
   inset-inline: 0;
@@ -46,10 +47,10 @@
   --ask-you-bg: var(--color-afterglow-600);
   --ask-you-ink: var(--color-kindling-100);
   --ask-dot: var(--color-ember-600);
+  --ask-overline: var(--color-inferno-600);
   --ask-input-bg: var(--color-cinder-500);
   --ask-input-border: transparent;
   --ask-input-shadow: none;
-  --ask-chip-hover: var(--color-cinder-500);
 }
 
 /* Centre column: 760px, with the site's side gutter below that. */
@@ -95,7 +96,7 @@
   line-height: normal;
   text-align: center;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--ask-overline);
 }
 
 /* 48 × 48, 8px radius: Kindling 100 / Cinder 500 with the Ember-rise hover. */
@@ -290,12 +291,18 @@
   text-align: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease-out;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out;
 }
 
+/* Hover: Inferno fill with a Cinder label (5.89), like the red buttons. */
 @media (hover: hover) and (pointer: fine) {
   .ask-chip:not([aria-disabled='true']):hover {
-    background: var(--ask-chip-hover);
+    border-color: var(--color-inferno-600);
+    background: var(--color-inferno-600);
+    color: var(--color-cinder-600);
   }
 }
 
@@ -369,14 +376,11 @@
   border-radius: 50%;
 }
 
-/* Firehorse/Caption-Label */
+/* Firehorse/Caption-Label, centred under the input */
 .ask-disclaimer {
   margin-top: 10px;
   font-size: var(--fs-caption);
   line-height: 15px;
-}
-
-.ask[data-state='conversation'] .ask-disclaimer {
   text-align: center;
 }
 

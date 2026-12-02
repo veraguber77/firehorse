@@ -55,7 +55,7 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/` statement text, neutral-300 on Afterglow | Light | 3.40 | Kindling 100 is 5.32 |
 | `/` grey labels "Open categories", "Timeline — step 1 of 4" (neutral-500) | Light | 3.66 | neutral-600 is 7.72 |
 | `/` FAQ teaser inactive questions, now 55% Cinder (was grey neutral-500, 3.66), 17px below about 930px | Light | 4.38 (passes at 1024 and up, where it's large; Dark is 6.08) | 60% (5.19), as for the chips below |
-| `/faq` "Firehorse", 12px Inferno | Light | 3.29 | Inferno 700 is 4.89 |
+| `/faq` "Firehorse", 12px Inferno | Light | Fixed (Dec 1): Inferno 700, 4.58 | — |
 | Footer copyright, 12px neutral-500 | Light | 3.91 | neutral-600 is 8.24 |
 | Footer column titles, 17px Inferno at 390 | Light | 3.29 (passes at 1280, where it's large) | Inferno 700 |
 | `/timeline` Winners body, 85% cream on Afterglow | Both | 4.33 | 90% is 4.65 |
@@ -65,9 +65,9 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/` FAQ "Questions?" title, as above | Dark | Pass: Inferno 5.89, Ember 9.03, Blaze 7.58, Afterglow 3.64 | — |
 | `/` FAQ answer card (Nov 29): Cinder on Inferno 5.89, Ember 9.03, Blaze 7.58; Kindling 100 on Afterglow 5.32 | Both | Pass | — |
 | Wheel labels #8a8a93 at 390 (15px) | Light | 3.34 (passes at 1280; Dark is 5.88) | Cinder 400 is 5.20 |
-| `/ask` "ASK FIREHORSE" header overline, 14px bold Inferno (Dec 1) | Light | 3.08 (Dark is 5.89) | Inferno 700 is 4.89 |
-| `/ask` "Firehorse" label above its bubbles, 12px Inferno (Dec 1, as on `/faq`) | Light | 3.08 (Dark uses Kindling 100) | Inferno 700 |
-| `/ask` typing dots, Inferno on Kindling 600 (Dec 1; there's also screen-reader text) | Light | 2.66 (Dark, Ember on Cinder 500, is 5.20) | Inferno 700 |
+| `/ask` "ASK FIREHORSE" header overline, 14px bold Inferno | Light | 3.08, accepted (Dec 1): kept Inferno 600 on request (Dark is 5.89) | — |
+| `/ask` "Firehorse" label above its bubbles, 12px | Light | Fixed (Dec 1): Inferno 700, 4.58 (Dark uses Kindling 100) | — |
+| `/ask` typing dots, Inferno on Kindling 600 (there's also screen-reader text) | Light | 2.66, accepted (Dec 1): kept Inferno 600 on request (Dark, Ember on Cinder 500, is 5.20) | — |
 
 ## Ask Firehorse (`/ask`), Dec 1
 
@@ -80,7 +80,8 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 | Back button returns to where the page was scrolled (all pages now, kept for the tab) | Fixed (added for the chat's X; also covers Firefox, which didn't restore it) |
 | Focus mode: no nav, footer or Settings; theme from the saved setting | Pass |
 | Not in the nav; own title and description in `src/pageMeta.js` (new copy, please check) | Pass |
-| h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, focus on the input on load, X "Close chat", chips and buttons on the site focus ring | Pass |
+| h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, no focus on load (on request: no ring or phone keyboard until the user taps the input), X "Close chat", chips and buttons on the site focus ring | Pass |
+| Chips hover to an Inferno fill with a Cinder label (5.89), both themes. A tapped chip doesn't move focus to the input (no phone keyboard); from the keyboard it does | Pass |
 | Enter or a chip sends; empty or spaces-only can't be sent; 500 character limit with a counter from 400 | Pass |
 | Typing indicator about 1s, then the placeholder reply with a link to `/faq`; asked chips disappear | Pass |
 | Auto-scroll to the newest message | Pass |
@@ -89,9 +90,9 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 | Light and Dark at 1280, 1024, 768, 390 | Pass: matches the Figma screens; no sideways scroll |
 | Simulated 200% text at 1280 and 390, both states and themes | Pass: everything wraps, nothing sideways (the chip row on phones scrolls inside itself, on purpose); the messages area gets short at 390 but scrolls |
 | Phones: input kept above the on-screen keyboard (visualViewport) | Not run on a real phone |
-| Contrast | Bubbles, chips, input, disclaimer pass in both themes (lowest 5.32, You bubble in Dark). Light fails added to the table above |
+| Contrast | Text passes in both themes except the Light overline (3.08, kept on request); lowest other text 4.58. Light typing dots 2.66, kept on request. See the table above |
 
-Notes: the input's focus ring shows whenever it's focused, including on load (text fields always count as keyboard focus). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
+Notes: the disclaimer is centred in both states (Figma had it left-aligned on Welcome). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
 
 ## Performance
 

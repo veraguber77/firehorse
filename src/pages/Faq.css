@@ -9,7 +9,7 @@
   --faq-you-label-opacity: 1;
   --faq-firehorse-bg: var(--color-kindling-600);
   --faq-firehorse-ink: var(--color-cinder-600);
-  --faq-firehorse-label: var(--color-inferno-600);
+  --faq-firehorse-label: var(--color-inferno-700); /* 600 is 3.08 on Kindling 300; 700 passes */
   /* Browsers set Avant Garde ~0.1em lower than Figma at 0.78 line height (measured here: 0.14em). */
   --faq-tight-shift: -0.14em;
 }

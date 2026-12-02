@@ -69,7 +69,7 @@ function Chips({ questions, disabled, onAsk, className }) {
             type="button"
             className="ask-chip"
             aria-disabled={disabled || undefined}
-            onClick={() => !disabled && onAsk(question)}
+            onClick={(event) => !disabled && onAsk(question, event.currentTarget.matches(':focus-visible'))}
           >
             {question}
           </button>
@@ -149,10 +149,6 @@ export default function Ask() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  useEffect(() => {
-    inputRef.current?.focus({ preventScroll: true })
-  }, [])
-
   // Phones: fit the page to the part of the screen the on-screen keyboard leaves, so the
   // input stays above it. Skipped while pinch-zoomed, where the page should zoom as usual.
   useEffect(() => {
@@ -186,10 +182,12 @@ export default function Ask() {
     list.scrollTo({ top: list.scrollHeight, behavior: smooth ? 'smooth' : 'instant' })
   }, [messages.length, pending, started])
 
-  function ask(text) {
+  // From a chip, focus moves to the input only for keyboard users (the chip disappears);
+  // a tap shouldn't bring up the on-screen keyboard.
+  function ask(text, focusInput = true) {
     if (sendMessage(text)) {
       setDraft('')
-      inputRef.current?.focus({ preventScroll: true })
+      if (focusInput) inputRef.current?.focus({ preventScroll: true })
     }
   }
 
