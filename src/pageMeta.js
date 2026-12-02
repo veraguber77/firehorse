@@ -1,17 +1,21 @@
 /**
  * Titles and descriptions for search results, browser tabs and link previews, one per page.
- * Plain data with no imports: the app uses it (App.jsx) and so does the build, which writes
- * an HTML file per page with these in its <head> (vite-plugin-site.js).
+ * Plain data (its only import is the plain-data timeline): the app uses it (App.jsx) and so does
+ * the build, which writes an HTML file per page with these in its <head> (vite-plugin-site.js).
  * Ids match src/routes.js. The home entry is also what index.html falls back to.
  * `preload`: the page's first-screen art in src/assets, so the browser asks for it at once
  * instead of after the script has run.
  */
+import { getStage } from './timeline.js'
+
+const deadline = getStage('deadline')
+
 export const pageMeta = {
   home: {
     path: '/',
     title: 'Firehorse — 2026 design competition',
     description:
-      'Firehorse is an open design competition across five categories. Free to enter, judged by senior designers. Submissions close November 14, 2026.',
+      `Firehorse is an open design competition across five categories. Free to enter, judged by senior designers. Submissions close ${deadline.date}.`,
     preload: ['home/gradient-hero.webp', 'home/horse-head.svg'],
   },
   categories: {

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
-import { categories, categoryVars, getCategory } from '../categories.js'
+import { categories, categoryList, categoryVars, getCategory } from '../categories.js'
 import { stages as milestones } from '../timeline.js'
 import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
@@ -91,6 +91,7 @@ export default function Home() {
           <span className="home-hero__year">2026</span> is the Year of the{' '}
           <span className="home-hero__accent">Fire Horse.</span>
         </h1>
+        {/* TODO(dates): written by hand, update with src/timeline.js. */}
         <p className="home-hero__subtitle">
           Five open categories. Judged by senior designers. Submissions close November 14.
         </p>
@@ -159,8 +160,9 @@ export default function Home() {
       <section className="home-statement">
         <h2 className="home-statement__title">Firehorse is an open design competition across five categories.</h2>
         <p className="home-statement__text">
-          Poster, Web App, Mobile App, Illustration, and Motion/Animation. AI is welcome but not required.
+          {categoryList}. AI is welcome but not required.
         </p>
+        {/* TODO(dates): written by hand, update with src/timeline.js. */}
         <p className="home-statement__dates">Submissions open October 1 and close November 14, 2026.</p>
       </section>
 
@@ -280,14 +282,11 @@ export default function Home() {
 
         <div className="home-timeline__detail">
           <div className="home-timeline__text">
-            <p className="home-timeline__date">Oct 1, 2026</p>
+            <p className="home-timeline__date">{activeMilestone.listDate}</p>
             <h2 id="home-timeline-title" className="home-timeline__title">
               Submissions Open
             </h2>
-            <p className="home-timeline__body">
-              The competition opens to all entrants worldwide. Create your account, read the brief, and start
-              working. Entry is free.
-            </p>
+            <p className="home-timeline__body">{activeMilestone.body}</p>
             <Button color={activeMilestone.buttonColor} className="home-timeline__button" to="/timeline">
               See the full timeline
               <ArrowIcon />

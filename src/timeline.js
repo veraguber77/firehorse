@@ -1,3 +1,5 @@
+import { judgingCriteria } from './categories.js'
+
 /**
  * Shared competition timeline — the single source for the four stages.
  * Used by the Timeline page and the homepage timeline teaser.
@@ -11,7 +13,18 @@
  *   color      the stage's colour: band background, intro ticket and homepage marker
  *   buttonColor the <Button> colour that matches `color` (homepage teaser button)
  *   ink        'dark' or 'cream': which text colour reads on `color`
+ *   time       deadline only: the closing time
+ *
+ * Every date on the site comes from here (FAQ, footer, page descriptions), except the few
+ * shortened ones listed in docs/site-audit.md under "Dates". Facts follow
+ * docs/ask-firehorse-assistant.md.
  */
+/** What each category winner gets (FAQ and the Winners stage). */
+export const prize =
+  '$1,000 and a featured page on the Firehorse site until the next zodiac year, plus a feature on our social channels'
+
+const DEADLINE_TIME = '11:59 PM PT'
+
 export const stages = [
   {
     id: 'open',
@@ -31,7 +44,8 @@ export const stages = [
     listDate: 'Nov 14, 2026',
     date: 'November 14, 2026',
     title: 'Last day to enter',
-    body: 'Upload your final files by 11:59 PM PT, with a short note on your process and any AI tools you used. After the deadline, entries are locked and handed to the judges.',
+    time: DEADLINE_TIME,
+    body: `Upload your final files by ${DEADLINE_TIME}, with a short note on your process and any AI tools you used. After the deadline, entries are locked and handed to the judges.`,
     cta: { label: 'Submit an Entry', href: '#submit' },
     color: 'var(--color-ember-600)',
     buttonColor: 'orange',
@@ -43,7 +57,7 @@ export const stages = [
     listDate: 'November 14 - 28, 2026',
     date: 'November 14 - 28',
     title: 'The judges review',
-    body: 'A panel of volunteer senior designers reviews every entry in all five categories, looking at the idea, the craft and how well it answers the brief. AI use is neither rewarded nor penalized.',
+    body: `A panel of volunteer senior designers reviews every entry in all five categories, looking at ${judgingCriteria}. AI use is neither rewarded nor penalized.`,
     color: 'var(--color-blaze-600)',
     buttonColor: 'lightBlue',
     ink: 'dark',
@@ -54,9 +68,12 @@ export const stages = [
     listDate: 'December 5, 2026',
     date: 'December 5th',
     title: 'Winners revealed',
-    body: 'Winners in each category get $1,000 and a featured page on the Firehorse site until the next zodiac year, plus a feature on our social channels. Every entrant gets their results by email.',
+    body: `The winner in each category gets ${prize}. Every entrant gets their results by email.`,
     color: 'var(--color-afterglow-600)',
     buttonColor: 'darkBlue',
     ink: 'cream',
   },
 ]
+
+/** A stage by id: 'open' | 'deadline' | 'judging' | 'winners'. */
+export const getStage = (id) => stages.find((stage) => stage.id === id)

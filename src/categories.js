@@ -16,6 +16,9 @@
 // The judging line is the same for every category.
 const HOW_ITS_JUDGED = 'Idea, craft and how well it answers the brief.'
 
+/** The judging criteria in a sentence ("…, looking at <judgingCriteria>."): Timeline and FAQ. */
+export const judgingCriteria = 'the idea, the craft and how well the entry answers the brief'
+
 function requirements(whatToSubmit, formatAndSpecs) {
   return [
     { label: 'What to submit', text: whatToSubmit },
@@ -86,7 +89,7 @@ export const categories = [
     index: '05',
     name: 'Motion',
     briefName: 'Motion / Animation',
-    tagline: 'Looping or narrative animation, any duration.',
+    tagline: 'Looping or narrative animation, up to 60 seconds.',
     color: 'var(--cat-motion)', // Cinder
     buttonColor: 'cinder', // cream in dark mode (see CategoryPicker.css)
     onColor: 'var(--text-static-cream)',
@@ -106,6 +109,11 @@ export const allCategories = {
   buttonColor: 'cinder', // cream in dark mode (see CategoryPicker.css)
   onColor: 'var(--text-on-accent)',
 }
+
+/** "Poster, Web App, Mobile App, Illustration, and Motion / Animation" (homepage, FAQ). */
+export const categoryList = categories
+  .map((category, index) => (index === categories.length - 1 ? 'and ' : '') + (category.briefName ?? category.name))
+  .join(', ')
 
 export function getCategory(id) {
   return id === allCategories.id ? allCategories : categories.find((category) => category.id === id)

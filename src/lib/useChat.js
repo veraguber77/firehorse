@@ -24,7 +24,8 @@ export const STARTER_QUESTIONS = [
 const PLACEHOLDER_REPLY =
   "I'm still being saddled up! Answers are coming soon. Meanwhile, [the FAQ page](/faq) has the essentials."
 
-const ERROR_REPLY = 'Sorry, something went wrong on my side. Please try again in a moment.'
+// Fixed message from docs/ask-firehorse-assistant.md.
+const ERROR_REPLY = 'Firehorse is resting. [The FAQ](/faq) has the essentials.'
 
 const STORAGE_KEY = 'firehorse-ask-chat'
 

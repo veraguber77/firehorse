@@ -94,6 +94,23 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 
 Notes: the disclaimer is centred in both states (Figma had it left-aligned on Welcome). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
 
+## Content (Dec 1)
+
+Competition facts now follow `docs/ask-firehorse-assistant.md`. Shared facts are written once: dates and the prize in `src/timeline.js`, the category list and judging criteria in `src/categories.js`, the contact email (placeholder) in `src/faq.js`.
+
+### Dates
+
+Not changed yet (the timeline may move to February 2027). Change these together:
+
+- **`src/timeline.js`**, the one source for most of the site: `date`, `listDate` and the deadline `time` of all four stages. From there they reach the Timeline page (tickets, bands, intro line, closing line), the homepage timeline teaser, the footer, the FAQ "When do submissions open and close?" and "When are winners announced?", and the homepage description in `src/pageMeta.js`.
+- Written by hand, marked `TODO(dates)` where it's code:
+  - `src/faq.js`: the short answer "October 1 to November 14, 2026." (homepage FAQ card).
+  - `src/pages/Home.jsx`: hero line "Submissions close November 14."; statement band "Submissions open October 1 and close November 14, 2026."
+  - `src/pages/Timeline.jsx`: intro line "Submissions are open now" (only true while they are).
+  - `index.html`: the fallback description and og:description, "Submissions close November 14, 2026." (the build writes each page's own).
+  - `docs/ask-firehorse-assistant.md`: the Timeline facts.
+- The year 2026 as the competition's name (keep or change by decision): homepage hero overline and title, `src/pageMeta.js` titles, the /ask greeting and page description, the footer ©. The Fire Horse year's start, February 17, 2026, is in `Home.jsx` and the FAQ "Why the Fire Horse?" (a fact about the zodiac, not a deadline).
+
 ## Performance
 
 Lighthouse, median of 3, `vite preview`. LCP is the largest item on screen, CLS how much the page jumps.

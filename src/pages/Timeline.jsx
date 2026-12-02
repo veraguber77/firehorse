@@ -2,7 +2,7 @@ import Button from '../components/Button.jsx'
 import Gradient from '../components/Gradient.jsx'
 import SectionNav from '../components/SectionNav.jsx'
 import { useCurrentSection } from '../lib/useCurrentSection.js'
-import { stages } from '../timeline.js'
+import { getStage, stages } from '../timeline.js'
 import gradientIntroA from '../assets/timeline/gradient-intro-a.webp'
 import gradientIntroB from '../assets/timeline/gradient-intro-b.webp'
 import gradientClosing from '../assets/home/gradient-closing.webp'
@@ -11,6 +11,7 @@ import horseHead from '../assets/horse-head-timeline.svg?raw'
 import './Timeline.css'
 
 const stageIds = stages.map((stage) => stage.id)
+const deadline = getStage('deadline')
 const middleOfScreen = () => window.innerHeight / 2
 
 /** Timeline page — Figma "Timeline Page" (light 262:4250, dark 322:9420). */
@@ -56,8 +57,9 @@ export default function Timeline() {
 
         <div className="timeline-intro__content">
           <p className="timeline-intro__lede">
-            Firehorse runs in four stages. Submissions are open now and close on November 14, 2026. Judging and
-            the winners’ reveal follow.
+            {/* TODO(dates): "open now" is only true while submissions are open. */}
+            Firehorse runs in four stages. Submissions are open now and close on {deadline.date}. Judging and the
+            winners’ reveal follow.
           </p>
           {/* Stage tickets: body on the left, coloured date stub on the right. */}
           <ol className="timeline-intro__list">
@@ -132,7 +134,7 @@ export default function Timeline() {
           inset={[6.86, 5.74, 7.21, 5.69]}
         />
         <p className="timeline-closing__title">Let your flame run wild.</p>
-        <p className="timeline-closing__text">Submissions close November 14, 2026.</p>
+        <p className="timeline-closing__text">Submissions close {deadline.date}.</p>
       </section>
     </div>
   )

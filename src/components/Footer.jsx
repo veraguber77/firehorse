@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import Button from './Button.jsx'
+import { getStage } from '../timeline.js'
 import './Footer.css'
 import logoForLight from '../assets/logo-sky-blue-dark.svg'
 import logoForDark from '../assets/logo-deep-blue-light.svg'
@@ -32,6 +33,8 @@ const columns = [
   },
 ]
 
+const deadline = getStage('deadline')
+
 /** Site footer — Figma "Footer / Light" (294:1177) and "Footer / Dark" (336:662). */
 export default function Footer() {
   return (
@@ -40,7 +43,7 @@ export default function Footer() {
         <div className="footer__cta">
           <h2 className="footer__cta-title">Ready to enter?</h2>
           <p className="footer__cta-text">
-            Submissions close November 14, 2026 at 11:59 PM PT. Free to enter, open to everyone.
+            Submissions close {deadline.date} at {deadline.time}. Free to enter, open to designers worldwide.
           </p>
           <Button color="red" className="footer__cta-button" href="#submit">
             Submit an Entry

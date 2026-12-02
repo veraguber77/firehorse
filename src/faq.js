@@ -2,7 +2,19 @@
  * FAQ content — Figma "FAQ Page" (light 262:4326, dark 322:9511).
  * One entry per topic, in page order. `id` is also the #anchor on the FAQ page.
  * `shortAnswer` is the one-line version for the homepage teaser card; the FAQ page shows `answer`.
+ * Facts follow docs/ask-firehorse-assistant.md. Dates, the prize, the category list and the
+ * judging criteria come from timeline.js and categories.js, so they're written once.
  */
+import { categoryList, judgingCriteria } from './categories.js'
+import { getStage, prize } from './timeline.js'
+
+const open = getStage('open')
+const deadline = getStage('deadline')
+const winners = getStage('winners')
+
+// Placeholder until the Contact us page exists.
+export const CONTACT_EMAIL = 'firehorse@gmail.com'
+
 export const faqTopics = [
   {
     id: 'entering',
@@ -10,18 +22,44 @@ export const faqTopics = [
     items: [
       {
         question: 'Who can enter?',
-        answer: 'Anyone, anywhere. Students, freelancers and studio designers are all welcome.',
+        answer: 'Designers anywhere in the world. Students, freelancers and studio designers are all welcome.',
         shortAnswer: 'The competition is open to designers worldwide.',
       },
       {
         question: 'How many categories can I enter?',
-        answer: 'Choose from five categories. You can enter one, so pick the one that fits your work best.',
+        answer: 'One. Each person sends one entry, in one category, so pick the one that fits your work best.',
         shortAnswer: 'One. Pick the category that fits your work best.',
       },
       {
         question: 'Is there an entry fee?',
         answer: 'No. Firehorse is free to enter and open to designers everywhere.',
         shortAnswer: 'No. Firehorse is free to enter.',
+      },
+      {
+        question: 'Can I enter as a team?',
+        answer: 'No. Entries are from individuals only, so no team or group entries.',
+      },
+      {
+        question: 'Is there an age limit?',
+        answer: 'No. There’s no age limit.',
+      },
+      {
+        question: 'Can I enter work I’ve already published?',
+        answer: 'No. Entries must be new work that hasn’t been published before.',
+      },
+      {
+        question: 'How do I enter?',
+        answer:
+          'Create an account, choose a category and read its brief. Then make the work and upload your final files with a short process note before the deadline.',
+      },
+      {
+        question: 'Can I edit my entry after submitting it?',
+        answer: 'No. Entries can’t be edited once they’re submitted, so check your files before you send them.',
+      },
+      {
+        question: 'Who owns my work?',
+        answer:
+          'You do. Designers keep ownership of their work. By entering, they give Firehorse permission to display their entry on the site and in promotion of the competition, always credited to them.',
       },
     ],
   },
@@ -31,12 +69,16 @@ export const faqTopics = [
     items: [
       {
         question: 'Is AI allowed?',
-        answer: "Yes. AI is welcome as a tool, but it isn't required. This isn't an AI art competition.",
-        shortAnswer: "Yes, as a tool. It isn't required.",
+        answer: 'Yes. AI is welcome as a tool, but it isn’t required. This isn’t an AI art competition.',
+        shortAnswer: 'Yes, as a tool. It isn’t required.',
       },
       {
         question: 'Do I have to say how I used AI?',
         answer: 'Each entry includes a short process note, including any AI tools you used.',
+      },
+      {
+        question: 'Does using AI affect judging?',
+        answer: 'No. AI use is neither rewarded nor penalized.',
       },
     ],
   },
@@ -46,12 +88,13 @@ export const faqTopics = [
     items: [
       {
         question: 'When do submissions open and close?',
-        answer: 'Submissions open October 1, 2026 and close November 14, 2026 at 11:59 PM PT.',
+        answer: `Submissions open ${open.date} and close ${deadline.date} at ${deadline.time}.`,
+        // TODO(dates): shortened by hand; update with the timeline.
         shortAnswer: 'October 1 to November 14, 2026.',
       },
       {
         question: 'When are winners announced?',
-        answer: 'December 5th. Every entrant gets their results by email.',
+        answer: `${winners.date}. Every entrant gets their results by email.`,
       },
     ],
   },
@@ -61,7 +104,7 @@ export const faqTopics = [
     items: [
       {
         question: 'What are the categories?',
-        answer: 'Poster, Web App, Mobile App, Illustration, and Motion/Animation.',
+        answer: `${categoryList}.`,
       },
     ],
   },
@@ -69,11 +112,21 @@ export const faqTopics = [
     id: 'judging',
     name: 'Judging',
     items: [
-      { question: 'Who judges the entries?', answer: 'A panel of volunteer senior designers.' },
+      {
+        question: 'Who judges the entries?',
+        answer: 'A panel of volunteer senior designers. Their names haven’t been announced yet.',
+      },
+      {
+        question: 'How are entries judged?',
+        answer: `On ${judgingCriteria}. It’s the same for all five categories.`,
+      },
       {
         question: 'What do winners get?',
-        answer:
-          '$1,000 and a featured page on the Firehorse site until the next zodiac year, plus a feature on our social channels.',
+        answer: `The winner in each category gets ${prize}.`,
+      },
+      {
+        question: 'How is the prize money paid?',
+        answer: 'By check, sent in the mail.',
       },
     ],
   },
@@ -85,6 +138,10 @@ export const faqTopics = [
         question: 'Why the Fire Horse?',
         answer:
           '2026 is the Year of the Fire Horse, which comes around once every sixty years. The current one began February 17, 2026.',
+      },
+      {
+        question: 'How can I contact Firehorse?',
+        answer: `Email ${CONTACT_EMAIL}.`,
       },
     ],
   },
