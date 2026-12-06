@@ -1,0 +1,65 @@
+/*
+ * Privacy page. No new design: the FAQ header's Display title and Body Large lede, then
+ * Heading 4 titles and Body text, all from src/styles/tokens.css.
+ */
+.privacy-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-24);
+  padding: var(--spacing-96) var(--gutter) 56px;
+  border-bottom: 1px solid var(--border-default);
+}
+
+/* Firehorse/Display, as .faq-header__title */
+.privacy-header__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 900;
+  line-height: 0.8333;
+  text-transform: uppercase;
+  color: var(--text-brand-primary);
+}
+
+/* Firehorse/Body Large, as .faq-header__lede */
+.privacy-header__lede {
+  width: 440px;
+  max-width: 100%;
+  font-size: var(--fs-body-lg);
+  font-weight: 500;
+  line-height: 1.2222;
+  color: var(--text-secondary);
+}
+
+.privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-40);
+  max-width: calc(720px + 2 * var(--gutter));
+  padding: var(--spacing-64) var(--gutter) var(--spacing-96);
+}
+
+.privacy-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+}
+
+/* Firehorse/Heading 4 */
+.privacy-section__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--text-brand-primary);
+}
+
+/* Firehorse/Body */
+.privacy-section__text {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-primary);
+}

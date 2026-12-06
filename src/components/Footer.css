@@ -153,6 +153,11 @@
   opacity: var(--footer-muted-opacity);
 }
 
+/* The Privacy link beside the copyright: same colour, underlined like every text link. */
+.footer__privacy {
+  margin-left: var(--spacing-12);
+}
+
 /* ---------- Tablet: the call to action on top, the three columns in a row ---------- */
 @media (width < 1024px) {
   .footer__main {

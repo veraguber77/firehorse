@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * BurnReveal (Vera's): a full-screen sheet of paper over the site until the visitor clicks. A fire
+ * BurnReveal (the designer's): a full-screen sheet of paper over the site until the visitor clicks. A fire
  * then starts where they clicked and burns outward with a ragged, glowing ember edge that reveals
  * the page underneath.
  *

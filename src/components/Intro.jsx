@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import './Intro.css'
 
 /**
- * The fire landing animation (Vera's BurnReveal), on the first page a visitor opens, any route.
+ * The fire landing animation (the designer's BurnReveal), on the first page a visitor opens, any route.
  *
  * - Shows once per device: `firehorse-intro-seen` in localStorage is set when the fire is lit, so
  *   leaving before clicking shows it again next time.

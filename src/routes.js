@@ -3,6 +3,7 @@ import Categories from './pages/Categories.jsx'
 import Timeline from './pages/Timeline.jsx'
 import Faq from './pages/Faq.jsx'
 import Ask from './pages/Ask.jsx'
+import Privacy from './pages/Privacy.jsx'
 
 /**
  * One entry per page. `id` is the value passed to <Nav current>;
@@ -15,6 +16,7 @@ export const routes = [
   { id: 'timeline', path: '/timeline', label: 'Timeline', Component: Timeline, inNav: true },
   { id: 'faq', path: '/faq', label: 'FAQ', Component: Faq, inNav: true },
   { id: 'ask', path: '/ask', label: 'Ask Firehorse', Component: Ask, focus: true },
+  { id: 'privacy', path: '/privacy', label: 'Privacy', Component: Privacy },
 ]
 
 export const navLinks = routes.filter((route) => route.inNav)

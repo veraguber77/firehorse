@@ -94,7 +94,10 @@ export default function Footer() {
           />
         </div>
         <p className="footer__copyright">
-          © 2026 Firehorse Design Competition. All rights reserved.
+          © 2026 Firehorse Design Competition. All rights reserved.{' '}
+          <Link className="footer__privacy" to="/privacy">
+            Privacy
+          </Link>
         </p>
       </div>
     </footer>

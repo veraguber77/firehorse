@@ -284,7 +284,7 @@ export default function Ask() {
           </form>
           <p id="ask-disclaimer" className="ask-disclaimer">
             Firehorse only answers questions about the competition. Answers are AI-generated, so check the FAQ for
-            anything official.
+            anything official. <Link to="/privacy">Privacy</Link>
           </p>
         </div>
       </div>

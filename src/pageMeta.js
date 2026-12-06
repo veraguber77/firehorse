@@ -46,6 +46,13 @@ export const pageMeta = {
       'Ask the Firehorse assistant about the 2026 competition: categories, dates, rules and judging.',
     preload: [],
   },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy — Firehorse',
+    description:
+      'What the Firehorse site keeps about you: a theme choice in your browser, a chat that stays in your tab, and no tracking.',
+    preload: [],
+  },
 }
 
 export const notFoundMeta = {

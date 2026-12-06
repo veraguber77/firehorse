@@ -94,12 +94,23 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 
 Notes: the disclaimer is centred in both states (Figma had it left-aligned on Welcome). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
 
+## Privacy page (Dec 6)
+
+`/privacy` (`src/pages/Privacy.jsx`), not in the nav. Linked from the footer's bottom row, beside the copyright, and from the `/ask` disclaimer. It reuses the FAQ header's type (Display title, Body Large lede), then Heading 4 titles and Body text.
+
+Each point was checked against the code:
+- **Saved in the browser:** `firehorse-theme` and `firehorse-intro-seen` (localStorage). sessionStorage also holds the chat, the scroll positions and the /ask return page, for this tab only.
+- **Chat:** questions go to Anthropic via `api/chat.js`, which keeps nothing (it logs only an error class and status). The conversation is in sessionStorage.
+- **Spam:** `api/_lib/rateLimit.js` keys counts on a SHA-256 hash of the IP; minute counts expire after 90 s, day counts after 2 days.
+- **No analytics, ads or cookies** in the site's own code; no analytics package is installed.
+- **BotID:** its npm client stores nothing in the browser. It loads a challenge script from Vercel (Kasada) on the deployed site only. That script couldn't be inspected locally, and Vercel's docs don't say whether it stores anything. **To check on the deployment:** DevTools → Application → Cookies / Local Storage after sending a chat message. If it sets something, add it to the page.
+
 ## Fire intro (Dec 6)
 
-Vera's `BurnReveal` (shader and look kept) is the landing animation, in `src/components/Intro.jsx` + `BurnReveal.jsx`.
+The designer's `BurnReveal` (shader and look kept) is the landing animation, in `src/components/Intro.jsx` + `BurnReveal.jsx`.
 
 - **When:** the first page a visitor opens on a device, any route including `/ask`. `firehorse-intro-seen` (localStorage) is set when the fire is lit, so leaving before clicking shows it again. `?intro` on any address replays it without reading or changing the flag.
-- **Skipped** with reduced motion, without WebGL, or if localStorage can't be used (it would otherwise show on every visit). Vera's fade fallback is gone.
+- **Skipped** with reduced motion, without WebGL, or if localStorage can't be used (it would otherwise show on every visit). Its fade fallback is gone.
 - **Speed:** BurnReveal is its own 8 KB chunk (3.7 KB gzipped), downloaded only when the intro shows. Until it arrives, a plain sheet of the same colour covers the page.
 - **Colours** are read from `tokens.css` when the sheet mounts: paper Kindling 600 (Light) / Cinder 600 (Dark), ripple Inferno 600. In the shader: Ember 600, Inferno 600, Afterglow 600, Blaze 600, and for the hot colours that had no token the nearest ones: Ember 200 (warm-white core), Ember 400 (flame yellow), Ember 100 (white-hot).
 - **Sheet:** just the paper and the pulsing cursor ripple (logo and "Click anywhere to enter" removed on request, Dec 6). The ripple starts in the centre, follows the mouse, and stays put on touch screens. A tap lights the fire from the tap point.
