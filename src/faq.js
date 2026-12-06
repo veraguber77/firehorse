@@ -13,7 +13,7 @@ const deadline = getStage('deadline')
 const winners = getStage('winners')
 
 // Placeholder until the Contact us page exists.
-export const CONTACT_EMAIL = 'firehorse@gmail.com'
+export const CONTACT_EMAIL = 'firehorse@example.com'
 
 export const faqTopics = [
   {

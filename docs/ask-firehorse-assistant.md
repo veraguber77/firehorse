@@ -124,7 +124,7 @@ Every entry includes a process note.
 - Prize money is paid by check, sent in the mail.
 
 ### Contact
-- For questions this chat can't answer: firehorse@gmail.com
+- For questions this chat can't answer: firehorse@example.com
 
 ### Not announced yet (say so, don't guess)
 Judges' names, and late entries or extensions. For these, say it hasn't been announced yet and
