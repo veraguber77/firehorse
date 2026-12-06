@@ -143,5 +143,5 @@ These are set in code, so the model never writes them. They're for the Claude Co
 | Error or spend cap reached | Firehorse is resting. [The FAQ](/faq) has the essentials. |
 | After ~10 turns | That's a full gallop! For anything else, [the FAQ](/faq) has the essentials. |
 
-The error message replaces ERROR_REPLY in useChat.js. The brief says "Check the FAQ below", but
+The code keeps these in src/lib/chatConfig.js (used by useChat.js and api/chat.js). The brief says "Check the FAQ below", but
 /ask has no FAQ below it, so it links to /faq instead.

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { ERROR_REPLY, MAX_LENGTH } from './chatConfig.js'
 
 /**
  * Ask Firehorse: everything the chat knows and does, in one place. The page (src/pages/Ask.jsx)
- * only draws it. Wiring the AI only touches `fetchReply` below.
+ * only draws it. Answers come from api/chat.js (Claude), which also applies the limits.
  */
 
-export const MAX_LENGTH = 500
+export { MAX_LENGTH }
 
 /** Firehorse's opening line, shown above the first question (not sent to the AI). */
 export const GREETING =
@@ -20,25 +21,27 @@ export const STARTER_QUESTIONS = [
   'How is it judged?',
 ]
 
-// Replies may hold links as [label](/path); the page turns them into real links.
-const PLACEHOLDER_REPLY =
-  "I'm still being saddled up! Answers are coming soon. Meanwhile, [the FAQ page](/faq) has the essentials."
-
-// Fixed message from docs/ask-firehorse-assistant.md.
-const ERROR_REPLY = 'Firehorse is resting. [The FAQ](/faq) has the essentials.'
+// How long to wait for an answer before showing ERROR_REPLY.
+const REPLY_TIMEOUT_MS = 30_000
 
 const STORAGE_KEY = 'firehorse-ask-chat'
 
 /**
  * Gets Firehorse's answer to `text`. `history` is the conversation so far, oldest first, as
- * { role: 'user' | 'assistant', text }. Resolves to the reply text.
+ * { role: 'user' | 'assistant', text }. Resolves to the reply text, which may hold links as
+ * [label](/path) (the page turns them into real links).
  */
 async function fetchReply(text, history) {
-  // TODO(ai-assistant): call the real API here with `history` and `text`, and return its reply.
-  void text
-  void history
-  await new Promise((resolve) => setTimeout(resolve, 1000))
-  return PLACEHOLDER_REPLY
+  const response = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: text, history }),
+    signal: AbortSignal.timeout(REPLY_TIMEOUT_MS),
+  })
+  // The server answers every case, limits and errors included, with { reply }.
+  const data = await response.json()
+  if (typeof data?.reply !== 'string' || !data.reply) throw new Error('No reply')
+  return data.reply
 }
 
 function load() {

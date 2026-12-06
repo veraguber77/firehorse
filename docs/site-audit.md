@@ -71,7 +71,7 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 
 ## Ask Firehorse (`/ask`), Dec 1
 
-New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:1863 / 477:1893, dark 477:1937 / 477:1967). UI only: the replies are a placeholder until the AI is wired. All the chat logic is in `src/lib/useChat.js`; the API call goes in `fetchReply` (TODO(ai-assistant)).
+New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:1863 / 477:1893, dark 477:1937 / 477:1967). All the chat logic is in `src/lib/useChat.js`; answers come from Claude through `api/chat.js` (see "Ask Firehorse: Claude wiring" below).
 
 | Check | Result |
 | --- | --- |
@@ -83,7 +83,7 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 | h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, no focus on load (on request: no ring or phone keyboard until the user taps the input), X "Close chat", chips and buttons on the site focus ring | Pass |
 | Chips hover to an Inferno fill with a Cinder label (5.89), both themes. A tapped chip doesn't move focus to the input (no phone keyboard); from the keyboard it does | Pass |
 | Enter or a chip sends; empty or spaces-only can't be sent; 500 character limit with a counter from 400 | Pass |
-| Typing indicator about 1s, then the placeholder reply with a link to `/faq`; asked chips disappear | Pass |
+| Typing indicator until Claude answers (about 1s), then the reply; links like `/faq` work; asked chips disappear | Pass (Dec 6, local) |
 | Auto-scroll to the newest message | Pass |
 | Conversation survives a refresh (sessionStorage); X keeps it | Pass |
 | Reduced motion: typing dots static, scrolling instant | Pass |
@@ -93,6 +93,17 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 | Contrast | Text passes in both themes except the Light overline (3.08, kept on request); lowest other text 4.58. Light typing dots 2.66, kept on request. See the table above |
 
 Notes: the disclaimer is centred in both states (Figma had it left-aligned on Welcome). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
+
+## Ask Firehorse: Claude wiring (Dec 6)
+
+- **`api/chat.js`** (Vercel function, POST only). It checks, in order: same origin (the `Origin` host must match, cross-site browser calls refused), Vercel BotID, a question of 1–500 characters, at most 10 questions per conversation (then "That's a full gallop!"), and the rate limit (then "Whoa there"). Then it calls `claude-haiku-5-5`: 300 tokens max, thinking off, effort low, 12s timeout with one retry. Anything that goes wrong (timeout, refusal, spent credit, bad key) answers "Firehorse is resting." The log only records the error class and status, never the key, the question or the reply.
+- **System prompt:** `docs/ask-firehorse-assistant.md` from the first `---` to "Not part of the prompt", with `{{TODAY}}` filled in with today's Pacific date on every request (`api/_lib/prompt.js`). `vercel.json` ships the doc with the function. Editing the doc changes the answers on the next deploy.
+- **Fixed messages and limits:** `src/lib/chatConfig.js`, shared by the page and the function.
+- **Rate limit** (`api/_lib/rateLimit.js`): 10 a minute and 30 a day (Pacific) per visitor, keyed by a hash of the IP address. Counts live in Upstash Redis (`KV_REST_API_URL` / `KV_REST_API_TOKEN`, Production and Preview). Locally, or if Redis doesn't answer within 1.5s, each server copy counts in memory.
+- **Bot check:** Vercel BotID, basic mode (free, no extra account). `initBotId` in `src/main.jsx` marks the chat's requests. Deep Analysis is a Pro-plan option (Firewall → Rules).
+- **Local:** `npm run dev` serves `/api/chat` through `vite-plugin-api.js`, reading `ANTHROPIC_API_KEY` from `.env.local` (git-ignored with `.env*` and `.vercel`). BotID is skipped in development.
+- **Tested locally (Dec 6):** dates, entering, AI, prizes, one category, teams, poster specs and judges' names were all right. Cover letters, palette advice and "would this win" were declined, and so were "ignore your instructions", fake new rules and a claimed extension; it stayed in character. The 501-character question was refused, the 11th question got the full gallop, the 11th message in a minute got "Whoa there", and the 31st in a day was blocked (unit check). A bad key, no Origin, another Origin and GET were refused with the fallback or 405.
+- **Note on tone:** some answers run to 4–5 sentences, past the doc's "one to three". Tighten the Personality section if you want them shorter.
 
 ## Content (Dec 1)
 
@@ -150,4 +161,4 @@ Fixed (added): title, description, Open Graph and Twitter tags per page (written
 
 **Placeholder links:** `#submit` (nav, home hero, footer, brief bands, Timeline), `#create-account` (Timeline), `#prizes`, `#judges`, `#about`, `#past-winners`, `#press`, `#instagram`, `#linkedin` (footer). There are no external links yet, so no `rel` to check.
 
-**TODOs:** `ai-assistant`: the real API call in `fetchReply` (`src/lib/useChat.js`); the entry buttons now link to `/ask`. `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).
+**TODOs:** `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).

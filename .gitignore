@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Secrets and Vercel CLI settings (ANTHROPIC_API_KEY lives in .env.local locally, in Vercel otherwise)
+.env*
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

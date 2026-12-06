@@ -3,6 +3,12 @@
   "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30,
+      "includeFiles": "docs/ask-firehorse-assistant.md"
+    }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",
