@@ -27,7 +27,10 @@ export const prize =
 const DEADLINE_TIME = '11:59 PM PT'
 const DEADLINE_NOTE = 'the last day of the Year of the Fire Horse'
 
-export const stages = [
+// A date never breaks across lines ("February 5," / "2027"); a range may break at its dash.
+const keepTogether = (text) => text.replace(/(?<!–) (?!–)/g, ' ')
+
+const stageList = [
   {
     id: 'open',
     name: 'Submissions open',
@@ -57,7 +60,7 @@ export const stages = [
   {
     id: 'judging',
     name: 'Judging period',
-    listDate: 'February 6 – 19, 2027',
+    listDate: 'Feb 6 – 19, 2027',
     date: 'February 6 – 19, 2027',
     title: 'The judges review',
     body: `A panel of volunteer senior designers reviews every entry in all five categories, looking at ${judgingCriteria}. AI use is neither rewarded nor penalized.`,
@@ -68,7 +71,7 @@ export const stages = [
   {
     id: 'winners',
     name: 'Winners announced',
-    listDate: 'February 20, 2027',
+    listDate: 'Feb 20, 2027',
     date: 'February 20, 2027',
     title: 'Winners revealed',
     body: `The winner in each category gets ${prize}. Every entrant gets their results by email.`,
@@ -77,6 +80,8 @@ export const stages = [
     ink: 'cream',
   },
 ]
+
+export const stages = stageList.map((stage) => ({ ...stage, date: keepTogether(stage.date) }))
 
 /** A stage by id: 'open' | 'deadline' | 'judging' | 'winners'. */
 export const getStage = (id) => stages.find((stage) => stage.id === id)

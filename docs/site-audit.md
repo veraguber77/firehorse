@@ -104,6 +104,8 @@ The timeline moved to February 2027: submissions open October 1, 2026; entry dea
 
 - **`src/timeline.js`** is the one source: `date`, `listDate`, the deadline `time` and `note`. Everything else reads from it: the Timeline page (intro line, bands, closing line), the homepage hero line, statement band and timeline teaser, the FAQ answers and the homepage FAQ card's short answer, the footer, and the page descriptions in `src/pageMeta.js`.
 - The one hand-written copy: the fallback description and og:description in `index.html`. The build replaces them with `pageMeta.js`'s, so it only shows in dev. Change it with the timeline.
+- `listDate` (the Timeline intro tickets, homepage teaser) uses one short format: Oct 1, 2026 / Feb 5, 2027 / Feb 6 – 19, 2027 / Feb 20, 2027. The tickets list is hidden at every width (`Timeline.css`, `.timeline-intro__list { display: none }`); checked by forcing it visible.
+- `date` is exported with non-breaking spaces, so a date never splits across lines ("February 5," / "2027" at 390px on the Timeline intro); a range can still break at its dash. Checked at 390 and 768, Light and Dark: hero, statement band, FAQ card 03, Timeline intro, footer — no overflow.
 - The Timeline intro now reads "Submissions are open from October 1, 2026 to February 5, 2027", which stays true after the deadline (it used to say "open now").
 - No date TODO markers are left. /ask and the 404 page have no dates.
 - Unchanged on purpose: the year 2026 as the competition's name (hero overline and title, page titles, the /ask greeting, the footer ©) and the Fire Horse year's start, February 17, 2026.
