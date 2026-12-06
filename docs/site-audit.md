@@ -94,6 +94,18 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 
 Notes: the disclaimer is centred in both states (Figma had it left-aligned on Welcome). The pill hugs the Figma 60px; the send button is Button.css's red one, so hover and disabled match the other buttons.
 
+## Fire intro (Dec 6)
+
+Vera's `BurnReveal` (shader and look kept) is the landing animation, in `src/components/Intro.jsx` + `BurnReveal.jsx`.
+
+- **When:** the first page a visitor opens on a device, any route including `/ask`. `firehorse-intro-seen` (localStorage) is set when the fire is lit, so leaving before clicking shows it again. `?intro` on any address replays it without reading or changing the flag.
+- **Skipped** with reduced motion, without WebGL, or if localStorage can't be used (it would otherwise show on every visit). Vera's fade fallback is gone.
+- **Speed:** BurnReveal is its own 8 KB chunk (3.7 KB gzipped), downloaded only when the intro shows. Until it arrives, a plain sheet with the same colour, logo and line covers the page.
+- **Colours** are read from `tokens.css` when the sheet mounts: paper Kindling 600 (Light) / Cinder 600 (Dark), ripple Inferno 600. In the shader: Ember 600, Inferno 600, Afterglow 600, Blaze 600, and for the hot colours that had no token the nearest ones: Ember 200 (warm-white core), Ember 400 (flame yellow), Ember 100 (white-hot).
+- **Sheet:** the theme's logo and "Click anywhere to enter" (Neue Haas Text 500, Body Large, placeholder copy). The cursor ripple rests just below the line (Vera's was dead centre, on top of the logo), follows the mouse, and stays put on touch screens. A tap lights the fire from the tap point.
+- **Accessibility:** while the sheet is up, `#root` is inert and the page doesn't scroll. The sheet is a button named "Firehorse. Click anywhere to enter", focused on load, and Enter or Space lights it from the centre. When it has burned away, inert and scrolling are restored, and the first Tab reaches "Skip to content".
+- **Tested Dec 6** (production build and dev): first visit shows it and later visits don't; `?intro` replays, also on a fresh device without setting the flag; leaving early shows it again; reduced motion and no WebGL skip it and don't download it; Light and Dark at 1440; touch at 390; keyboard only (Enter and Space). No console errors.
+
 ## Ask Firehorse: Claude wiring (Dec 6)
 
 - **`api/chat.js`** (Vercel function, POST only). It checks, in order: same origin (the `Origin` host must match, cross-site browser calls refused), Vercel BotID, a question of 1–500 characters, at most 10 questions per conversation (then "That's a full gallop!"), and the rate limit (then "Whoa there"). Then it calls `claude-haiku-5-5`: 300 tokens max, thinking off, effort low, 12s timeout with one retry. Anything that goes wrong (timeout, refusal, spent credit, bad key) answers "Firehorse is resting." The log only records the error class and status, never the key, the question or the reply.
