@@ -1,7 +1,5 @@
 import { lazy, Suspense, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import logoForLight from '../assets/logo-red-dark.svg'
-import logoForDark from '../assets/logo-red-light.svg'
 import './Intro.css'
 
 /**
@@ -11,8 +9,8 @@ import './Intro.css'
  *   leaving before clicking shows it again next time.
  * - Skipped entirely with reduced motion or without WebGL (and if localStorage can't be used).
  * - `?intro` on any address replays it, ignoring and not changing the flag (for testing).
- * - BurnReveal is only downloaded when it will show. Until it arrives, a plain sheet with the same
- *   colour, logo and line covers the page, so nothing flashes.
+ * - BurnReveal is only downloaded when it will show. Until it arrives, a plain sheet of the same
+ *   colour covers the page, so nothing flashes.
  * - While the sheet is up, the page behind (#root) is inert: keyboard and screen readers can't
  *   reach it. The sheet takes focus, so Enter or Space lights it.
  */
@@ -68,24 +66,12 @@ export default function Intro() {
   }
 
   const paper = dark ? 'cinder-600' : 'kindling-600'
-  const sheet = (
-    <div className="intro__content">
-      <img className="intro__logo" src={dark ? logoForDark : logoForLight} width="466" height="287" alt="" />
-      <p className="intro__hint">Click anywhere to enter</p>
-    </div>
-  )
 
   return createPortal(
     <Suspense
-      fallback={
-        <div className="intro__waiting" style={{ background: `var(--color-${paper})` }}>
-          {sheet}
-        </div>
-      }
+      fallback={<div className="intro__waiting" style={{ background: `var(--color-${paper})` }} />}
     >
-      <BurnReveal paper={paper} label="Firehorse. Click anywhere to enter" onIgnite={markSeen} onDone={() => setOpen(false)}>
-        {sheet}
-      </BurnReveal>
+      <BurnReveal paper={paper} label="Enter Firehorse" onIgnite={markSeen} onDone={() => setOpen(false)} />
     </Suspense>,
     document.body,
   )

@@ -100,10 +100,10 @@ Vera's `BurnReveal` (shader and look kept) is the landing animation, in `src/com
 
 - **When:** the first page a visitor opens on a device, any route including `/ask`. `firehorse-intro-seen` (localStorage) is set when the fire is lit, so leaving before clicking shows it again. `?intro` on any address replays it without reading or changing the flag.
 - **Skipped** with reduced motion, without WebGL, or if localStorage can't be used (it would otherwise show on every visit). Vera's fade fallback is gone.
-- **Speed:** BurnReveal is its own 8 KB chunk (3.7 KB gzipped), downloaded only when the intro shows. Until it arrives, a plain sheet with the same colour, logo and line covers the page.
+- **Speed:** BurnReveal is its own 8 KB chunk (3.7 KB gzipped), downloaded only when the intro shows. Until it arrives, a plain sheet of the same colour covers the page.
 - **Colours** are read from `tokens.css` when the sheet mounts: paper Kindling 600 (Light) / Cinder 600 (Dark), ripple Inferno 600. In the shader: Ember 600, Inferno 600, Afterglow 600, Blaze 600, and for the hot colours that had no token the nearest ones: Ember 200 (warm-white core), Ember 400 (flame yellow), Ember 100 (white-hot).
-- **Sheet:** the theme's logo and "Click anywhere to enter" (Neue Haas Text 500, Body Large, placeholder copy). The cursor ripple rests just below the line (Vera's was dead centre, on top of the logo), follows the mouse, and stays put on touch screens. A tap lights the fire from the tap point.
-- **Accessibility:** while the sheet is up, `#root` is inert and the page doesn't scroll. The sheet is a button named "Firehorse. Click anywhere to enter", focused on load, and Enter or Space lights it from the centre. When it has burned away, inert and scrolling are restored, and the first Tab reaches "Skip to content".
+- **Sheet:** just the paper and the pulsing cursor ripple (logo and "Click anywhere to enter" removed on request, Dec 6). The ripple starts in the centre, follows the mouse, and stays put on touch screens. A tap lights the fire from the tap point.
+- **Accessibility:** while the sheet is up, `#root` is inert and the page doesn't scroll. The sheet is a button named "Enter Firehorse", focused on load, and Enter or Space lights it from the centre. When it has burned away, inert and scrolling are restored, and the first Tab reaches "Skip to content".
 - **Tested Dec 6** (production build and dev): first visit shows it and later visits don't; `?intro` replays, also on a fresh device without setting the flag; leaving early shows it again; reduced motion and no WebGL skip it and don't download it; Light and Dark at 1440; touch at 390; keyboard only (Enter and Space). No console errors.
 
 ## Ask Firehorse: Claude wiring (Dec 6)

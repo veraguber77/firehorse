@@ -132,7 +132,7 @@ void main() {
 
 const RIPPLE_CSS = `
 .br-ripple { position: absolute; left: 0; top: 0; pointer-events: none;
-  transform: translate(50vw, calc(50vh + 180px)); transition: transform 90ms ease-out; }
+  transform: translate(50vw, 50vh); transition: transform 90ms ease-out; }
 .br-ring { position: absolute; left: -64px; top: -64px; width: 128px; height: 128px;
   border: 2.5px solid; border-radius: 50%; opacity: 0; box-sizing: border-box;
   animation: br-ring 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
@@ -331,7 +331,7 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
         </div>
       )}
       {phase === 'idle' && (
-        // Starts below the logo and line (where it stays on touch screens), then follows the mouse.
+        // Starts in the centre (where it stays on touch screens), then follows the mouse.
         <div ref={rippleRef} aria-hidden="true" className="br-ripple">
           {[0, 1, 2].map((i) => (
             <span key={i} className="br-ring" style={{ borderColor: rippleColor, animationDelay: `${i * 0.6}s` }} />
