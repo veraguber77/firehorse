@@ -11,6 +11,7 @@ import horseHead from '../assets/horse-head-timeline.svg?raw'
 import './Timeline.css'
 
 const stageIds = stages.map((stage) => stage.id)
+const open = getStage('open')
 const deadline = getStage('deadline')
 const middleOfScreen = () => window.innerHeight / 2
 
@@ -57,9 +58,8 @@ export default function Timeline() {
 
         <div className="timeline-intro__content">
           <p className="timeline-intro__lede">
-            {/* TODO(dates): "open now" is only true while submissions are open. */}
-            Firehorse runs in four stages. Submissions are open now and close on {deadline.date}. Judging and the
-            winners’ reveal follow.
+            Firehorse runs in four stages. Submissions are open from {open.date} to {deadline.date}. Judging and
+            the winners’ reveal follow.
           </p>
           {/* Stage tickets: body on the left, coloured date stub on the right. */}
           <ol className="timeline-intro__list">

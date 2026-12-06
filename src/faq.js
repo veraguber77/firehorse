@@ -88,9 +88,8 @@ export const faqTopics = [
     items: [
       {
         question: 'When do submissions open and close?',
-        answer: `Submissions open ${open.date} and close ${deadline.date} at ${deadline.time}.`,
-        // TODO(dates): shortened by hand; update with the timeline.
-        shortAnswer: 'October 1 to November 14, 2026.',
+        answer: `Submissions open ${open.date} and close ${deadline.date} at ${deadline.time}, ${deadline.note}.`,
+        shortAnswer: `${open.date} to ${deadline.date}.`,
       },
       {
         question: 'When are winners announced?',

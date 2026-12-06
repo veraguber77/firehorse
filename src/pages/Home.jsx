@@ -4,7 +4,7 @@ import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
 import { categories, categoryList, categoryVars, getCategory } from '../categories.js'
-import { stages as milestones } from '../timeline.js'
+import { getStage, stages as milestones } from '../timeline.js'
 import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
 import gradientHeroLeft from '../assets/home/gradient-hero-left.webp'
@@ -42,6 +42,8 @@ const yearBars = [
 
 // Answer card colours, in order; a sixth question would start again at red.
 const FAQ_CARD_TONES = ['inferno', 'ember', 'blaze', 'afterglow']
+const open = getStage('open')
+const deadline = getStage('deadline')
 
 const twoDigits = (index) => String(index + 1).padStart(2, '0')
 
@@ -91,9 +93,8 @@ export default function Home() {
           <span className="home-hero__year">2026</span> is the Year of the{' '}
           <span className="home-hero__accent">Fire Horse.</span>
         </h1>
-        {/* TODO(dates): written by hand, update with src/timeline.js. */}
         <p className="home-hero__subtitle">
-          Five open categories. Judged by senior designers. Submissions close November 14.
+          Five open categories. Judged by senior designers. Submissions close {deadline.date}.
         </p>
         <div className="home-hero__ctas">
           <Button color="red" href="#submit">
@@ -162,8 +163,9 @@ export default function Home() {
         <p className="home-statement__text">
           {categoryList}. AI is welcome but not required.
         </p>
-        {/* TODO(dates): written by hand, update with src/timeline.js. */}
-        <p className="home-statement__dates">Submissions open October 1 and close November 14, 2026.</p>
+        <p className="home-statement__dates">
+          Submissions open {open.date} and close {deadline.date}.
+        </p>
       </section>
 
       {/* Second beat */}
