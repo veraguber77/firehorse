@@ -52,6 +52,7 @@ export default function Faq() {
             items={faqTopics}
             hrefFor={(id) => `#${id}`}
             currentId={currentId}
+            style={{ '--faq-index-count': faqTopics.length }} // to centre it (Faq.css)
           />
 
           <div className="faq-transcript">

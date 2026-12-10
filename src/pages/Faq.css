@@ -89,19 +89,22 @@
 }
 
 /*
- * Topic index, styled like the Timeline page's stage rail. It starts level with the first
- * topic title, sticks at that height while the transcript scrolls, and stops when the last
- * topic ends, above the closing block.
+ * Topic index, styled like the Timeline page's stage rail. It starts level with the first topic
+ * title, moves up with the page until it's centred on the screen, stays there while the
+ * transcript scrolls, and stops when the last topic ends, above the closing block.
  */
 @media (width >= 1024px) {
   .faq-index {
+    /* Its own height, from SectionNav.css: --faq-index-count one-line links, 16px apart. */
+    --faq-index-height: calc(
+      var(--faq-index-count) * (0.78 * var(--fs-h3) + var(--spacing-16)) - var(--spacing-16)
+    );
+
     position: sticky;
-    /* Both offsets line the first item's letters up with the topic title beside it: 4px at
-       rest, 47px down the screen once an index link has scrolled a topic into place. */
-    top: 47px;
+    top: max(var(--spacing-24), (var(--screen) - var(--faq-index-height)) / 2);
     flex: none;
     width: var(--faq-index-width);
-    margin-top: 4px;
+    margin-top: 4px; /* lines the first item's letters up with the topic title beside it */
     color: var(--text-brand-primary);
   }
 }
