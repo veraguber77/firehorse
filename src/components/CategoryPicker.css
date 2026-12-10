@@ -11,7 +11,7 @@
 .picker {
   /* --category-accent / --category-on-accent come from the selected category. */
   --picker-accent: var(--category-accent);
-  --picker-fade: 0.3s ease;
+  --picker-fade: var(--motion-medium) var(--ease-standard);
   /* Browsers set Avant Garde ~0.1em lower than Figma at 0.78 line height. */
   --picker-tight-shift: -0.1em;
 

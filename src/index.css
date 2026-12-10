@@ -145,6 +145,14 @@ html[data-theme='dark'] {
   color-scheme: dark;
 }
 
+/* For the one style update in which the theme changes (src/theme.js): nothing transitions. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after,
+html.theme-switching *::backdrop {
+  transition: none !important;
+}
+
 body {
   margin: 0;
   min-height: 100vh;

@@ -189,3 +189,19 @@
     --lh-heading: 0.9;
   }
 }
+
+/*
+ * Motion. A small shared set: every transition on the site uses these. Movement eases out
+ * (--ease-out); colour and opacity changes use --ease-standard. The fire intro, the word reel
+ * and the /ask typing dots keep their own timings. Reduced-motion fallbacks are per component.
+ */
+:root {
+  --motion-fast: 150ms; /* hover, press, small state changes */
+  --motion-base: 200ms; /* fades and crossfades, label tints */
+  --motion-medium: 300ms; /* colour that follows a selection, the drawer */
+  --motion-slow: 450ms; /* the button glow rising */
+  --motion-slower: 600ms; /* the wheel's wedges extruding */
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-standard: ease;
+}

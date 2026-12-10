@@ -20,7 +20,7 @@
 .wheel {
   --wheel-scale: tan(atan2(var(--wheel-u), 1px)); /* --wheel-u without its unit */
   --wheel-peek: 0.3;
-  --wheel-extrude: 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --wheel-extrude: var(--motion-slower) var(--ease-out);
   --wheel-face: var(--color-kindling-200);
   --wheel-off-fill: var(--color-kindling-100);
   --wheel-off-line: var(--color-kindling-600);
@@ -117,7 +117,7 @@
 
 .wheel__fill[data-preview='true'] {
   transform: scale(var(--wheel-peek));
-  transition-duration: 250ms;
+  transition-duration: var(--motion-medium);
 }
 
 .wheel__fill[data-on='true'] {
@@ -154,8 +154,8 @@
 .wheel__hub path[data-category] {
   fill: var(--hub-color);
   transition:
-    filter 0.2s ease,
-    opacity 0.2s ease;
+    filter var(--motion-base) var(--ease-standard),
+    opacity var(--motion-base) var(--ease-standard);
 }
 
 /* Dark Motion: the base is the same black as its wedge, so the wedge extrudes from it. */
@@ -205,7 +205,7 @@
   text-anchor: middle;
   dominant-baseline: central;
   /* Back to grey straight away. */
-  transition: fill 0.2s ease;
+  transition: fill var(--motion-base) var(--ease-standard);
 }
 
 .wheel__label[data-preview='true'] {
@@ -215,7 +215,7 @@
 /* On: the colour arrives first, then the label tints. */
 .wheel__label[data-on='true'] {
   fill: var(--color-cinder-600);
-  transition: fill 0.3s ease calc(var(--wedge-delay, 80ms) + 170ms);
+  transition: fill var(--motion-medium) var(--ease-standard) calc(var(--wedge-delay, 80ms) + 170ms);
 }
 
 .wheel__label[data-on='true'][data-ink='cream'] {
@@ -259,7 +259,7 @@
   line-height: 0.78;
   letter-spacing: -0.06em;
   text-transform: uppercase;
-  transition: scale 0.2s ease;
+  transition: scale var(--motion-base) var(--ease-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -287,7 +287,7 @@
   .wheel__fill[data-on='true'] {
     transform: none;
     opacity: 0;
-    transition: opacity 150ms linear;
+    transition: opacity var(--motion-fast) linear;
   }
 
   .wheel__fill[data-on='true'] {
@@ -296,7 +296,7 @@
 
   .wheel__label,
   .wheel__label[data-on='true'] {
-    transition: fill 150ms linear;
+    transition: fill var(--motion-fast) linear;
   }
 
   .wheel__hub path[data-category],

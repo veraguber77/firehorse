@@ -18,9 +18,9 @@
   /* Slide in from the right; browsers without @starting-style just show it. */
   transform: translateX(100%);
   transition:
-    transform 0.25s ease,
-    overlay 0.25s allow-discrete,
-    display 0.25s allow-discrete;
+    transform var(--motion-medium) var(--ease-standard),
+    overlay var(--motion-medium) allow-discrete,
+    display var(--motion-medium) allow-discrete;
 }
 
 /* Dark: the panel is the navy page colour. */
@@ -42,9 +42,9 @@
 .drawer::backdrop {
   background: rgb(1 2 15 / 0);
   transition:
-    background-color 0.25s ease,
-    overlay 0.25s allow-discrete,
-    display 0.25s allow-discrete;
+    background-color var(--motion-medium) var(--ease-standard),
+    overlay var(--motion-medium) allow-discrete,
+    display var(--motion-medium) allow-discrete;
 }
 
 .drawer[open]::backdrop {

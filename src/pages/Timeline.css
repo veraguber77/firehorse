@@ -283,7 +283,7 @@
     padding-left: var(--gutter-inner);
     color: var(--color-cinder-600);
     pointer-events: none;
-    transition: color 0.3s ease-out;
+    transition: color var(--motion-medium) var(--ease-standard);
   }
 
   .timeline-rail .section-nav__link {

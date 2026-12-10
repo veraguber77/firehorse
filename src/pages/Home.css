@@ -713,9 +713,9 @@
    across (the hover glow just follows --btn-glow). */
 .home-timeline .home-timeline__button {
   transition:
-    transform 0.15s ease-out,
-    background-color 0.3s ease-out,
-    color 0.3s ease-out;
+    transform var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-medium) var(--ease-standard),
+    color var(--motion-medium) var(--ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -803,7 +803,7 @@
   line-height: 0.8333;
   text-transform: uppercase;
   color: var(--faq-card-bg);
-  transition: color 0.3s ease;
+  transition: color var(--motion-base) var(--ease-standard); /* with the answer's crossfade */
 }
 
 .home-faq__list {
@@ -837,7 +837,7 @@
   color: var(--text-brand-primary);
   cursor: pointer;
   opacity: 0.55;
-  transition: opacity 0.15s ease-out;
+  transition: opacity var(--motion-fast) var(--ease-standard);
 }
 
 .home-faq__question[aria-selected='true'] {
@@ -896,9 +896,10 @@
   padding: 56px clamp(24px, 3.75vw, 48px) clamp(24px, 3.75vw, 48px);
   background-color: var(--faq-card-bg);
   color: var(--faq-card-ink);
+  /* In step with the answer's crossfade (.home-faq__slide). */
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
+    background-color var(--motion-base) var(--ease-standard),
+    color var(--motion-base) var(--ease-standard);
 }
 
 /* The title and the card take the selected question's colour (the same in both themes). */
@@ -938,14 +939,14 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.2s ease,
-    visibility 0s linear 0.2s;
+    opacity var(--motion-base) var(--ease-standard),
+    visibility 0s linear var(--motion-base);
 }
 
 .home-faq__slide[data-active='true'] {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--motion-base) var(--ease-standard);
 }
 
 @media (prefers-reduced-motion: reduce) {

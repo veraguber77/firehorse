@@ -51,7 +51,7 @@
   text-align: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease-out;
+  transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 /* Label and icon sit above the glow. */
@@ -137,7 +137,7 @@
   z-index: 0;
   pointer-events: none;
   transform: translateY(100%);
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform var(--motion-slow) var(--ease-out);
 }
 
 .btn--solid::before {
@@ -175,7 +175,7 @@
 .btn--solid:not(:disabled, [aria-disabled='true']):active::before,
 .btn--solid:not(:disabled, [aria-disabled='true']):active::after {
   transform: translateY(100%);
-  transition-duration: 0.12s;
+  transition-duration: var(--motion-fast);
 }
 
 /* ---------- Focus (keyboard only) ---------- */
@@ -219,7 +219,7 @@
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 2px;
-  transition: background-size 0.3s ease-out;
+  transition: background-size var(--motion-medium) var(--ease-standard);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -250,7 +250,7 @@
   .btn--solid::after {
     transform: none;
     opacity: 0;
-    transition: opacity 0.15s linear;
+    transition: opacity var(--motion-fast) linear;
   }
 
   @media (hover: hover) and (pointer: fine) {
