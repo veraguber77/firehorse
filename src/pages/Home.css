@@ -1093,6 +1093,8 @@
   align-self: stretch;
 }
 
+/* The chosen answer rises 12px into place as it fades in (as on the timeline teaser); the one
+   it replaces fades where it is, then drops back out of sight, so the two never cross. */
 .home-faq__slide {
   grid-area: 1 / 1;
   display: flex;
@@ -1101,15 +1103,20 @@
   min-width: 0;
   opacity: 0;
   visibility: hidden;
+  translate: 0 12px;
   transition:
     opacity var(--motion-base) var(--ease-standard),
+    translate 0s linear var(--motion-base),
     visibility 0s linear var(--motion-base);
 }
 
 .home-faq__slide[data-active='true'] {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--motion-base) var(--ease-standard);
+  translate: none;
+  transition:
+    opacity var(--motion-base) var(--ease-standard),
+    translate var(--motion-medium) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1118,6 +1125,7 @@
   .home-faq__card,
   .home-faq__slide,
   .home-faq__slide[data-active='true'] {
+    translate: none;
     transition: none;
   }
 }

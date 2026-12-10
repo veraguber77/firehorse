@@ -22,7 +22,7 @@ export default function BriefBand({ category, showGradient = false }) {
       aria-labelledby={titleId}
     >
       {showGradient && (
-        <div className="brief__gradient" aria-hidden="true">
+        <div className="brief__gradient" aria-hidden="true" data-reveal data-reveal-fade>
           <GradientArt src={gradient} inset={[6.86, 3.8, 7.21, 5.33]} lazy />
         </div>
       )}
@@ -35,11 +35,11 @@ export default function BriefBand({ category, showGradient = false }) {
         <h2 id={titleId} className="brief__title" data-reveal>
           {name}
         </h2>
-        <p className="brief__tagline">{category.tagline}</p>
+        <p className="brief__tagline" data-reveal>{category.tagline}</p>
 
         <ol className="brief__requirements">
           {category.requirements.map((requirement, index) => (
-            <li key={requirement.label} className="brief__row">
+            <li key={requirement.label} className="brief__row" data-reveal data-reveal-stagger>
               <span className="brief__row-number" aria-hidden="true">
                 {index + 1}
               </span>
@@ -51,7 +51,7 @@ export default function BriefBand({ category, showGradient = false }) {
           ))}
         </ol>
 
-        <div className="brief__actions">
+        <div className="brief__actions" data-reveal>
           {/* Figma: Cinder button on every band, cream (white, black label) on the black Motion band. */}
           <Button className="brief__button" color={category.id === 'motion' ? 'cream' : 'cinder'} href="#submit">
             Submit to {name}

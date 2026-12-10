@@ -47,7 +47,7 @@ export default function Footer() {
       <div className="footer__main">
         <div className="footer__cta">
           <h2 className="footer__cta-title" data-reveal>Ready to enter?</h2>
-          <p className="footer__cta-text">
+          <p className="footer__cta-text" data-reveal>
             Submissions close {deadline.date} at {deadline.time}. Free to enter, open to designers worldwide.
           </p>
           <Button color="red" className="footer__cta-button" href="#submit">
@@ -57,7 +57,7 @@ export default function Footer() {
 
         <div className="footer__columns">
           {columns.map((column) => (
-            <nav key={column.title} className="footer__column" aria-label={column.title}>
+            <nav key={column.title} className="footer__column" aria-label={column.title} data-reveal data-reveal-stagger>
               <h3 className="footer__column-title">{column.title}</h3>
               <ul className="footer__list">
                 {column.links.map((link) => (

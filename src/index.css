@@ -241,14 +241,19 @@ a {
   display: none;
 }
 
-/* Section headings fading up into place (useReveal, src/lib/useReveal.js). Hidden only by that
-   script, so without JavaScript they simply show. */
-[data-reveal='pending'] {
+/* Headings, text, cards and art fading up into place (useReveal, src/lib/useReveal.js). Hidden
+   only by that script, so without JavaScript they simply show. :root lifts these above an
+   element's own transition for the moment it's revealing; afterwards that one applies again. */
+:root [data-reveal='pending'] {
   opacity: 0;
   translate: 0 16px;
 }
 
-[data-reveal='in'] {
+:root [data-reveal='pending'][data-reveal-fade] {
+  translate: none;
+}
+
+:root [data-reveal='in'] {
   transition:
     opacity var(--motion-medium) var(--ease-out),
     translate var(--motion-medium) var(--ease-out);

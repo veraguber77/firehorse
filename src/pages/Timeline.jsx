@@ -62,14 +62,14 @@ export default function Timeline() {
         </div>
 
         <div className="timeline-intro__content">
-          <p className="timeline-intro__lede">
+          <p className="timeline-intro__lede" data-reveal>
             Firehorse runs in four stages. Submissions are open from {open.date} to {deadline.date}. Judging and
             the winners’ reveal follow.
           </p>
           {/* Stage tickets: body on the left, coloured date stub on the right. */}
           <ol className="timeline-intro__list">
             {stages.map((stage, index) => (
-              <li key={stage.id}>
+              <li key={stage.id} data-reveal data-reveal-stagger>
                 <a
                   className="timeline-ticket"
                   href={`#stage-${stage.id}`}
@@ -117,7 +117,7 @@ export default function Timeline() {
               <h2 id={`stage-${stage.id}-title`} className="timeline-stage__title" data-reveal>
                 {stage.title}
               </h2>
-              <p className="timeline-stage__body">{stage.body}</p>
+              <p className="timeline-stage__body" data-reveal>{stage.body}</p>
               {stage.cta && (
                 <Button color="cinder" href={stage.cta.href}>
                   {stage.cta.label}
@@ -141,7 +141,7 @@ export default function Timeline() {
           inset={[6.86, 5.74, 7.21, 5.69]}
         />
         <p className="timeline-closing__title">Let your flame run wild.</p>
-        <p className="timeline-closing__text">Submissions close {deadline.date}.</p>
+        <p className="timeline-closing__text" data-reveal>Submissions close {deadline.date}.</p>
       </section>
     </div>
   )

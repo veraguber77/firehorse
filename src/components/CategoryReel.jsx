@@ -120,10 +120,10 @@ export default function CategoryReel() {
   return (
     <section ref={sectionRef} className="home-reel">
       <p className="visually-hidden">Enter with a poster, web app, mobile app, illustration or motion/animation piece.</p>
-      <p className="home-reel__lead" aria-hidden="true">
+      <p className="home-reel__lead" aria-hidden="true" data-reveal data-reveal-stagger>
         Enter with a
       </p>
-      <div ref={windowRef} className="home-reel__window" aria-hidden="true">
+      <div ref={windowRef} className="home-reel__window" aria-hidden="true" data-reveal data-reveal-stagger>
         <div ref={stripRef} className="home-reel__strip">
           {words.map((category, index) => (
             <span key={index} className="home-reel__word" style={{ color: COLORS[category.id] }}>

@@ -131,13 +131,13 @@ export default function Home() {
           <h2 className="home-about__headline" data-reveal>
             Once every <span className="home-about__headline-accent">sixty years.</span>
           </h2>
-          <p className="home-about__body">
+          <p className="home-about__body" data-reveal>
             In the sixty-year cycle of the Chinese Zodiac, the Fire Horse returns only once. The current one
             began on February 17, 2026.
           </p>
         </div>
 
-        <ol className="home-bars" aria-label="Fire Horse years">
+        <ol className="home-bars" aria-label="Fire Horse years" data-reveal>
           {yearBars.map((bar) => (
             <li key={bar.year} className={`home-bars__item home-bars__item--${bar.tone}`}>
               <div className="home-bars__fill">
@@ -159,10 +159,10 @@ export default function Home() {
       {/* Statement band */}
       <section className="home-statement">
         <h2 className="home-statement__title" data-reveal>Firehorse is an open design competition across five categories.</h2>
-        <p className="home-statement__text">
+        <p className="home-statement__text" data-reveal>
           {categoryList}. AI is welcome but not required.
         </p>
-        <p className="home-statement__dates">
+        <p className="home-statement__dates" data-reveal>
           Submissions open {open.date} and close {deadline.date}.
         </p>
       </section>
@@ -191,7 +191,7 @@ export default function Home() {
           <h2 id="open-categories-title" className="home-categories__overline" data-reveal>
             OPEN CATEGORIES
           </h2>
-          <p className="home-categories__meta">5 tracks · open to all</p>
+          <p className="home-categories__meta" data-reveal>5 tracks · open to all</p>
         </div>
 
         <ul className="home-categories__grid">
@@ -199,6 +199,8 @@ export default function Home() {
             <li
               key={category.id}
               className={`home-card ${index < 3 ? 'home-card--third' : 'home-card--half'}`}
+              data-reveal
+              data-reveal-stagger
               data-category={category.id}
               data-ink={category.ink}
               style={categoryVars(category)}
@@ -215,7 +217,7 @@ export default function Home() {
               </Link>
             </li>
           ))}
-          <li className="home-card home-card--wide">
+          <li className="home-card home-card--wide" data-reveal data-reveal-stagger>
             <Link className="home-card__link" to="/categories?category=all">
               <span className="home-card__left">
                 <span className="home-card__icon">
@@ -614,7 +616,7 @@ function FaqTeaser() {
         </h2>
         <ol className="home-faq__list" role="tablist" aria-orientation="vertical" aria-labelledby="home-faq-title">
           {homeFaqItems.map((item, index) => (
-            <li key={item.question} className="home-faq__item" role="presentation">
+            <li key={item.question} className="home-faq__item" role="presentation" data-reveal data-reveal-stagger>
               <button
                 type="button"
                 role="tab"
@@ -644,6 +646,7 @@ function FaqTeaser() {
         ref={cardRef}
         id="home-faq-card"
         className="home-faq__card"
+        data-reveal
         role="tabpanel"
         aria-labelledby={`home-faq-tab-${selected}`}
       >
