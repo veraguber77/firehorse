@@ -4,6 +4,7 @@ import SectionNav from '../components/SectionNav.jsx'
 import { useRef } from 'react'
 import { useCurrentSection } from '../lib/useCurrentSection.js'
 import { useReveal } from '../lib/useReveal.js'
+import { useStatements } from '../lib/useStatements.js'
 import { getStage, stages } from '../timeline.js'
 import gradientIntroA from '../assets/timeline/gradient-intro-a.webp'
 import gradientIntroB from '../assets/timeline/gradient-intro-b.webp'
@@ -25,6 +26,7 @@ export default function Timeline() {
 
   const pageRef = useRef(null)
   useReveal(pageRef)
+  useStatements(pageRef)
 
   return (
     <div ref={pageRef} className="timeline">
@@ -129,7 +131,7 @@ export default function Timeline() {
       </div>
 
       {/* Closing tagline */}
-      <section className="timeline-closing">
+      <section className="timeline-closing" data-statement>
         <Gradient
           lazy
           src={gradientClosing}
@@ -140,7 +142,7 @@ export default function Timeline() {
           rotate={-29.26}
           inset={[6.86, 5.74, 7.21, 5.69]}
         />
-        <p className="timeline-closing__title">Let your flame run wild.</p>
+        <p className="timeline-closing__title" data-statement-text>Let your flame run wild.</p>
         <p className="timeline-closing__text" data-reveal>Submissions close {deadline.date}.</p>
       </section>
     </div>

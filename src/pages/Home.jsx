@@ -10,6 +10,7 @@ import { categories, categoryList, categoryVars } from '../categories.js'
 import { getCurrentStage, getStage, stages as milestones } from '../timeline.js'
 import { duration, ease, prefersReducedMotion } from '../lib/motion.js'
 import { useReveal } from '../lib/useReveal.js'
+import { useStatements } from '../lib/useStatements.js'
 import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
 import gradientHeroLeft from '../assets/home/gradient-hero-left.webp'
@@ -56,6 +57,7 @@ const twoDigits = (index) => String(index + 1).padStart(2, '0')
 export default function Home() {
   const pageRef = useRef(null)
   useReveal(pageRef)
+  useStatements(pageRef)
 
   return (
     <div ref={pageRef} className="home">
@@ -111,7 +113,7 @@ export default function Home() {
       </section>
 
       {/* Intro beat */}
-      <section className="home-beat home-beat--inferno">
+      <section data-statement className="home-beat home-beat--inferno">
         <Gradient
           lazy
           src={gradientIntro}
@@ -122,7 +124,7 @@ export default function Home() {
           rotate={-114.46}
           inset={NARROW_INSET}
         />
-        <p className="home-beat__text">This year, Firehorse invites designers to respond.</p>
+        <p className="home-beat__text" data-statement-text>This year, Firehorse invites designers to respond.</p>
       </section>
 
       {/* About — once every sixty years */}
@@ -168,7 +170,7 @@ export default function Home() {
       </section>
 
       {/* Second beat */}
-      <section className="home-beat home-beat--ember">
+      <section data-statement className="home-beat home-beat--ember">
         <Gradient
           lazy
           src={gradientBeat}
@@ -179,7 +181,7 @@ export default function Home() {
           rotate={37.36}
           inset={WIDE_INSET}
         />
-        <p className="home-beat__text">Take control of the horse while riding into the fire.</p>
+        <p className="home-beat__text" data-statement-text>Take control of the horse while riding into the fire.</p>
       </section>
 
       {/* Category reel */}
@@ -237,7 +239,7 @@ export default function Home() {
       </section>
 
       {/* Your turn */}
-      <section className="home-beat home-beat--blaze">
+      <section data-statement className="home-beat home-beat--blaze">
         <Gradient
           lazy
           src={gradientTurnA}
@@ -258,14 +260,14 @@ export default function Home() {
           rotate={-139.63}
           inset={WIDE_INSET}
         />
-        <p className="home-beat__text">Your turn.</p>
+        <p className="home-beat__text" data-statement-text>Your turn.</p>
       </section>
 
       {/* Timeline teaser */}
       <TimelineTeaser />
 
       {/* Closing tagline */}
-      <section className="home-beat home-beat--afterglow">
+      <section data-statement className="home-beat home-beat--afterglow">
         <Gradient
           lazy
           src={gradientClosing}
@@ -276,7 +278,7 @@ export default function Home() {
           rotate={-29.26}
           inset={NARROW_INSET}
         />
-        <p className="home-beat__text">Let your flame run wild.</p>
+        <p className="home-beat__text" data-statement-text>Let your flame run wild.</p>
       </section>
 
       <FaqTeaser />
