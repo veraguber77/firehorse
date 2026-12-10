@@ -49,10 +49,14 @@ function MessageText({ text }) {
   })
 }
 
-function Message({ role, children }) {
+/** `isNew`: added since the page opened, so it fades in and rises (Ask.css). */
+function Message({ role, isNew = false, children }) {
   const isYou = role === 'user'
   return (
-    <li className={`ask-message ${isYou ? 'ask-message--you' : 'ask-message--firehorse'}`}>
+    <li
+      className={`ask-message ${isYou ? 'ask-message--you' : 'ask-message--firehorse'}`}
+      data-new={isNew || undefined}
+    >
       <p className="ask-message__from">{isYou ? 'You' : 'Firehorse'}</p>
       {children}
     </li>
@@ -107,6 +111,9 @@ export default function Ask() {
   const firstScroll = useRef(true)
 
   const started = messages.length > 0
+  // What was already there when the page opened stays still; only later messages animate.
+  const [startedAtOpen] = useState(started)
+  const [idsAtOpen] = useState(() => new Set(messages.map((m) => m.id)))
   const asked = new Set(messages.filter((m) => m.role === 'user').map((m) => m.text))
   const remainingQuestions = STARTER_QUESTIONS.filter((question) => !asked.has(question))
   const canSend = draft.trim().length > 0 && !pending
@@ -228,19 +235,19 @@ export default function Ask() {
 
           <ol className="ask-log" role="log" aria-live="polite" aria-label="Conversation">
             {started && (
-              <Message role="assistant">
+              <Message role="assistant" isNew={!startedAtOpen}>
                 <p className="ask-message__bubble">{GREETING}</p>
               </Message>
             )}
             {messages.map(({ id, role, text }) => (
-              <Message key={id} role={role}>
+              <Message key={id} role={role} isNew={!idsAtOpen.has(id)}>
                 <p className="ask-message__bubble">
                   <MessageText text={text} />
                 </p>
               </Message>
             ))}
             {pending && (
-              <Message role="assistant">
+              <Message role="assistant" isNew>
                 <p className="ask-message__bubble ask-typing">
                   <span className="visually-hidden">Firehorse is typing…</span>
                   <span className="ask-typing__dot" aria-hidden="true" />

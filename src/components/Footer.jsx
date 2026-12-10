@@ -59,11 +59,11 @@ export default function Footer() {
                   <li key={link.label}>
                     {link.to ? (
                       <Link className="footer__link" to={link.to}>
-                        {link.label}
+                        <span className="footer__label">{link.label}</span>
                       </Link>
                     ) : (
                       <a className="footer__link" href={link.href}>
-                        {link.label}
+                        <span className="footer__label">{link.label}</span>
                       </a>
                     )}
                   </li>

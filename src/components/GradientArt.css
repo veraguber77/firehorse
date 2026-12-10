@@ -4,6 +4,30 @@
   display: block;
 }
 
+/* Hidden only by the script, while the art loads (GradientArt.jsx): it starts out shown, so
+   nothing is hidden without JavaScript. If the script stops before showing it, this CSS-only
+   failsafe shows it after 10s anyway. */
+.gradient-art[data-fade='waiting'] {
+  opacity: 0;
+  animation: gradient-art-failsafe 0s 10s forwards;
+}
+
+@keyframes gradient-art-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+.gradient-art[data-fade='loaded'] {
+  transition: opacity var(--motion-slower) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-art[data-fade='loaded'] {
+    transition: none;
+  }
+}
+
 .gradient-art img {
   display: block;
   width: 100%;

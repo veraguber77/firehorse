@@ -116,6 +116,42 @@
   color: var(--footer-link);
 }
 
+/* The nav's underline (Nav.css), grown from the left on hover and keyboard focus. It sits on
+   the label, not the link, so it stays under the text when the link is a 44px row. */
+.footer__label {
+  position: relative;
+}
+
+.footer__label::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--color-inferno-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.footer__link:focus-visible .footer__label::after {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer__link:hover .footer__label::after {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__label::after {
+    transition: none;
+  }
+}
+
 /* Footer bar */
 .footer__bar {
   display: flex;

@@ -596,6 +596,51 @@
   line-height: normal;
 }
 
+/* Hover (a real pointer only, so a tap never leaves a card raised) and keyboard focus: the card
+   rises 4px and its arrow nudges 4px right. Transforms only, so nothing around it moves. */
+.home-card {
+  transition: transform var(--motion-base) var(--ease-out);
+}
+
+.home-card__more .arrow-icon {
+  transition: translate var(--motion-base) var(--ease-out);
+}
+
+.home-card:has(.home-card__link:focus-visible) {
+  transform: translateY(-4px);
+}
+
+.home-card:has(.home-card__link:focus-visible) .home-card__more .arrow-icon {
+  translate: 4px 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .home-card:hover .home-card__more .arrow-icon {
+    translate: 4px 0;
+  }
+}
+
+/* Reduced motion: nothing moves (the focus ring still shows which card). */
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .home-card:hover,
+  .home-card:has(.home-card__link:focus-visible) {
+    transform: none;
+    transition: none;
+  }
+
+  .home-card .home-card__more .arrow-icon,
+  .home-card:hover .home-card__more .arrow-icon,
+  .home-card:has(.home-card__link:focus-visible) .home-card__more .arrow-icon {
+    translate: none;
+    transition: none;
+  }
+}
+
 /* The wide card stacks like the others when its row gets too narrow. */
 @container card (width < 640px) {
   .home-card--wide .home-card__link {

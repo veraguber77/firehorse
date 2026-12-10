@@ -170,6 +170,25 @@
   gap: 6px;
 }
 
+/* A message added since the page opened fades in and rises 8px (only transform and opacity,
+   so the log's layout and scroll height don't change). Reduced motion: it appears in place. */
+.ask-message[data-new] {
+  animation: ask-message-in var(--motion-base) var(--ease-out) backwards;
+}
+
+@keyframes ask-message-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-message[data-new] {
+    animation: none;
+  }
+}
+
 .ask-message--you {
   align-items: flex-end;
 }
