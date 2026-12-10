@@ -221,7 +221,7 @@ export default function Ask() {
       <main ref={scrollRef} className="ask-main" id="main">
         <div className="ask-column">
           <h1 className={started ? 'visually-hidden' : 'ask-title'}>
-            <span className="ask-title__accent">Ask</span> Firehorse.
+            Ask <span className="ask-title__accent">Firehorse.</span>
           </h1>
 
           {!started && (

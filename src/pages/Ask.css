@@ -16,7 +16,6 @@
   --ask-you-bg: var(--color-cinder-600);
   --ask-you-ink: var(--color-kindling-100);
   --ask-dot: var(--color-inferno-600);
-  --ask-overline: var(--color-inferno-600);
   --ask-input-bg: var(--color-kindling-100);
   --ask-input-border: var(--color-kindling-600);
   --ask-input-shadow: 0 4px 8px rgb(3 6 37 / 0.08);
@@ -47,7 +46,6 @@
   --ask-you-bg: var(--color-afterglow-600);
   --ask-you-ink: var(--color-kindling-100);
   --ask-dot: var(--color-ember-600);
-  --ask-overline: var(--color-inferno-600);
   --ask-input-bg: var(--color-cinder-500);
   --ask-input-border: transparent;
   --ask-input-shadow: none;
@@ -96,7 +94,7 @@
   line-height: normal;
   text-align: center;
   text-transform: uppercase;
-  color: var(--ask-overline);
+  color: var(--text-primary); /* black in Light, white in Dark */
 }
 
 /* 48 × 48, 8px radius: Kindling 100 / Cinder 500 with the Ember-rise hover. */
@@ -138,7 +136,7 @@
   font-weight: 900;
   line-height: 0.8333;
   text-transform: uppercase;
-  color: var(--ask-ink);
+  color: var(--text-primary); /* "Ask": black in Light, white in Dark; "Firehorse." is red */
 }
 
 .ask-title__accent {
