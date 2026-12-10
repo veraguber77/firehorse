@@ -869,6 +869,32 @@
   color: var(--timeline-strong);
 }
 
+/* Pinned while scrolling steps through the stages (TimelineTeaser): the section sticks to the
+   top while the runway below it scrolls by, half a screen per stage. No taller than the
+   screen, so the stage tabs at the bottom stay in view. */
+.home-timeline-track[data-scroll='pin'] .home-timeline {
+  position: sticky;
+  top: 0;
+  min-height: min(800px, 100vh);
+}
+
+.home-timeline-track[data-scroll='pin'] .home-timeline__runway {
+  height: 150vh;
+}
+
+/* Today's stage (Pacific time). */
+.home-timeline__now {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: 1px;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
 /* The stage tabs. The padding makes a ~31px target (24px is the minimum) without moving the
    12px labels or overlapping the next row on phones. */
 .home-timeline__tab {

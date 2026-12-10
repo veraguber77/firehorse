@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router'
 import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
@@ -293,13 +294,94 @@ export default function Home() {
 // They're inert, so nothing in them can be clicked, tabbed to or read out.
 const HIDDEN = 0.002
 
+gsap.registerPlugin(ScrollTrigger)
+
 function TimelineTeaser() {
-  const [selected, setSelected] = useState(() => milestones.indexOf(getCurrentStage()))
+  const [today] = useState(() => milestones.indexOf(getCurrentStage()))
+  const [selected, setSelected] = useState(today)
+  const sectionRef = useRef(null)
+  const trackRef = useRef(null)
+  const runwayRef = useRef(null)
   const tabRefs = useRef([])
   const panelRefs = useRef([])
   const digitsRef = useRef(null)
   const stackRef = useRef(null)
   const shown = useRef(selected) // the stage on screen, to animate from
+  const selectedRef = useRef(selected)
+  useLayoutEffect(() => {
+    selectedRef.current = selected
+  }, [selected])
+  const instant = useRef(false) // the next change skips its transition
+  const scroll = useRef(null) // { trigger, pinned }, while scrolling drives the stages
+  const lock = useRef(null) // { index, top }: a picked stage being scrolled to
+
+  // Scrolling steps through the stages (not with reduced motion). From 768px wide, and when it
+  // fits on the screen, the section pins for half a screen of scrolling per stage and snaps to
+  // each one. On phones it's taller than the screen, so it doesn't pin: the stages advance while
+  // its text is on screen, from when its top passes 70% of the screen until it reaches the top
+  // (all four stages, tabs included, are in view by then). The pin is CSS position: sticky over a runway (Home.css), not
+  // ScrollTrigger's own pin: that one switches the section to position: fixed and back, which
+  // Chrome counts as a full-section layout shift each time.
+  useLayoutEffect(() => {
+    const section = sectionRef.current
+    const track = trackRef.current
+    const runway = runwayRef.current
+    const steps = milestones.length - 1
+    const follow = (index, now = false) => {
+      // A tapped stage (phones) holds until scrolling reaches a different stage.
+      if (lock.current?.from !== undefined) {
+        if (index === lock.current.from) return
+        lock.current = null
+      }
+      if (lock.current || index === selectedRef.current) return
+      if (now) instant.current = true
+      setSelected(index)
+    }
+    const mm = gsap.matchMedia()
+    mm.add({ wide: '(min-width: 768px)', motion: '(prefers-reduced-motion: no-preference)' }, (context) => {
+      const { wide, motion } = context.conditions
+      if (!motion) return
+      track.dataset.scroll = 'pin'
+      const pinned = wide && section.offsetHeight <= window.innerHeight
+      if (!pinned) track.dataset.scroll = 'flow'
+      const stageAt = (progress) =>
+        pinned ? Math.round(progress * steps) : Math.min(steps, Math.floor(progress * milestones.length))
+      const trigger = ScrollTrigger.create({
+        trigger: pinned ? track : section,
+        start: pinned ? 'top top' : 'top 70%',
+        end: pinned ? () => `+=${runway.offsetHeight}` : 'top top',
+        snap: pinned && {
+          snapTo: 1 / steps,
+          duration: { min: duration('--motion-fast'), max: duration('--motion-medium') },
+          delay: 0.05,
+          ease: ease('--ease-standard'),
+        },
+        onUpdate: (self) => {
+          if (lock.current?.top !== undefined && Math.abs(self.scroll() - lock.current.top) < 2) lock.current = null
+          follow(stageAt(self.progress))
+        },
+        onRefresh: (self) => follow(stageAt(self.progress), true),
+      })
+      scroll.current = { trigger, pinned, stageAt }
+      follow(stageAt(trigger.progress), true)
+      return () => {
+        scroll.current = null
+        delete track.dataset.scroll
+      }
+    })
+    // A picked stage is being scrolled to; a wheel or touch from the person takes over again.
+    // (A tapped stage on phones holds until scrolling reaches another stage; see follow.)
+    const release = () => {
+      if (lock.current?.top !== undefined) lock.current = null
+    }
+    window.addEventListener('wheel', release, { passive: true })
+    window.addEventListener('touchstart', release, { passive: true })
+    return () => {
+      mm.revert()
+      window.removeEventListener('wheel', release)
+      window.removeEventListener('touchstart', release)
+    }
+  }, [])
 
   useLayoutEffect(() => {
     const panels = panelRefs.current
@@ -307,8 +389,10 @@ function TimelineTeaser() {
     const from = shown.current
     shown.current = selected
 
-    // First paint, or reduced motion: straight to the stage.
-    if (from === selected || prefersReducedMotion()) {
+    // First paint, a stage set on load, or reduced motion: straight to the stage.
+    const now = instant.current
+    instant.current = false
+    if (from === selected || now || prefersReducedMotion()) {
       gsap.killTweensOf([...panels, digits])
       panels.forEach((panel, index) => gsap.set(panel, { opacity: index === selected ? 1 : HIDDEN, visibility: 'visible', y: 0 }))
       gsap.set(digits, { yPercent: (-100 * selected) / milestones.length })
@@ -342,6 +426,26 @@ function TimelineTeaser() {
   useEffect(() => () => gsap.killTweensOf([...panelRefs.current, digitsRef.current]), [])
 
   const select = (index, event) => {
+    // Phones (not pinned): the tabs sit below the text, so a tap just shows the stage; it holds
+    // until scrolling reaches a different stage.
+    if (scroll.current && !scroll.current.pinned) {
+      const { trigger, stageAt } = scroll.current
+      lock.current = { from: stageAt(trigger.progress) }
+      setSelected(index)
+      return
+    }
+    // Pinned: go to the stage's place in the scroll, and show it on the way.
+    if (scroll.current) {
+      const { trigger } = scroll.current
+      const top = Math.round(trigger.start + (index / (milestones.length - 1)) * (trigger.end - trigger.start))
+      lock.current = { index, top }
+      setTimeout(() => {
+        if (lock.current?.index === index) lock.current = null
+      }, 1500)
+      setSelected(index)
+      window.scrollTo({ top, behavior: 'smooth' })
+      return
+    }
     setSelected(index)
     // Stacked layout, tapped or clicked (not a key press): bring the stage's text into view if
     // it's off-screen above the tabs.
@@ -368,93 +472,101 @@ function TimelineTeaser() {
   }
 
   return (
-    <section className="home-timeline" aria-label="Timeline">
-      <div className="home-timeline__progress">
-        <p className="home-timeline__overline" aria-hidden="true">
-          TIMELINE — STEP {selected + 1} OF {milestones.length}
-        </p>
-        <div className="home-timeline__bars" aria-hidden="true">
+    <div ref={trackRef} className="home-timeline-track">
+      <section ref={sectionRef} className="home-timeline" aria-label="Timeline">
+        <div className="home-timeline__progress">
+          <p className="home-timeline__overline" aria-hidden="true">
+            TIMELINE — STEP {selected + 1} OF {milestones.length}
+          </p>
+          <div className="home-timeline__bars" aria-hidden="true">
+            {milestones.map((milestone, index) => (
+              <span
+                key={milestone.id}
+                className="home-timeline__bar"
+                data-active={index === selected}
+                style={{ '--milestone-color': milestone.color }}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="home-timeline__detail">
+          <div ref={stackRef} className="home-timeline__stack">
+            {milestones.map((milestone, index) => (
+              <div
+                key={milestone.id}
+                ref={(node) => {
+                  panelRefs.current[index] = node
+                }}
+                id={`home-timeline-panel-${milestone.id}`}
+                className="home-timeline__text"
+                role="tabpanel"
+                aria-labelledby={`home-timeline-tab-${milestone.id}`}
+                data-active={index === selected}
+                inert={index !== selected}
+              >
+                <p className="home-timeline__date">{milestone.listDate}</p>
+                <h2 className="home-timeline__title">{milestone.name}</h2>
+                <p className="home-timeline__body">{milestone.body}</p>
+                <Button color={milestone.buttonColor} className="home-timeline__button" to="/timeline">
+                  See the full timeline
+                  <ArrowIcon />
+                </Button>
+              </div>
+            ))}
+          </div>
+          {/* As in the FAQ teaser: a changed stage is read out (the tab itself says its name). */}
+          <p className="visually-hidden" aria-live="polite">
+            {`${milestones[selected].listDate}. ${milestones[selected].body}`}
+          </p>
+          <p className="home-timeline__number" aria-hidden="true">
+            <span className="home-timeline__digits-window">
+              <span ref={digitsRef} className="home-timeline__digits">
+                {milestones.map((milestone, index) => (
+                  <span key={milestone.id} style={{ color: milestone.color }}>
+                    {twoDigits(index)}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </p>
+        </div>
+
+        <ul className="home-timeline__milestones" role="tablist" aria-label="Timeline stages">
           {milestones.map((milestone, index) => (
-            <span
+            <li
               key={milestone.id}
-              className="home-timeline__bar"
+              className="home-timeline__milestone"
+              role="presentation"
               data-active={index === selected}
               style={{ '--milestone-color': milestone.color }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="home-timeline__detail">
-        <div ref={stackRef} className="home-timeline__stack">
-          {milestones.map((milestone, index) => (
-            <div
-              key={milestone.id}
-              ref={(node) => {
-                panelRefs.current[index] = node
-              }}
-              id={`home-timeline-panel-${milestone.id}`}
-              className="home-timeline__text"
-              role="tabpanel"
-              aria-labelledby={`home-timeline-tab-${milestone.id}`}
-              data-active={index === selected}
-              inert={index !== selected}
             >
-              <p className="home-timeline__date">{milestone.listDate}</p>
-              <h2 className="home-timeline__title">{milestone.name}</h2>
-              <p className="home-timeline__body">{milestone.body}</p>
-              <Button color={milestone.buttonColor} className="home-timeline__button" to="/timeline">
-                See the full timeline
-                <ArrowIcon />
-              </Button>
-            </div>
+              <button
+                type="button"
+                role="tab"
+                id={`home-timeline-tab-${milestone.id}`}
+                ref={(node) => {
+                  tabRefs.current[index] = node
+                }}
+                className="home-timeline__tab"
+                aria-selected={index === selected}
+                aria-controls={`home-timeline-panel-${milestone.id}`}
+                tabIndex={index === selected ? 0 : -1}
+                onClick={(event) => select(index, event)}
+                onKeyDown={(event) => onKeyDown(event, index)}
+              >
+                <span className="home-timeline__marker" aria-hidden="true" />
+                <span>
+                  {milestone.name}
+                  {index === today && <span className="home-timeline__now">Now</span>}
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
-        {/* As in the FAQ teaser: a changed stage is read out (the tab itself says its name). */}
-        <p className="visually-hidden" aria-live="polite">
-          {`${milestones[selected].listDate}. ${milestones[selected].body}`}
-        </p>
-        <p className="home-timeline__number" aria-hidden="true">
-          <span className="home-timeline__digits-window">
-            <span ref={digitsRef} className="home-timeline__digits">
-              {milestones.map((milestone, index) => (
-                <span key={milestone.id}>{twoDigits(index)}</span>
-              ))}
-            </span>
-          </span>
-        </p>
-      </div>
-
-      <ul className="home-timeline__milestones" role="tablist" aria-label="Timeline stages">
-        {milestones.map((milestone, index) => (
-          <li
-            key={milestone.id}
-            className="home-timeline__milestone"
-            role="presentation"
-            data-active={index === selected}
-            style={{ '--milestone-color': milestone.color }}
-          >
-            <button
-              type="button"
-              role="tab"
-              id={`home-timeline-tab-${milestone.id}`}
-              ref={(node) => {
-                tabRefs.current[index] = node
-              }}
-              className="home-timeline__tab"
-              aria-selected={index === selected}
-              aria-controls={`home-timeline-panel-${milestone.id}`}
-              tabIndex={index === selected ? 0 : -1}
-              onClick={(event) => select(index, event)}
-              onKeyDown={(event) => onKeyDown(event, index)}
-            >
-              <span className="home-timeline__marker" aria-hidden="true" />
-              {milestone.name}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
+        </ul>
+      </section>
+      <div ref={runwayRef} className="home-timeline__runway" aria-hidden="true" />
+    </div>
   )
 }
 
