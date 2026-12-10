@@ -17,7 +17,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 // The wheel beside the column, in px (see the layout effect in CategoryPicker).
 const WHEEL_GAP = 48 // its right side to the rule
 const WHEEL_BLEED = 0.08 // share of its width off the left edge
-const WHEEL_TOP_MIN = 8 // the closest the top of its disc may come to the nav
+const WHEEL_TOP_MIN = 40 // the closest the top of its disc may come to the nav
 // The pointer's base reaches this far past the section's bottom edge, which clips it there:
 // ending exactly on the edge leaves a soft, half-covered row of pixels that shows as a line.
 const WHEEL_SINK = 1
@@ -53,7 +53,7 @@ export default function CategoryPicker({ selected, onSelect }) {
   // The wheel's size and place, worked out from the room beside the column: its right side
   // 48px clear of the rule and 8% of its width off the left edge. It sits low, its pointer's
   // base on the section's bottom edge. Only if that would bring the top of its disc closer
-  // than 8px to the nav does it get smaller, keeping its right side where it is. Placing it is
+  // than 40px to the nav does it get smaller, keeping its right side where it is. Placing it is
   // a transform, so it never shifts the layout.
   useLayoutEffect(() => {
     const picker = pickerRef.current
