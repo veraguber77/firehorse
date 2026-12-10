@@ -648,17 +648,35 @@
   gap: var(--spacing-8);
 }
 
+/* A faint 2px track per stage; the selected stage's 4px bar fills across it from the left. */
 .home-timeline__bar {
+  position: relative;
   flex: 1 0 0;
   min-width: 1px;
-  height: 2px;
+  height: 4px;
+}
+
+.home-timeline__bar::before,
+.home-timeline__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--milestone-color);
+}
+
+.home-timeline__bar::before {
+  inset: 1px 0;
   opacity: 0.3;
 }
 
-.home-timeline__bar[data-active='true'] {
-  height: 4px;
-  opacity: 1;
+.home-timeline__bar::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-medium) var(--ease-out);
+}
+
+.home-timeline__bar[data-active='true']::after {
+  transform: none;
 }
 
 .home-timeline__detail {
@@ -667,12 +685,30 @@
   justify-content: space-between;
 }
 
+/* Every stage's text in one grid cell: as tall as the longest, so changing stage never moves
+   anything. Only the selected one shows (TimelineTeaser in Home.jsx). */
+.home-timeline__stack {
+  display: grid;
+  flex: 0 1 564px;
+  min-width: 0;
+}
+
 .home-timeline__text {
+  grid-area: 1 / 1;
+  /* Own layers from the start: a stage change then only moves them, instead of creating and
+     drawing new layers mid-click (a ~300ms GPU stall on the first change). */
+  will-change: opacity, transform;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--spacing-12);
-  flex: 0 1 564px;
+}
+
+/* Until the script places them: only the selected stage. The script then keeps the hidden ones
+   drawn at a near-zero opacity, inert (TimelineTeaser). */
+.home-timeline__text[data-active='false'] {
+  visibility: hidden;
+  opacity: 0;
 }
 
 /* Firehorse/Caption-Label. Figma has an 8px spacer below it, between two 12px gaps. */
@@ -742,6 +778,27 @@
   color: var(--color-inferno-600);
 }
 
+/* The numeral rolls like the word reel: one line shows, the strip of 01-04 moves behind it.
+   The window is 1em tall so no digit is clipped; the negative margins keep the 0.78 line's
+   footprint. */
+.home-timeline__digits-window {
+  display: block;
+  height: 1em;
+  margin-block: -0.11em;
+  overflow: clip;
+}
+
+.home-timeline__digits {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.home-timeline__digits > span {
+  height: 1em;
+  line-height: 1;
+}
+
 .home-timeline__milestones {
   display: flex;
   align-items: center;
@@ -765,6 +822,41 @@
 
 .home-timeline__milestone[data-active='true'] {
   color: var(--timeline-strong);
+}
+
+/* The stage tabs. The padding makes a ~31px target (24px is the minimum) without moving the
+   12px labels or overlapping the next row on phones. */
+.home-timeline__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin: -8px 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.home-timeline__tab[aria-selected='true'] {
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-timeline__tab:hover {
+    color: var(--timeline-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-timeline__bar::after,
+  .home-timeline__tab {
+    transition: none;
+  }
 }
 
 .home-timeline__marker {
@@ -1089,7 +1181,7 @@
   }
 
   /* Clear of the numeral. */
-  .home-timeline__text {
+  .home-timeline__stack {
     max-width: 68%;
   }
 
@@ -1263,7 +1355,7 @@
     gap: var(--spacing-32);
   }
 
-  .home-timeline__text {
+  .home-timeline__stack {
     flex: none;
     max-width: none;
   }

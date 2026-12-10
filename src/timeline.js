@@ -10,6 +10,7 @@ import { judgingCriteria } from './categories.js'
  *   title      stage band headline
  *   body       stage band copy
  *   cta        optional button on the stage band
+ *   starts     the first day of the stage, YYYY-MM-DD in Pacific time (getCurrentStage)
  *   color      the stage's colour: band background, intro ticket and homepage marker
  *   buttonColor the <Button> colour that matches `color` (homepage teaser button)
  *   ink        'dark' or 'cream': which text colour reads on `color`
@@ -35,6 +36,7 @@ const stageList = [
     id: 'open',
     name: 'Submissions open',
     listDate: 'Oct 1, 2026',
+    starts: '2026-10-01',
     date: 'October 1, 2026',
     title: 'Start making',
     body: 'The competition opens to designers worldwide. Create an account, choose a category, read its brief and start making.',
@@ -47,6 +49,7 @@ const stageList = [
     id: 'deadline',
     name: 'Entry deadline',
     listDate: 'Feb 5, 2027',
+    starts: '2027-02-05',
     date: 'February 5, 2027',
     title: 'Last day to enter',
     time: DEADLINE_TIME,
@@ -61,6 +64,7 @@ const stageList = [
     id: 'judging',
     name: 'Judging period',
     listDate: 'Feb 6 – 19, 2027',
+    starts: '2027-02-06',
     date: 'February 6 – 19, 2027',
     title: 'The judges review',
     body: `A panel of volunteer senior designers reviews every entry in all five categories, looking at ${judgingCriteria}. AI use is neither rewarded nor penalized.`,
@@ -72,6 +76,7 @@ const stageList = [
     id: 'winners',
     name: 'Winners announced',
     listDate: 'Feb 20, 2027',
+    starts: '2027-02-20',
     date: 'February 20, 2027',
     title: 'Winners revealed',
     body: `The winner in each category gets ${prize}. Every entrant gets their results by email.`,
@@ -85,3 +90,23 @@ export const stages = stageList.map((stage) => ({ ...stage, date: keepTogether(s
 
 /** A stage by id: 'open' | 'deadline' | 'judging' | 'winners'. */
 export const getStage = (id) => stages.find((stage) => stage.id === id)
+
+// Today's date in Pacific time, as YYYY-MM-DD: the deadline is 11:59 PM PT, so the stages turn
+// over at midnight there, wherever the visitor is.
+const pacificDate = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Los_Angeles',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+/**
+ * The stage under way on a given moment (default: now): the last one that has started, in
+ * Pacific time. Before submissions open that's still Submissions open; from February 20 on,
+ * Winners announced.
+ */
+export function getCurrentStage(now = new Date()) {
+  const parts = Object.fromEntries(pacificDate.formatToParts(now).map(({ type, value }) => [type, value]))
+  const today = `${parts.year}-${parts.month}-${parts.day}`
+  return stages.findLast((stage) => stage.starts <= today) ?? stages[0]
+}
