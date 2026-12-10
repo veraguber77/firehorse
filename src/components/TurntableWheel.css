@@ -1,0 +1,353 @@
+/*
+ * Turntable wheel. .turntable is the layout box: --tt-d wide (the wheel's diameter) and
+ * --tt-h tall (the tilted wheel and its pointer; TurntableWheel.jsx measures it). The plane
+ * inside is the flat wheel, tilted back about its centre, which sits --tt-centre from the top.
+ * The spin layer turns inside the plane; the pointer doesn't. Beneath the plane, flat on the
+ * screen: the platter's solid edge and its shadow. The ALL hub lies flat in the plane too.
+ * The labels sit above the spin layer, each moved to its wedge's place and kept upright.
+ *
+ * Colours are the extrude wheel's: dark off wedges, and the picked wedge extruding from under
+ * the hub in its category colour, its label tinting a moment later.
+ */
+.turntable {
+  --tt-d: 560px;
+  --wheel-face: var(--color-kindling-200);
+  --wheel-off-fill: var(--color-kindling-100);
+  --wheel-off-line: var(--color-kindling-600);
+  --wheel-off-label: #8a8a93; /* Figma's grey label; no matching token */
+  --wheel-preview-label: var(--color-cinder-600);
+  --wheel-focus: var(--color-afterglow-600);
+  --wheel-rest: 0.2; /* the hub's radius, as a share of the wheel's */
+  --wheel-peek: 0.32;
+  --tt-navy: var(--color-cinder-600);
+  --tt-cream: var(--color-kindling-100);
+  --tt-edge: var(--border-default); /* the divider line colour: just darker than the face */
+  --tt-shadow: rgb(3 6 37 / 11%); /* navy */
+
+  position: relative;
+  width: var(--tt-d);
+  height: var(--tt-h, calc(var(--tt-d) * 0.7));
+}
+
+[data-theme='dark'] .turntable {
+  --wheel-face: var(--color-cinder-600);
+  --wheel-off-fill: var(--color-cinder-700);
+  --wheel-off-line: var(--color-cinder-500);
+  --wheel-preview-label: var(--color-kindling-100);
+  --wheel-focus: var(--color-blaze-600);
+  /* Just lighter than the page background */
+  --tt-edge: color-mix(in srgb, var(--color-cinder-600), var(--color-cinder-500) 45%);
+  --tt-shadow: rgb(0 0 0 / 22%);
+  /* Motion is Cinder, the page itself, so its lit wedge gets a cream outline here (as its homepage card does). */
+  --tt-motion-line: color-mix(in srgb, var(--text-static-cream) 40%, transparent);
+}
+
+/* A barely-there shadow beneath the platter (about 0 16px 40px), and its solid edge */
+.turntable__shadow {
+  position: absolute;
+  left: calc(50% - var(--tt-half-w, 280px));
+  top: 16px;
+  width: calc(var(--tt-half-w, 280px) * 2);
+  height: var(--tt-disc-h, 300px);
+  border-radius: 50%;
+  background: var(--tt-shadow);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.turntable__side {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.turntable__side path {
+  fill: var(--tt-edge);
+}
+
+.turntable__plane {
+  position: absolute;
+  left: 0;
+  top: calc(var(--tt-centre, calc(var(--tt-d) * 0.25)) - var(--tt-d) / 2);
+  width: var(--tt-d);
+  height: var(--tt-d);
+  transform: perspective(1100px) rotateX(40deg);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.turntable__spin {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.turntable__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The pointer: upright, 48 × 44px, its tip 4px over the front rim (--tt-front, measured; the
+   height and overlap match POINTER_HEIGHT and POINTER_OVERLAP in src/lib/turntable.js). */
+.turntable__pointer-mark {
+  position: absolute;
+  left: calc(50% - 24px);
+  top: calc(var(--tt-front, 100%) - 4px);
+  width: 48px;
+  height: 44px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.turntable__svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.turntable__face {
+  fill: var(--wheel-face);
+  pointer-events: auto;
+}
+
+/* ---------- Off wedges ---------- */
+.turntable__base {
+  fill: var(--wheel-off-fill);
+  stroke: var(--wheel-off-line);
+  stroke-width: 1.5;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.turntable__base[data-selected='true'] {
+  cursor: default;
+}
+
+.turntable__band path {
+  fill: none;
+  stroke: var(--band-color);
+  stroke-width: 3;
+}
+
+/* ---------- Coloured wedges: extrude from under the hub ---------- */
+.turntable__fill,
+.turntable__band,
+.turntable__focus {
+  pointer-events: none;
+}
+
+.turntable__fill {
+  fill: var(--wedge-color);
+  transform-box: view-box;
+  transform-origin: 0 0; /* the SVG origin: the wheel's centre */
+  transform: scale(var(--wheel-rest));
+  transition: transform var(--motion-medium) var(--ease-out);
+}
+
+.turntable__fill[data-preview='true'] {
+  transform: scale(var(--wheel-peek));
+}
+
+.turntable__fill[data-on='true'] {
+  transform: scale(1);
+  transition-delay: var(--wedge-delay, 0ms);
+}
+
+/* Motion is Cinder, the dark page background, so in dark mode its wedge goes black, with a
+   thin grey edge, like the Motion brief band. */
+[data-theme='dark'] .turntable__fill[data-category='motion'] {
+  fill: var(--color-neutral-900);
+}
+
+/* Dark: Motion's black wedge outlined all the way round, kept 1.5px however small the wedge is
+   scaled, so the sliver that peeks out by the hub keeps a visible outline too. */
+.turntable__fill-edge {
+  fill: none;
+  stroke: none;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-theme='dark'] .turntable__fill-edge {
+  stroke: var(--tt-motion-line);
+}
+
+/* Dark: Motion's stretch of the rim in cream, so the rim reads as a whole circle, except while
+   Motion is picked: then the wedge's own thin outline runs along its edge instead. Fades with
+   the wedges. */
+[data-theme='dark'] .turntable__band path[data-category='motion'] {
+  stroke: var(--tt-motion-line);
+  transition: opacity var(--motion-medium) var(--ease-out);
+}
+
+[data-theme='dark'] .turntable__band path[data-category='motion'][data-selected='true'] {
+  opacity: 0;
+}
+
+.turntable__focus {
+  fill: none;
+  stroke: var(--wheel-focus);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+/* ---------- Labels: upright, each moved to its wedge's place (TurntableWheel.jsx) ---------- */
+.turntable__labels {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.turntable__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  color: var(--wheel-off-label);
+  font-family: var(--font-heading);
+  font-size: 4.25cqw; /* 8.5% of the radius (this layer is the wheel's width) */
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  will-change: transform;
+  transition: color var(--motion-base) var(--ease-standard);
+}
+
+.turntable__label[data-preview='true'] {
+  color: var(--wheel-preview-label);
+}
+
+/* On: the wedge colours first, then the label tints, 250ms later. */
+.turntable__label[data-on='true'] {
+  color: var(--color-cinder-600);
+  transition: color var(--motion-medium) var(--ease-standard) calc(var(--wedge-delay, 0ms) + 250ms);
+}
+
+.turntable__label[data-on='true'][data-ink='cream'] {
+  color: var(--tt-cream);
+}
+
+/* ---------- Pointer and hub (tilted with the wheel, but still) ---------- */
+/* White for ALL or no pick, otherwise the picked category's colour (set inline as
+   --pointer-color), changing along with the wedge. */
+/* A picked category's colour; with nothing picked, or ALL, black in light mode and white in dark. */
+.turntable__pointer {
+  --pointer-default: var(--color-neutral-900);
+
+  fill: var(--pointer-color, var(--pointer-default));
+  stroke: none;
+  transition: fill var(--motion-medium) var(--ease-out);
+}
+
+[data-theme='dark'] .turntable__pointer {
+  --pointer-default: var(--color-neutral-0);
+}
+
+/* Motion is Cinder, the dark page itself, so in dark mode its pointer stays white. */
+[data-theme='dark'] .turntable__pointer[data-category='motion'] {
+  fill: var(--color-neutral-0);
+}
+
+.turntable__hub {
+  position: absolute;
+  left: 40%;
+  top: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 3px solid var(--tt-cream);
+  border-radius: 50%;
+  background: var(--tt-navy);
+  color: var(--tt-cream);
+  font-family: var(--font-heading);
+  font-size: calc(var(--tt-d) * 0.06);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.turntable__hub:focus {
+  outline: none;
+}
+
+.turntable__hub:focus-visible {
+  outline: 3px solid var(--wheel-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Category radios: real buttons, out of sight; the focus ring is on the wedge ---------- */
+.turntable__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+
+/* ---------- Pause / play ---------- */
+/* By the wheel's lower left on phones; on desktop the picker places it in its column, outside
+   the wheel, so its colours are set here rather than from the wheel's variables. */
+.turntable__pause {
+  --pause-edge: var(--color-cinder-600);
+
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--pause-edge);
+  border-radius: 50%;
+  background: var(--color-cinder-600);
+  color: var(--color-kindling-100);
+  cursor: pointer;
+}
+
+[data-theme='dark'] .turntable__pause {
+  --pause-edge: var(--color-kindling-100);
+}
+
+.picker__pause-slot .turntable__pause {
+  position: static;
+}
+
+.turntable__pause svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.turntable__pause:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Reduced motion: colours change at once ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .turntable__fill,
+  .turntable__fill[data-on='true'],
+  .turntable__label,
+  .turntable__label[data-on='true'],
+  .turntable__pointer,
+  [data-theme='dark'] .turntable__band path[data-category='motion'] {
+    transition: none;
+  }
+}

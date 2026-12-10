@@ -1,12 +1,12 @@
 /*
- * Layout follows the 1280 × 800 Figma frame, one screen tall with the nav. The wheel's centre
- * stays 55% of the way down (440 / 800), and the rule and readout keep their distance from it.
- * The wheel hugs the window's left edge; the heading, rule and readout hug the right gutter of
- * the 1440px content box, so wider windows just open up space in the middle. The gradient is
- * tied to the window's right edge.
+ * Layout follows the 1280 × 800 Figma frame, one screen tall with the nav. The rule and
+ * readout sit 55% of the way down. The heading, rule and readout hug the right gutter of the
+ * 1440px content box; the turntable wheel fills the left, running off the window's left edge,
+ * its tilted disc level with the middle of the column (CategoryPicker.jsx measures
+ * --picker-column-mid). The gradient is tied to the window's right edge.
  *
- * Below 1280px the right column narrows, and the wheel shrinks to keep clear of it.
- * --cats-* lengths are shared with the brief bands (pages/Categories.css).
+ * The wheel is 61% of the page across (at most 900px). Below 1024px everything stacks,
+ * the wheel centred on top. --cats-* lengths are shared with the brief bands (pages/Categories.css).
  */
 .picker {
   /* --category-accent / --category-on-accent come from the selected category. */
@@ -18,14 +18,6 @@
   --picker-height: var(--hero-height);
   --picker-centre: 55%;
 
-  /* Between the wheel's outer band and the rule: 94px in the 1280px design, never under 48px. */
-  --picker-wheel-gap: clamp(48px, 7.34375cqw, 94px);
-  /* The wheel reaches 600 units from the left edge (40 to its centre + 560 to the outer band). */
-  --wheel-u: min(
-    1px,
-    (100cqw - var(--cats-rule-right) - var(--cats-rule) - var(--picker-wheel-gap)) / 600
-  );
-  --wheel-room: calc(0.45 * var(--picker-height));
 
   position: relative;
   height: var(--picker-height);
@@ -48,9 +40,31 @@
   pointer-events: none;
 }
 
-/* The SVG's own centre is 440 units down. It isn't clipped, so a taller picker shows more wheel. */
-.picker .wheel {
-  top: calc(var(--picker-centre) - 440 * var(--wheel-u));
+/* CategoryPicker.jsx sizes and places the wheel from the room beside the column: its size
+   (--picker-tt-d), its left side (--picker-tt-left, a little of it off the page) and its centre's
+   height (--picker-tt-cy). The fallbacks only matter before that first measure. Placed
+   vertically with a transform, so that never shifts the layout. */
+.picker .turntable {
+  --tt-d: var(--picker-tt-d, min(700px, 55cqw));
+
+  position: absolute;
+  left: var(--picker-tt-left, calc(var(--tt-d) * -0.08));
+  top: 0;
+  translate: 0 calc(var(--picker-tt-cy, 50%) - var(--tt-centre, 0px));
+}
+
+/* The wheel's pause button, while nothing is picked: centred over the top of the rule, 16px above it. */
+.picker__pause-slot {
+  position: absolute;
+  top: calc(var(--picker-centre) + 12px - var(--spacing-16) - 44px);
+  right: calc(var(--cats-rule-right) + var(--cats-rule) / 2 - 22px);
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.picker__pause-slot > * {
+  pointer-events: auto;
 }
 
 /* Vertical rule under the pointer */
@@ -169,26 +183,22 @@
   text-wrap: balance;
 }
 
-/* Tablet: no longer one screen tall; the height follows the wheel. */
+/*
+ * Below 1024px: the wheel centred on top, at 85% of the width, then the heading and readout.
+ * The wheel is first in the DOM too, so a screen reader meets the choice before its result.
+ */
 @media (max-width: 1023px) {
   .picker {
-    --picker-height: max(560px, 62.5cqw);
-  }
-}
-
-/*
- * Mobile: heading, readout, then the wheel rising from the section's bottom edge. The wheel is
- * first in the DOM, so a screen reader meets the choice before its result.
- */
-@media (max-width: 767px) {
-  .picker {
     --picker-height: auto;
-    /* The wheel's 1120 units fill the width, less 16px each side. */
-    --wheel-u: calc((100cqw - 32px) / 1120);
 
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-40) var(--cats-gutter) 0;
+    padding: var(--spacing-40) var(--cats-gutter);
+  }
+
+  /* On phones the pause button stays on the wheel. */
+  .picker__pause-slot {
+    display: none;
   }
 
   .picker__heading,
@@ -248,12 +258,15 @@
     }
   }
 
-  .picker .wheel {
-    order: 3;
-    top: auto;
+  .picker .turntable {
+    --tt-d: 85cqw;
+
+    position: relative;
+    left: auto;
+    translate: none;
     flex: none;
     align-self: center;
-    margin-top: var(--spacing-40);
+    margin-bottom: var(--spacing-32);
   }
 
   /* Turned half way round, so it rises behind the wheel's right shoulder, clear of the text. */

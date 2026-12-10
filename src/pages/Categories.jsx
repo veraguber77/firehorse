@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useDeferredValue, useRef, useState } from 'react'
 import BriefBand from '../components/BriefBand.jsx'
 import CategoryPicker from '../components/CategoryPicker.jsx'
 import { allCategories, categories, getCategory } from '../categories.js'
@@ -6,12 +6,14 @@ import { useReveal } from '../lib/useReveal.js'
 import './Categories.css'
 
 export default function Categories() {
-  // A category id from src/categories.js, or 'all'. ?category= is a dev aid for deep links.
-  const [selected, setSelected] = useState(
-    () => new URLSearchParams(window.location.search).get('category') ?? 'web-app',
-  )
+  // A category id from src/categories.js, 'all', or null before anything is picked (the page
+  // then shows all five, while the wheel idles). ?category= is a dev aid for deep links.
+  const [selected, setSelected] = useState(() => new URLSearchParams(window.location.search).get('category'))
 
-  const current = getCategory(selected) ?? allCategories
+  // The briefs follow a moment behind the picker (a deferred value), so building them never
+  // holds up the start of the wheel's spin.
+  const briefs = useDeferredValue(selected)
+  const current = getCategory(briefs) ?? allCategories
   const isAll = current.id === allCategories.id
   const shown = isAll ? categories : [current]
 
@@ -20,7 +22,7 @@ export default function Categories() {
 
   return (
     <div ref={pageRef} className="categories">
-      <CategoryPicker selected={current.id} onSelect={setSelected} />
+      <CategoryPicker selected={getCategory(selected) ? selected : null} onSelect={setSelected} />
       <div id="briefs">
         {shown.map((category) => (
           <BriefBand
