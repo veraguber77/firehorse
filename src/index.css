@@ -69,7 +69,7 @@
   --logo-width: 114.545px;
   --logo-height: 70px;
 
-  --nav-height: 72px;
+  --nav-height: 88px; /* the footer's bar too */
   --screen: 100vh; /* the visible screen height: 100svh where supported (below) */
 
   /* Page heroes: nav + hero fill exactly one screen. The minimum keeps their content clear. */
@@ -98,6 +98,7 @@ html.fonts-ready {
   :root {
     --logo-width: 92.727px;
     --logo-height: 56.667px;
+    --nav-height: 80px;
     --hero-height: min(calc(var(--screen) - var(--nav-height)), 820px);
     --band-height: clamp(320px, var(--screen), 900px);
   }

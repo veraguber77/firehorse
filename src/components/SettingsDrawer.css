@@ -254,8 +254,8 @@
 }
 
 .drawer--menu .drawer__panel {
-  /* The header lines up with the nav bar's 72px and its gutter. */
-  padding: var(--spacing-12) var(--gutter-inner) var(--spacing-32) var(--spacing-24);
+  /* The header lines up with the nav bar and its gutter (its close button is 48px). */
+  padding: calc((var(--nav-height) - 48px) / 2) var(--gutter-inner) var(--spacing-32) var(--spacing-24);
 }
 
 .drawer__links {
