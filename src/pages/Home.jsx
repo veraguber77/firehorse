@@ -112,6 +112,17 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Statement band */}
+      <section className="home-statement">
+        <h2 className="home-statement__title" data-reveal>Firehorse is an open design competition across five categories.</h2>
+        <p className="home-statement__text" data-reveal>
+          {categoryList}. AI is welcome but not required.
+        </p>
+        <p className="home-statement__dates" data-reveal>
+          Submissions open {open.date} and close {deadline.date}.
+        </p>
+      </section>
+
       {/* Intro beat */}
       <section data-statement className="home-beat home-beat--inferno">
         <Gradient
@@ -156,17 +167,6 @@ export default function Home() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* Statement band */}
-      <section className="home-statement">
-        <h2 className="home-statement__title" data-reveal>Firehorse is an open design competition across five categories.</h2>
-        <p className="home-statement__text" data-reveal>
-          {categoryList}. AI is welcome but not required.
-        </p>
-        <p className="home-statement__dates" data-reveal>
-          Submissions open {open.date} and close {deadline.date}.
-        </p>
       </section>
 
       {/* Second beat */}
