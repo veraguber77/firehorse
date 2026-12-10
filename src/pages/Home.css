@@ -388,8 +388,13 @@
 
 /* ---------- Category reel ---------- */
 .home-reel {
-  /* Every category name has to fit: "Illustration" is 8em wide. */
-  --reel-size: clamp(38px, 11vw, 104px);
+  /* The second term caps the size by the line's own width (100cqi, the section's content box), so
+     "Illustration" fills at most about 80% of it at any width or zoom; it bites below ~1000px wide.
+     Motion/Animation is wider: CategoryReel.jsx scales any word that would come within 5% of the
+     edge down on its own (--fit), leaving the other words at this size. */
+  --reel-size: min(clamp(38px, 11vw, 104px), 100cqi / 8.6);
+
+  container-type: inline-size;
 
   display: flex;
   flex-direction: column;
@@ -398,29 +403,43 @@
   padding: clamp(40px, 5vw, 64px) var(--gutter);
 }
 
-/* Firehorse/Button-UI, in Ember (changed from Figma's Body Large on request) */
+/* Firehorse/Button-UI (changed from Figma's Body Large on request), black in Light and white in Dark */
 .home-reel__lead {
   font-size: 14px;
   font-weight: 700;
   line-height: normal;
   text-transform: uppercase;
-  color: var(--accent-secondary);
+  color: var(--text-primary);
 }
 
 .home-reel__window {
   align-self: stretch;
-  min-height: 1.231em; /* one line of the word; more only if large text zoom wraps it */
+  height: 1.231em; /* exactly one line of the word: the strip rolls inside it (CategoryReel.jsx) */
   font-size: var(--reel-size);
   overflow: clip;
 }
 
+.home-reel__strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+/* Each word fills one line of the window. Its colour, and --fit for a word that would be too wide
+   for the line (Motion/Animation on narrow screens), are set in CategoryReel.jsx. */
 .home-reel__word {
-  font-family: var(--font-reel);
-  font-size: inherit;
-  font-weight: 400;
+  display: flex;
+  align-items: center;
+  height: 1.231em;
+  font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.231;
   text-transform: uppercase;
-  color: var(--category-color);
+  white-space: nowrap;
+}
+
+.home-reel__text {
+  font-size: calc(var(--fit, 1) * 1em);
 }
 
 .home-reel__rule {

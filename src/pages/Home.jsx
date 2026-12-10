@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
-import { categories, categoryList, categoryVars, getCategory } from '../categories.js'
+import CategoryReel from '../components/CategoryReel.jsx'
+import { categories, categoryList, categoryVars } from '../categories.js'
 import { getStage, stages as milestones } from '../timeline.js'
 import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
@@ -53,10 +54,6 @@ export default function Home() {
   // bars, markers and the button colour all follow this index once it cycles.
   const activeStep = 0
   const activeMilestone = milestones[activeStep]
-
-  // TODO(motion): the reel cycles through the five category names in code.
-  // Static for now, showing Web App as in Figma.
-  const reelCategory = getCategory('web-app')
 
   return (
     <div className="home">
@@ -184,13 +181,7 @@ export default function Home() {
       </section>
 
       {/* Category reel */}
-      <section className="home-reel" style={categoryVars(reelCategory)}>
-        <p className="home-reel__lead">Enter with a</p>
-        <div className="home-reel__window">
-          <p className="home-reel__word">{reelCategory.name}</p>
-        </div>
-        <div className="home-reel__rule" aria-hidden="true" />
-      </section>
+      <CategoryReel />
 
       {/* Open categories */}
       <section id="open-categories" className="home-categories" aria-labelledby="open-categories-title">

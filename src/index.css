@@ -1,16 +1,6 @@
 @import './styles/tokens.css';
 @import './styles/button-themes.css';
 
-/* Not in the Adobe Fonts project. Open Font License; Google Fonts' Latin file, hosted here so
-   the page doesn't wait for another server. Only downloaded where the reel is shown. */
-@font-face {
-  font-family: 'Bowlby One';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('./assets/fonts/bowlby-one-latin.woff2') format('woff2');
-}
-
 /*
  * Arial (or Liberation Sans, or Roboto on Android), resized to take up the same room as each brand font. Until the Adobe fonts arrive the
  * text is laid out in these, so lines break in the same places and the page doesn't jump.
@@ -74,7 +64,6 @@
   --font-display: 'Folklor fallback', sans-serif;
   --font-heading: 'Avant Garde fallback', sans-serif;
   --font-body: 'Neue Haas fallback', sans-serif;
-  --font-reel: 'Bowlby One', sans-serif; /* homepage category reel, below */
 
   /* Logo size shared by nav and footer (Figma: 92.7x56.7 nav, 80.6x49.3 footer). */
   --logo-width: 114.545px;
