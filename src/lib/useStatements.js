@@ -13,13 +13,13 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
  * it is: only the text moves.
  *
  * Lines rise, once: when the section is a quarter of the way in, the statement's lines rise
- * 24px and fade in, 120ms apart. Only a statement still below the screen when the page opens
+ * 24px and fade in, 180ms apart. Only a statement still below the screen when the page opens
  * (measured after App has restored the scroll) is hidden, and only by this script; one reached
  * by a jump, or already well on screen when its turn comes, simply shows.
  *
  * Reduced motion: the text is simply in place.
  */
-const LINE_GAP = 0.12 // s between lines
+const LINE_GAP = 0.18 // s between lines
 
 export function useStatements(rootRef) {
   useLayoutEffect(() => {
@@ -52,13 +52,9 @@ export function useStatements(rootRef) {
             if (revealed) return
             revealed = true
             if (!animate) return gsap.set(split.lines, { opacity: 1, y: 0 })
-            gsap.to(split.lines, {
-              opacity: 1,
-              y: 0,
-              duration: duration('--motion-slower'),
-              ease: ease('--ease-out'),
-              stagger: LINE_GAP,
-            })
+            const timing = { duration: duration('--motion-reveal'), stagger: LINE_GAP }
+            gsap.to(split.lines, { opacity: 1, ease: ease('--ease-standard'), ...timing })
+            gsap.to(split.lines, { y: 0, ease: ease('--ease-out'), ...timing })
           }
           ScrollTrigger.create({
             trigger: section,

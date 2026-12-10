@@ -201,6 +201,7 @@
   --motion-medium: 300ms; /* colour that follows a selection, the drawer */
   --motion-slow: 450ms; /* the button glow rising */
   --motion-slower: 600ms; /* the wheel's wedges extruding */
+  --motion-reveal: 1000ms; /* text, cards and art fading in as they scroll on screen */
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-standard: ease;

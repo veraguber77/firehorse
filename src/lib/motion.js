@@ -8,7 +8,8 @@ gsap.registerPlugin(CustomEase)
  * drift apart: duration('--motion-base') in seconds, ease('--ease-out') as a GSAP ease.
  */
 
-const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+/** A motion token's raw CSS value. */
+export const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 export function duration(name) {
   const value = token(name)
