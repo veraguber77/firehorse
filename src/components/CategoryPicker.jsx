@@ -1,4 +1,6 @@
-import { useRef, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
+import { gsap } from 'gsap'
+import { duration, ease } from '../lib/motion.js'
 import './CategoryPicker.css'
 import { allCategories, categories, categoryVars, getCategory } from '../categories.js'
 import gradient from '../assets/picker/gradient.webp'
@@ -30,6 +32,23 @@ export default function CategoryPicker({ selected, onSelect }) {
 
   const isMobile = useSyncExternalStore(watchMobile, () => mobileQuery.matches)
   const readout = useRef(null)
+  const nameRef = useRef(null)
+  const taglineRef = useRef(null)
+  const shownId = useRef(current.id)
+
+  // A new selection fades its name and tagline in (the colours already fade in CSS). Not on
+  // first load, and not with reduced motion.
+  useLayoutEffect(() => {
+    if (shownId.current === current.id) return
+    shownId.current = current.id
+    const targets = [nameRef.current, taglineRef.current]
+    if (reducedMotion.matches) return
+    gsap.fromTo(
+      targets,
+      { opacity: 0 },
+      { opacity: 1, duration: duration('--motion-base'), ease: ease('--ease-out'), overwrite: true, clearProps: 'opacity' },
+    )
+  }, [current.id])
 
   function handleSelect(id) {
     onSelect(id)
@@ -79,8 +98,12 @@ export default function CategoryPicker({ selected, onSelect }) {
       </div>
 
       <div ref={readout} className="picker__readout" data-all={isAll} aria-live="polite">
-        <h2 className="picker__readout-name">{current.name}</h2>
-        <p className="picker__readout-tagline">{current.tagline}</p>
+        <h2 ref={nameRef} className="picker__readout-name">
+          {current.name}
+        </h2>
+        <p ref={taglineRef} className="picker__readout-tagline">
+          {current.tagline}
+        </p>
         <Button
           color={current.buttonColor}
           href={isAll ? '#briefs' : `#brief-${current.id}`}

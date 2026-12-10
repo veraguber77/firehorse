@@ -32,7 +32,7 @@ export default function BriefBand({ category, showGradient = false }) {
       </div>
 
       <div className="brief__body">
-        <h2 id={titleId} className="brief__title">
+        <h2 id={titleId} className="brief__title" data-reveal>
           {name}
         </h2>
         <p className="brief__tagline">{category.tagline}</p>

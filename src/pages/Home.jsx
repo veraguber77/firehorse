@@ -8,6 +8,7 @@ import CategoryReel from '../components/CategoryReel.jsx'
 import { categories, categoryList, categoryVars } from '../categories.js'
 import { getCurrentStage, getStage, stages as milestones } from '../timeline.js'
 import { duration, ease, prefersReducedMotion } from '../lib/motion.js'
+import { useReveal } from '../lib/useReveal.js'
 import { homeFaqItems } from '../faq.js'
 import gradientHero from '../assets/home/gradient-hero.webp'
 import gradientHeroLeft from '../assets/home/gradient-hero-left.webp'
@@ -52,8 +53,11 @@ const twoDigits = (index) => String(index + 1).padStart(2, '0')
 
 /** Homepage — Figma "Homepage" (light 262:4137, dark 322:9254). */
 export default function Home() {
+  const pageRef = useRef(null)
+  useReveal(pageRef)
+
   return (
-    <div className="home">
+    <div ref={pageRef} className="home">
       {/* Hero */}
       <section className="home-hero">
         <Gradient
@@ -123,7 +127,7 @@ export default function Home() {
       {/* About — once every sixty years */}
       <section className="home-about">
         <div className="home-about__headline-col">
-          <h2 className="home-about__headline">
+          <h2 className="home-about__headline" data-reveal>
             Once every <span className="home-about__headline-accent">sixty years.</span>
           </h2>
           <p className="home-about__body">
@@ -153,7 +157,7 @@ export default function Home() {
 
       {/* Statement band */}
       <section className="home-statement">
-        <h2 className="home-statement__title">Firehorse is an open design competition across five categories.</h2>
+        <h2 className="home-statement__title" data-reveal>Firehorse is an open design competition across five categories.</h2>
         <p className="home-statement__text">
           {categoryList}. AI is welcome but not required.
         </p>
@@ -183,7 +187,7 @@ export default function Home() {
       {/* Open categories */}
       <section id="open-categories" className="home-categories" aria-labelledby="open-categories-title">
         <div className="home-categories__header">
-          <h2 id="open-categories-title" className="home-categories__overline">
+          <h2 id="open-categories-title" className="home-categories__overline" data-reveal>
             OPEN CATEGORIES
           </h2>
           <p className="home-categories__meta">5 tracks · open to all</p>
@@ -493,7 +497,7 @@ function FaqTeaser() {
   return (
     <section className="home-faq" data-tone={tone} aria-labelledby="home-faq-title">
       <div className="home-faq__list-col">
-        <h2 id="home-faq-title" className="home-faq__title">
+        <h2 id="home-faq-title" className="home-faq__title" data-reveal>
           Questions?
         </h2>
         <ol className="home-faq__list" role="tablist" aria-orientation="vertical" aria-labelledby="home-faq-title">

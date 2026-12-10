@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import BriefBand from '../components/BriefBand.jsx'
 import CategoryPicker from '../components/CategoryPicker.jsx'
 import { allCategories, categories, getCategory } from '../categories.js'
+import { useReveal } from '../lib/useReveal.js'
 import './Categories.css'
 
 export default function Categories() {
@@ -14,8 +15,11 @@ export default function Categories() {
   const isAll = current.id === allCategories.id
   const shown = isAll ? categories : [current]
 
+  const pageRef = useRef(null)
+  useReveal(pageRef)
+
   return (
-    <div className="categories">
+    <div ref={pageRef} className="categories">
       <CategoryPicker selected={current.id} onSelect={setSelected} />
       <div id="briefs">
         {shown.map((category) => (

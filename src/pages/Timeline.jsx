@@ -1,7 +1,9 @@
 import Button from '../components/Button.jsx'
 import Gradient from '../components/Gradient.jsx'
 import SectionNav from '../components/SectionNav.jsx'
+import { useRef } from 'react'
 import { useCurrentSection } from '../lib/useCurrentSection.js'
+import { useReveal } from '../lib/useReveal.js'
 import { getStage, stages } from '../timeline.js'
 import gradientIntroA from '../assets/timeline/gradient-intro-a.webp'
 import gradientIntroB from '../assets/timeline/gradient-intro-b.webp'
@@ -21,8 +23,11 @@ export default function Timeline() {
   const activeId = useCurrentSection(stageIds, middleOfScreen, 'stage-')
   const activeStage = stages.find((stage) => stage.id === activeId)
 
+  const pageRef = useRef(null)
+  useReveal(pageRef)
+
   return (
-    <div className="timeline">
+    <div ref={pageRef} className="timeline">
       {/* Intro */}
       <section className="timeline-intro" aria-labelledby="timeline-title">
         <Gradient
@@ -106,8 +111,10 @@ export default function Timeline() {
             aria-labelledby={`stage-${stage.id}-title`}
           >
             <div className="timeline-stage__content">
-              <p className="timeline-stage__date">{stage.date}</p>
-              <h2 id={`stage-${stage.id}-title`} className="timeline-stage__title">
+              <p className="timeline-stage__date" data-reveal>
+                {stage.date}
+              </p>
+              <h2 id={`stage-${stage.id}-title`} className="timeline-stage__title" data-reveal>
                 {stage.title}
               </h2>
               <p className="timeline-stage__body">{stage.body}</p>

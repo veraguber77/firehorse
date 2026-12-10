@@ -1,6 +1,8 @@
+import { useRef } from 'react'
 import { Link } from 'react-router'
 import Button from './Button.jsx'
 import { getStage } from '../timeline.js'
+import { useReveal } from '../lib/useReveal.js'
 import './Footer.css'
 import logoForLight from '../assets/logo-sky-blue-dark.svg'
 import logoForDark from '../assets/logo-deep-blue-light.svg'
@@ -37,11 +39,14 @@ const deadline = getStage('deadline')
 
 /** Site footer — Figma "Footer / Light" (294:1177) and "Footer / Dark" (336:662). */
 export default function Footer() {
+  const footerRef = useRef(null)
+  useReveal(footerRef)
+
   return (
-    <footer className="footer">
+    <footer ref={footerRef} className="footer">
       <div className="footer__main">
         <div className="footer__cta">
-          <h2 className="footer__cta-title">Ready to enter?</h2>
+          <h2 className="footer__cta-title" data-reveal>Ready to enter?</h2>
           <p className="footer__cta-text">
             Submissions close {deadline.date} at {deadline.time}. Free to enter, open to designers worldwide.
           </p>

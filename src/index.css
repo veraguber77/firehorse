@@ -240,3 +240,16 @@ a {
 :root:not([data-theme='dark']) .theme-dark-only {
   display: none;
 }
+
+/* Section headings fading up into place (useReveal, src/lib/useReveal.js). Hidden only by that
+   script, so without JavaScript they simply show. */
+[data-reveal='pending'] {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+[data-reveal='in'] {
+  transition:
+    opacity var(--motion-medium) var(--ease-out),
+    translate var(--motion-medium) var(--ease-out);
+}

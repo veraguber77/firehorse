@@ -43,6 +43,21 @@
 .not-found__title-accent {
   display: block;
   color: var(--color-inferno-600);
+  /* Once, on arrival: settles into place like a falling ember. Reduced motion: just there. */
+  animation: not-found-ember var(--motion-slower) var(--ease-out) backwards;
+}
+
+@keyframes not-found-ember {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found__title-accent {
+    animation: none;
+  }
 }
 
 /* Firehorse/Body Large. Cinder in light; cream at 85% in dark. */
