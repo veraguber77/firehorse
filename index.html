@@ -72,7 +72,38 @@
           tag.content = theme === 'dark' ? '#030625' : '#F6F5EC'
         })
       })()
+      // The fire intro's sheet only arrives with the app's script. If the intro will show, cover the
+      // page in the sheet's colour from the first paint, so the page doesn't flash first. The same
+      // rules as decide() in src/components/Intro.jsx (bar the WebGL check), which removes the cover.
+      ;(function () {
+        try {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+          var replay = new URLSearchParams(window.location.search).has('intro')
+          if (!replay && localStorage.getItem('firehorse-intro-seen')) return
+        } catch (e) {
+          return
+        }
+        var html = document.documentElement
+        html.classList.add('intro-cover')
+        // Never leave the page covered if the app fails to start.
+        setTimeout(function () {
+          html.classList.remove('intro-cover')
+        }, 10000)
+      })()
     </script>
+    <style>
+      /* The intro's paper colours: Kindling 600 / Cinder 600 (src/components/Intro.jsx). */
+      html.intro-cover body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #e8e5d0;
+      }
+      html.intro-cover[data-theme='dark'] body::before {
+        background: #030625;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

@@ -107,8 +107,10 @@ void main() {
   col += (g2 - 0.5) * 0.09;         // grain on top of everything
 
   // Grainy dissolve: the paper breaks apart into speckles at the burn front.
+  // Burned areas (e <= 0) take no paper: the hash can return exactly 0, and step(0.0, 0.0) is 1,
+  // which would leave stray white-hot specks behind the front.
   float a = clamp(e / (0.035 * m), 0.0, 1.0);
-  float alpha = step(g, a * a);
+  float alpha = e > 0.0 ? step(g, a * a) : 0.0;
   col = clamp(col, 0.0, 1.0);
 
   // Fire: just-burned areas blaze white-hot, flicker with rising flame noise,
@@ -117,7 +119,9 @@ void main() {
   float flame = fbm(q * 3.0 + vec2(0.0, -uTime * 1.4));
   float lick  = fbm(q * 7.0 + vec2(uTime * 0.3, -uTime * 2.6));
   float heat  = exp(-depth / (0.2 * m)) * (0.7 + 0.55 * flame + 0.3 * lick);
-  heat = clamp(heat + (g2 - 0.5) * 0.2, 0.0, 1.2);
+  // Grain dithers the fire while it's hot, and fades out as it cools, so cooled areas can't
+  // flicker back above the visibility threshold (0.02 below) and leave speckles.
+  heat = clamp(heat + (g2 - 0.5) * 0.2 * smoothstep(0.0, 0.25, heat), 0.0, 1.2);
   vec3 hc = mix(INFERNO, EMBER, smoothstep(0.08, 0.4, heat));
   hc = mix(hc, FLAME, smoothstep(0.4, 0.7, heat));
   hc = mix(hc, WHITEHOT, smoothstep(0.75, 1.05, heat));
@@ -150,13 +154,38 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
   const [phase, setPhase] = useState('idle') // idle | burning | done
   const [rippleColor] = useState(() => token('inferno-600'))
 
-  // The page waits underneath: no scrolling, and focus on the sheet so Enter or Space lights it.
+  // The page waits underneath and doesn't scroll. Before ignition the scrollbar is hidden, so the
+  // sheet fills the window. It comes back the moment the fire is lit, while the page is still fully
+  // covered, so the page burns in at the width it keeps afterwards (no shift when the sheet goes).
   useEffect(() => {
-    if (phase === 'done') return
+    if (phase !== 'idle') return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = previous
+    }
+  }, [phase])
+
+  // During the burn the scrollbar is back, so scrolling is held another way.
+  useEffect(() => {
+    if (phase !== 'burning') return
+    const x = window.scrollX
+    const y = window.scrollY
+    const keys = new Set([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])
+    const block = (event) => event.preventDefault()
+    const blockKeys = (event) => keys.has(event.key) && event.preventDefault()
+    const hold = () => {
+      if (window.scrollX !== x || window.scrollY !== y) window.scrollTo({ left: x, top: y, behavior: 'instant' })
+    }
+    window.addEventListener('wheel', block, { passive: false })
+    window.addEventListener('touchmove', block, { passive: false })
+    window.addEventListener('keydown', blockKeys)
+    window.addEventListener('scroll', hold) // e.g. dragging the scrollbar
+    return () => {
+      window.removeEventListener('wheel', block)
+      window.removeEventListener('touchmove', block)
+      window.removeEventListener('keydown', blockKeys)
+      window.removeEventListener('scroll', hold)
     }
   }, [phase])
 
@@ -222,16 +251,19 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     }
 
+    // Sized to the canvas's own box, which also narrows when the scrollbar comes back at ignition
+    // (that fires no window resize, so it's observed).
     const resize = () => {
       s.dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(window.innerWidth * s.dpr)
-      canvas.height = Math.round(window.innerHeight * s.dpr)
+      canvas.width = Math.round(canvas.clientWidth * s.dpr)
+      canvas.height = Math.round(canvas.clientHeight * s.dpr)
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform2f(uRes, canvas.width, canvas.height)
       draw(performance.now())
     }
     resize()
-    window.addEventListener('resize', resize)
+    const observer = new ResizeObserver(resize)
+    observer.observe(canvas)
 
     s.ignite = (clientX, clientY) => {
       const w = canvas.width
@@ -269,7 +301,7 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
     return () => {
       cancelAnimationFrame(s.raf)
       s.ignite = null
-      window.removeEventListener('resize', resize)
+      observer.disconnect()
       gl.getExtension('WEBGL_lose_context')?.loseContext()
       canvas.remove()
     }
@@ -312,6 +344,9 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
         pointerEvents: phase === 'idle' ? 'auto' : 'none',
         outline: 'none',
         touchAction: 'manipulation',
+        // The paper colour until the canvas has drawn, so the page never shows through on the
+        // first frame. From ignition the canvas alone draws the sheet.
+        background: phase === 'idle' ? `var(--color-${paper})` : undefined,
       }}
     >
       <div ref={stageRef} style={{ position: 'absolute', inset: 0 }} />

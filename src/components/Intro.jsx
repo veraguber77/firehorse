@@ -45,6 +45,12 @@ export default function Intro() {
   const [open, setOpen] = useState(Boolean(show))
   const [dark] = useState(() => document.documentElement.dataset.theme === 'dark')
 
+  // index.html covers the page in the paper colour until now, so it doesn't flash before the sheet.
+  // The sheet (or the page, when the intro doesn't show) is in this same paint, so take it away.
+  useLayoutEffect(() => {
+    document.documentElement.classList.remove('intro-cover')
+  }, [])
+
   useLayoutEffect(() => {
     if (!open) return
     const page = document.getElementById('root')
