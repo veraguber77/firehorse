@@ -4,7 +4,7 @@ const STORAGE_KEY = 'firehorse-theme'
 
 /**
  * Light/dark theme state. The initial value is whatever the inline script in
- * index.html put on <html data-theme> (saved choice, else system preference).
+ * index.html put on <html data-theme> (saved choice, else dark).
  */
 export function useTheme() {
   const [theme, setThemeState] = useState(() =>

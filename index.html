@@ -58,15 +58,13 @@
       })
     </script>
     <script>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
+      // Apply the saved theme, or dark by default, before first paint to avoid a flash.
       (function () {
         var theme = null
         try {
           theme = localStorage.getItem('firehorse-theme')
         } catch (e) {}
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark'
         document.documentElement.dataset.theme = theme
         document.querySelectorAll('meta[name="theme-color"]').forEach(function (tag) {
           tag.content = theme === 'dark' ? '#030625' : '#F6F5EC'
