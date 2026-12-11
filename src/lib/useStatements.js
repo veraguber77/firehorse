@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 /**
  * The full-colour gradient statement sections ("This year, Firehorse invites designers to
- * respond."). Mark the section `data-statement` and its statement `data-statement-text`, and
+ * respond."). Mark the section `data-statement` and its text `data-statement-text` (one or more), and
  * call useStatements(ref) with an element that contains them. The gradient art is left as
  * it is: only the text moves.
  *
@@ -32,10 +32,10 @@ export function useStatements(rootRef) {
       // Lines rise.
       const splits = []
       for (const section of sections) {
-        const text = section.querySelector('[data-statement-text]')
-        if (!text || section.getBoundingClientRect().top <= window.innerHeight) continue
+        const texts = section.querySelectorAll('[data-statement-text]')
+        if (!texts.length || section.getBoundingClientRect().top <= window.innerHeight) continue
         let revealed = false
-        const split = SplitText.create(text, {
+        const split = SplitText.create(texts, {
           type: 'lines',
           autoSplit: true,
           aria: 'auto',

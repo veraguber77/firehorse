@@ -184,7 +184,8 @@ export default function Home() {
           rotate={37.36}
           inset={WIDE_INSET}
         />
-        <p className="home-beat__text" data-statement-text>Take control of the horse while riding into the fire.</p>
+        <p className="home-beat__text" data-statement-text>Stay in control of the horse while riding into the fire.</p>
+        <p className="home-beat__subtext" data-statement-text>AI is powerful and fast. You decide where it goes.</p>
       </section>
 
       {/* Category reel */}

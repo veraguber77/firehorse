@@ -131,6 +131,8 @@
 /* ---------- Full-bleed punchline beats: one screen tall (600px frames in Figma) ---------- */
 .home-beat {
   display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
   align-items: center;
   justify-content: center;
   min-height: var(--band-height);
@@ -163,6 +165,17 @@
   letter-spacing: -0.06em;
   text-align: center;
   text-transform: uppercase;
+  color: var(--text-static-cream);
+}
+
+/* Firehorse/Subtitle, in the body face */
+.home-beat__subtext {
+  max-width: 660px;
+  font-size: var(--fs-subtitle);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
   color: var(--text-static-cream);
 }
 

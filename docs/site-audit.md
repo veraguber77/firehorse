@@ -50,7 +50,7 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/` "Enter with a", 14px Ember | Light | 2.01 | Ember 800 is 5.05 |
 | `/` reel "Web App" | Light | 2.01 | Ember 700, or Cinder on an Ember band |
 | `/` "This year, Firehorse invites..." | Both | 2.15 | Cinder text (Cinder on Ember is 9.03) |
-| `/` "Take control of the horse..." | Both | 2.15 | Cinder text |
+| `/` "Stay in control of the horse..." | Both | 2.15 | Cinder text |
 | `/` "Your turn." and 2086 on Blaze | Both | 2.56 | Cinder text is 7.58 |
 | `/` statement text, neutral-300 on Afterglow | Light | 3.40 | Kindling 100 is 5.32 |
 | `/` grey labels "Open categories", "Timeline — step 1 of 4" (neutral-500) | Light | 3.66 | neutral-600 is 7.72 |
