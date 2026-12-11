@@ -13,7 +13,7 @@ const deadline = getStage('deadline')
 export const pageMeta = {
   home: {
     path: '/',
-    title: 'Firehorse — 2026 design competition',
+    title: 'Firehorse — 2026/2027 design competition',
     description:
       `Firehorse is an open design competition across five categories. Free to enter, judged by senior designers. Submissions close ${deadline.date}.`,
     preload: ['home/gradient-hero.webp', 'home/horse-head.svg'],
