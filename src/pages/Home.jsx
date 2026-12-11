@@ -90,7 +90,7 @@ export default function Home() {
           />
         </div>
         <div className="home-hero__rule" aria-hidden="true" />
-        <p className="home-hero__overline">THE YEAR OF THE FIRE HORSE — 2026 DESIGN COMPETITION</p>
+        <p className="home-hero__overline">2026/2027 DESIGN COMPETITION</p>
         <img className="home-hero__horse" src={horseHead} width="606" height="600" alt="" />
 
         <h1 className="home-hero__title">
