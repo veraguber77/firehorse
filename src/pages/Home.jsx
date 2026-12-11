@@ -6,9 +6,11 @@ import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
 import CategoryReel from '../components/CategoryReel.jsx'
+import TimelineCards from '../components/TimelineCards.jsx'
 import { categories, categoryList, categoryVars } from '../categories.js'
 import { getCurrentStage, getStage, stages as milestones } from '../timeline.js'
 import { duration, ease, prefersReducedMotion } from '../lib/motion.js'
+import { useMediaQuery } from '../lib/useMediaQuery.js'
 import { useReveal } from '../lib/useReveal.js'
 import { useStatements } from '../lib/useStatements.js'
 import { homeFaqItems } from '../faq.js'
@@ -56,6 +58,7 @@ const twoDigits = (index) => String(index + 1).padStart(2, '0')
 /** Homepage — Figma "Homepage" (light 262:4137, dark 322:9254). */
 export default function Home() {
   const pageRef = useRef(null)
+  const phone = useMediaQuery('(width < 768px)')
   useReveal(pageRef)
   useStatements(pageRef)
 
@@ -263,8 +266,8 @@ export default function Home() {
         <p className="home-beat__text" data-statement-text>Your turn.</p>
       </section>
 
-      {/* Timeline teaser */}
-      <TimelineTeaser />
+      {/* Timeline teaser: swipeable cards on phones */}
+      {phone ? <TimelineCards /> : <TimelineTeaser />}
 
       {/* Closing tagline */}
       <section data-statement className="home-beat home-beat--afterglow">

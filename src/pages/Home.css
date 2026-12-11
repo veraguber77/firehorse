@@ -1361,7 +1361,7 @@
     flex: none;
     align-self: flex-start;
     scale: 1 1;
-    margin-top: calc(-1 * var(--spacing-16));
+    margin-top: var(--spacing-16); /* clear of the overline */
     /* Cropped 14% at the bottom, just under the nose; the margin takes up the cut. */
     margin-bottom: calc(-0.14 * var(--horse-size));
     clip-path: inset(0 0 14%);
@@ -1409,6 +1409,11 @@
     justify-content: center;
   }
 
+  /* Shorter than Figma's 680, so the bars don't fill the screen. */
+  .home-bars__item--now .home-bars__fill {
+    height: calc(520 * var(--bar-u));
+  }
+
   .home-categories__grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1417,48 +1422,8 @@
     min-height: 208px;
   }
 
-  .home-timeline__progress {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--spacing-16);
-  }
-
-  .home-timeline__bars {
-    flex: none;
-  }
-
-  /* The numeral moves above the text. */
-  .home-timeline__detail {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--spacing-32);
-  }
-
-  .home-timeline__stack {
-    flex: none;
-    max-width: none;
-  }
-
-  .home-timeline__number {
-    position: relative;
-    inset: auto;
-    order: -1;
-    width: auto;
-    height: auto;
-    translate: none;
-    font-size: 112px;
-  }
-
-  .home-timeline__button,
   .home-faq__all {
     align-self: stretch;
-  }
-
-  .home-timeline__milestones {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    gap: var(--spacing-16) var(--spacing-24);
   }
 
   .home-faq__question-text {

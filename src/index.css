@@ -120,7 +120,7 @@ html.fonts-ready {
 
 @media (width < 768px) {
   :root {
-    --horse-size: clamp(180px, var(--screen) - 530px, 330px);
+    --horse-size: clamp(150px, var(--screen) - 570px, 330px);
   }
 }
 

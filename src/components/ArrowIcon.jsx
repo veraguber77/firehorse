@@ -13,6 +13,7 @@ import './ArrowIcon.css'
  */
 const SHAPES = {
   right: { width: 11, d: 'M0 5.25H9.2M5.59 1.25l4 4-4 4' },
+  left: { width: 11, d: 'M11 5.25H1.8M5.41 1.25l-4 4 4 4' },
   down: { width: 10, d: 'M5 0V9.4M1 5.09l4 4 4-4' },
 }
 

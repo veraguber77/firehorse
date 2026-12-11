@@ -1,0 +1,162 @@
+/* The homepage timeline on phones (TimelineCards.jsx). */
+.timeline-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  padding: var(--spacing-64) var(--gutter);
+}
+
+/* Firehorse/Overline */
+.timeline-cards__overline {
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: normal;
+  color: var(--text-secondary);
+}
+
+/* Edge to edge, so cards slide off the side of the screen; a card rests on the left gutter
+   with the next one showing at the right. */
+.timeline-cards__list {
+  display: flex;
+  gap: var(--spacing-12);
+  margin: 0 calc(-1 * var(--gutter-inner));
+  padding: 0 var(--gutter-inner);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain; /* a swipe past the end doesn't go back a page */
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter-inner);
+  scrollbar-width: none;
+}
+
+.timeline-cards__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* All as tall as the tallest, so swiping never moves the arrows. */
+.timeline-cards__card {
+  flex: 0 0 calc(100% - var(--spacing-32));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  padding: var(--spacing-32) var(--spacing-24);
+  background: var(--stage-color);
+  color: var(--color-cinder-600);
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* one card per swipe */
+}
+
+.timeline-cards__card[data-ink='cream'] {
+  color: var(--text-static-cream);
+}
+
+.timeline-cards__number {
+  margin-bottom: var(--spacing-24);
+  font-family: var(--font-heading);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.timeline-cards__date {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.timeline-cards__now {
+  display: inline-block;
+  margin-left: var(--spacing-8);
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* Firehorse/Heading 2 */
+.timeline-cards__title {
+  max-width: 100%;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+}
+
+/* Firehorse/Body */
+.timeline-cards__body {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.timeline-cards__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+
+.timeline-cards__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  font-size: 18px;
+  color: var(--text-brand-primary);
+  cursor: pointer;
+  touch-action: manipulation; /* quick taps don't zoom the page */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+}
+
+.timeline-cards__arrow .arrow-icon {
+  margin: 0;
+}
+
+.timeline-cards__arrow:active {
+  transform: scale(0.94);
+}
+
+.timeline-cards__arrow[aria-disabled='true'] {
+  opacity: 0.3;
+  transform: none;
+  cursor: default;
+}
+
+.timeline-cards__bars {
+  flex: 1;
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.timeline-cards__bar {
+  flex: 1;
+  height: 4px;
+  background: var(--stage-color);
+  opacity: 0.3;
+  transition: opacity var(--motion-medium) var(--ease-standard);
+}
+
+.timeline-cards__bar[data-active='true'] {
+  opacity: 1;
+}
+
+.timeline-cards__button {
+  align-self: stretch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-cards__arrow,
+  .timeline-cards__bar {
+    transition: none;
+  }
+}
