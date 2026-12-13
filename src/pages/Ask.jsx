@@ -16,6 +16,24 @@ const FROM_KEY = 'firehorse-ask-from'
 // The counter shows from here on.
 const COUNTER_FROM = MAX_LENGTH - 100
 
+// The input's placeholder cycles through these (each fits a 320px phone), one every 3s.
+const PLACEHOLDERS = [
+  'Ask about Firehorse…',
+  'Can I enter as a team?',
+  'What are the categories?',
+  'Can I enter old work?',
+  'Who owns my work?',
+  'Can I edit my entry?',
+  'Who judges the entries?',
+  'What do winners get?',
+  'When are winners named?',
+  'Is there an age limit?',
+  'Why the Fire Horse?',
+]
+const PLACEHOLDER_EVERY_MS = 3000
+// Matches --motion-base, the fade out before the next one fades in.
+const PLACEHOLDER_FADE_MS = 200
+
 /** The page the user came from, if it was a Firehorse page (Link state, else the referrer). */
 function arrivedFrom(state) {
   if (typeof state?.from === 'string' && state.from.startsWith('/')) return state.from
@@ -103,6 +121,8 @@ function SendIcon() {
 export default function Ask() {
   const { messages, pending, sendMessage } = useChat()
   const [draft, setDraft] = useState('')
+  const [placeholder, setPlaceholder] = useState(0)
+  const [placeholderShown, setPlaceholderShown] = useState(true)
   const navigate = useNavigate()
   const location = useLocation()
   const pageRef = useRef(null)
@@ -179,6 +199,25 @@ export default function Ask() {
       viewport.removeEventListener('scroll', update)
     }
   }, [])
+
+  // Cycle the placeholder while the input is empty. Reduced motion: it stays on the first one.
+  const empty = draft.length === 0
+  useEffect(() => {
+    if (!empty || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let fade
+    const timer = setInterval(() => {
+      setPlaceholderShown(false)
+      fade = setTimeout(() => {
+        setPlaceholder((index) => (index + 1) % PLACEHOLDERS.length)
+        setPlaceholderShown(true)
+      }, PLACEHOLDER_FADE_MS)
+    }, PLACEHOLDER_EVERY_MS)
+    return () => {
+      clearInterval(timer)
+      clearTimeout(fade)
+      setPlaceholderShown(true)
+    }
+  }, [empty])
 
   // Keep the newest message in view: at once on load, gently after that.
   useLayoutEffect(() => {
@@ -273,12 +312,18 @@ export default function Ask() {
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
               maxLength={MAX_LENGTH}
-              placeholder="Ask anything about Firehorse…"
               aria-label="Your question for Firehorse"
               aria-describedby="ask-disclaimer"
               autoComplete="off"
               enterKeyHint="send"
             />
+            {/* Drawn over the empty input in place of `placeholder`, so it can fade. Screen readers
+                get the input's label instead of every change. */}
+            {empty && (
+              <span className="ask-input__placeholder" data-hidden={!placeholderShown || undefined} aria-hidden="true">
+                {PLACEHOLDERS[placeholder]}
+              </span>
+            )}
             {draft.length >= COUNTER_FROM && (
               <span className="ask-input__counter" data-full={draft.length >= MAX_LENGTH || undefined}>
                 {draft.length}/{MAX_LENGTH}

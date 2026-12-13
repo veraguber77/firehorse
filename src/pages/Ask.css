@@ -19,6 +19,9 @@
   --ask-input-bg: var(--color-kindling-100);
   --ask-input-border: var(--color-kindling-600);
   --ask-input-shadow: 0 4px 8px rgb(3 6 37 / 0.08);
+  /* Typed text black; placeholder grey, between Neutral 500 and 600 (about 5.0 on Kindling 100). */
+  --ask-input-ink: var(--color-neutral-900);
+  --ask-input-placeholder: color-mix(in srgb, var(--color-neutral-500) 65%, var(--color-neutral-600));
 
   position: fixed;
   inset-inline: 0;
@@ -49,6 +52,9 @@
   --ask-input-bg: var(--color-cinder-500);
   --ask-input-border: transparent;
   --ask-input-shadow: none;
+  /* Typed text white; placeholder grey, Neutral 400 (5.5 on Cinder 500). */
+  --ask-input-ink: var(--color-neutral-0);
+  --ask-input-placeholder: var(--color-neutral-400);
 }
 
 /* Centre column: 760px, with the site's side gutter below that. */
@@ -336,6 +342,7 @@
 
 /* Pill input with the send button inside: 60px tall */
 .ask-input {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
@@ -358,15 +365,36 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--ask-ink);
+  color: var(--ask-input-ink);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 20px;
 }
 
-.ask-input__field::placeholder {
-  color: var(--ask-ink);
-  opacity: 1;
+/* The cycling placeholder (Ask.jsx), over the empty field and clear of the send button. */
+.ask-input__placeholder {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  right: 59px;
+  translate: 0 -50%;
+  overflow: hidden;
+  color: var(--ask-input-placeholder);
+  font-size: var(--fs-body);
+  line-height: 20px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition: opacity var(--motion-base) var(--ease-standard);
+}
+
+.ask-input__placeholder[data-hidden] {
+  opacity: 0;
+}
+
+/* Gone while the cursor is in the box. */
+.ask-input__field:focus ~ .ask-input__placeholder {
+  visibility: hidden;
 }
 
 .ask-input__field:focus {
@@ -407,27 +435,16 @@
     max-width: 85%;
   }
 
-  /* One row that scrolls sideways, running to the screen's edges. */
+  /* Smaller chips that wrap, so every one is fully visible (no sideways scroll). */
   .ask-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--gutter-inner));
-    padding: 3px var(--gutter-inner);
-    scroll-padding-inline: var(--gutter-inner);
-    scrollbar-width: none;
-  }
-
-  .ask-chips::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ask-chips > li {
-    flex: none;
+    gap: 6px;
   }
 
   .ask-chip {
-    min-height: 44px;
-    white-space: nowrap;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: var(--fs-label);
+    line-height: 18px;
   }
 
   .ask-chips--welcome {
@@ -443,8 +460,8 @@
   }
 }
 
-/* Touch: 44px chips */
-@media (pointer: coarse) {
+/* Touch, wider than a phone: 44px chips */
+@media (pointer: coarse) and (width >= 768px) {
   .ask-chip {
     min-height: 44px;
   }
