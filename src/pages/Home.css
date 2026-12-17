@@ -444,8 +444,8 @@
   display: flex;
   align-items: center;
   height: 1.231em;
-  font-family: var(--font-heading);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 900;
   line-height: 1.231;
   text-transform: uppercase;
   white-space: nowrap;
