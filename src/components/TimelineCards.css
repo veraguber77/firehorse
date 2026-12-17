@@ -14,18 +14,20 @@
   color: var(--text-secondary);
 }
 
-/* Edge to edge, so cards slide off the side of the screen; a card rests on the left gutter
-   with the next one showing at the right. */
+/* Edge to edge, so cards slide off the side of the screen. A card rests in the middle, with an
+   edge of the one before and after showing. The side padding is the room beside a centred card,
+   so the first and last can rest there too. */
 .timeline-cards__list {
+  --card-side: calc(var(--gutter-inner) + var(--spacing-16));
+
   display: flex;
   gap: var(--spacing-12);
   margin: 0 calc(-1 * var(--gutter-inner));
-  padding: 0 var(--gutter-inner);
+  padding: 0 var(--card-side);
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain; /* a swipe past the end doesn't go back a page */
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter-inner);
   scrollbar-width: none;
 }
 
@@ -35,7 +37,7 @@
 
 /* All as tall as the tallest, so swiping never moves the arrows. */
 .timeline-cards__card {
-  flex: 0 0 calc(100% - var(--spacing-32));
+  flex: 0 0 100%; /* of the list less its side padding */
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -44,7 +46,7 @@
   padding: var(--spacing-32) var(--spacing-24);
   background: var(--stage-color);
   color: var(--color-cinder-600);
-  scroll-snap-align: start;
+  scroll-snap-align: center;
   scroll-snap-stop: always; /* one card per swipe */
 }
 
