@@ -1,6 +1,7 @@
 /**
  * FAQ content — Figma "FAQ Page" (light 262:4326, dark 322:9511).
- * One entry per topic, in page order. `id` is also the #anchor on the FAQ page.
+ * One entry per topic, in page order. `id` is also the #anchor on the FAQ page; a question can
+ * have its own `id` too, to be linked to directly (the footer's Prizes link).
  * `shortAnswer` is the one-line version for the homepage teaser card; the FAQ page shows `answer`.
  * Facts follow docs/ask-firehorse-assistant.md. Dates, the prize, the category list and the
  * judging criteria come from timeline.js and categories.js, so they're written once.
@@ -23,7 +24,7 @@ export const faqTopics = [
       {
         question: 'Who can enter?',
         answer: 'Designers anywhere in the world. Students, freelancers and studio designers are all welcome.',
-        shortAnswer: 'The competition is open to designers worldwide.',
+        shortAnswer: 'Anyone, anywhere. Students, freelancers and studio designers are all welcome.',
       },
       {
         question: 'How many categories can I enter?',
@@ -120,6 +121,7 @@ export const faqTopics = [
         answer: `On ${judgingCriteria}. It’s the same for all five categories.`,
       },
       {
+        id: 'prizes',
         question: 'What do winners get?',
         answer: `The winner in each category gets ${prize}.`,
       },

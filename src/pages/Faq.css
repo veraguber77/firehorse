@@ -129,6 +129,11 @@
   scroll-margin-top: 56px;
 }
 
+/* A question with its own #anchor lands where a topic does. */
+.faq-exchange[id] {
+  scroll-margin-top: 56px;
+}
+
 /* Firehorse/Heading 1 */
 .faq-topic__title {
   display: flex;
@@ -296,7 +301,8 @@
     margin: 0;
   }
 
-  .faq-topic {
+  .faq-topic,
+  .faq-exchange[id] {
     scroll-margin-top: calc(var(--section-nav-height) + var(--spacing-24));
   }
 

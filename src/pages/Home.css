@@ -1177,6 +1177,8 @@
 /* Firehorse/Heading 2 */
 .home-faq__answer-text {
   font-size: var(--fs-h2);
+  /* A comma hangs 0.17em and the capitals below stand 0.77em: the tightest that keeps them apart. */
+  line-height: 0.97;
   letter-spacing: -0.06em;
 }
 

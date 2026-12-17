@@ -194,7 +194,7 @@
   margin-left: var(--spacing-12);
 }
 
-/* ---------- Tablet: the call to action on top, the three columns in a row ---------- */
+/* ---------- Tablet: the call to action on top, the link columns in a row ---------- */
 @media (width < 1024px) {
   .footer__main {
     flex-direction: column;
@@ -218,7 +218,7 @@
 
   .footer__columns {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-40) var(--spacing-24);
   }
 
@@ -245,14 +245,10 @@
   }
 }
 
-/* ---------- Mobile: everything stacked, the links in two columns ---------- */
+/* ---------- Mobile: everything stacked ---------- */
 @media (width < 768px) {
   .footer__cta-button {
     align-self: stretch;
-  }
-
-  .footer__columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .footer__bar {

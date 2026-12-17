@@ -197,7 +197,7 @@ export default function Home() {
           <h2 id="open-categories-title" className="home-categories__overline" data-reveal>
             OPEN CATEGORIES
           </h2>
-          <p className="home-categories__meta" data-reveal>5 tracks · open to all</p>
+          <p className="home-categories__meta" data-reveal>5 categories · open to all</p>
         </div>
 
         <ul className="home-categories__grid">

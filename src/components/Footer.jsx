@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Button from './Button.jsx'
 import { getStage } from '../timeline.js'
 import { useReveal } from '../lib/useReveal.js'
@@ -7,30 +7,22 @@ import './Footer.css'
 import logoForLight from '../assets/logo-sky-blue-dark.svg'
 import logoForDark from '../assets/logo-deep-blue-light.svg'
 
+// `faqAnchor`: a place on the FAQ page (ids in src/faq.js).
 const columns = [
   {
     title: 'Competition',
     links: [
       { label: 'Categories', to: '/categories' },
       { label: 'Timeline', to: '/timeline' },
-      { label: 'Prizes', href: '#prizes' },
-      { label: 'Judges', href: '#judges' },
+      { label: 'Prizes', faqAnchor: '#prizes' },
+      { label: 'Judges', faqAnchor: '#judging' },
     ],
   },
   {
     title: 'Info',
     links: [
-      { label: 'About', href: '#about' },
+      { label: 'About', faqAnchor: '#about' },
       { label: 'FAQ', to: '/faq' },
-      { label: 'Past Winners', href: '#past-winners' },
-      { label: 'Press', href: '#press' },
-    ],
-  },
-  {
-    title: 'Social',
-    links: [
-      { label: 'Instagram', href: '#instagram' },
-      { label: 'LinkedIn', href: '#linkedin' },
     ],
   },
 ]
@@ -41,6 +33,8 @@ const deadline = getStage('deadline')
 export default function Footer() {
   const footerRef = useRef(null)
   useReveal(footerRef)
+  // Already on the FAQ: a plain #anchor, so the browser does the jump (the router wouldn't scroll).
+  const onFaq = useLocation().pathname.replace(/\/+$/, '') === '/faq'
 
   return (
     <footer ref={footerRef} className="footer">
@@ -62,12 +56,12 @@ export default function Footer() {
               <ul className="footer__list">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    {link.to ? (
-                      <Link className="footer__link" to={link.to}>
+                    {link.to || !onFaq ? (
+                      <Link className="footer__link" to={link.to ?? `/faq${link.faqAnchor}`}>
                         <span className="footer__label">{link.label}</span>
                       </Link>
                     ) : (
-                      <a className="footer__link" href={link.href}>
+                      <a className="footer__link" href={link.faqAnchor}>
                         <span className="footer__label">{link.label}</span>
                       </a>
                     )}

@@ -41,7 +41,7 @@ export const pageMeta = {
   },
   ask: {
     path: '/ask',
-    title: 'Ask Firehorse — Firehorse',
+    title: 'Ask — Firehorse',
     description:
       'Ask the Firehorse assistant about the 2026 competition: categories, dates, rules and judging.',
     preload: [],

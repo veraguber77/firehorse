@@ -66,8 +66,8 @@ export default function Faq() {
                 <h2 id={`${id}-title`} className="faq-topic__title">
                   <span className="faq-topic__title-text">{name}</span>
                 </h2>
-                {items.map(({ question, answer }) => (
-                  <div key={question} className="faq-exchange">
+                {items.map(({ id: questionId, question, answer }) => (
+                  <div key={question} id={questionId} className="faq-exchange">
                     <div className="faq-message faq-message--you">
                       <p className="faq-message__from">You</p>
                       <h3 className="faq-message__bubble">{question}</h3>
