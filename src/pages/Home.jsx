@@ -90,16 +90,16 @@ export default function Home() {
           />
         </div>
         <div className="home-hero__rule" aria-hidden="true" />
-        <p className="home-hero__overline">FIREHORSE — 2026/2027 DESIGN COMPETITION</p>
+        <p className="home-hero__overline">
+          Firehorse — 2026/2027 design competition <span className="home-hero__dot">· </span>
+          <span className="home-hero__deadline">Entries close {deadline.listDate}</span>
+        </p>
         <img className="home-hero__horse" src={horseHead} width="606" height="600" alt="" />
 
         <h1 className="home-hero__title">
           <span className="home-hero__year">2026</span> is the Year of the{' '}
           <span className="home-hero__accent">Fire Horse.</span>
         </h1>
-        <p className="home-hero__subtitle">
-          Five open categories. Judged by senior designers. Submissions close {deadline.date}.
-        </p>
         <div className="home-hero__ctas">
           <Button color="red" href="#submit">
             Submit an Entry
