@@ -116,7 +116,7 @@
   font-family: var(--font-heading);
   font-size: var(--fs-subtitle);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.9; /* small text: at --lh-heading (0.78) its lines touch on desktop */
   letter-spacing: -0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
