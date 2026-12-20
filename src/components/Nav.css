@@ -152,3 +152,22 @@
     font-size: 12px;
   }
 }
+
+/* 200% zoom on a phone (about 260px and below): Submit is in the menu too, so the bar keeps
+   just the logo and Menu. Narrower than both fit, the logo shrinks. Phones at normal zoom
+   are 320px and up, so they never see this. */
+@media (width <= 260px) {
+  .nav .nav__submit {
+    display: none;
+  }
+
+  .nav__menu {
+    margin-left: auto;
+  }
+
+  .nav__logo {
+    width: min(var(--logo-width), calc(100vw - 2 * var(--gutter-inner) - 40px));
+    height: auto;
+    aspect-ratio: 92.727 / 56.667;
+  }
+}

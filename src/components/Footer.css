@@ -237,6 +237,14 @@
   }
 }
 
+/* 200% zoom on a phone (about 260px and below): one column, so the titles don't overlap or
+   break mid-word. Phones at normal zoom are 320px and up. */
+@media (width <= 260px) {
+  .footer__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Touch: 44px rows to tap, as wide as the column. */
 @media (width < 1024px), (pointer: coarse) {
   .footer__column {

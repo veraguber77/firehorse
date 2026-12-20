@@ -21,6 +21,14 @@
   color: var(--text-brand-primary);
 }
 
+/* 200% zoom on a phone (about 260px and below): "PRIVACY." is about 3.9 times its font size
+   wide, so it shrinks to fit between the gutters. Phones at normal zoom are 320px and up. */
+@media (width <= 260px) {
+  .privacy-header__title {
+    font-size: min(var(--fs-display), calc((100vw - 2 * var(--gutter-inner)) / 4));
+  }
+}
+
 /* Firehorse/Body Large, as .faq-header__lede */
 .privacy-header__lede {
   width: 440px;

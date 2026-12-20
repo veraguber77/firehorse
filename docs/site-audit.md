@@ -83,6 +83,8 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 - Tap targets on touch (`pointer: coarse`), nothing changes on screen: the `/ask` chips on phones (36px) get an invisible 44px hit area, sized from the centre; the rows are 6px apart, so neighbouring areas share 2px and each chip has 42px to itself. The homepage timeline stage tabs (31–34px) get an invisible 44px hit area. The footer Privacy link gets 44 × 44 from inline padding; at 768 its underline is 1px longer (rounding at that position), 390 and 1024 are pixel-identical. A tap anywhere in the `/ask` message box puts the cursor in the input. Checked with touch emulation at 320, 390, 768, 1024 and 844 × 390, both themes; mouse unchanged.
 
+- 200% zoom on a phone (rules only at 260px wide and below, so phones at normal zoom, 320px and up, are unchanged: screenshots at 320, 390, 768 and 1280 match the commit before, both themes): the nav drops its Submit button and the Menu button stays on screen (below about 173px the logo also shrinks, keeping its shape). The menu has no Submit link of its own; its Categories link goes to the same page, and the footer has Submit. The footer link columns become one column, so nothing overlaps or breaks mid-word. "PRIVACY." shrinks to fit between the gutters. Checked at 160, 180, 195 and 260 (2× screen) on every page, both themes: no sideways scroll, the menu opens.
+
 **Deliberate, won't fix:** the homepage word reel loops with no pause control.
 
 **Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
@@ -97,19 +99,23 @@ No blockers left. Both themes unless noted.
 | --- | --- | --- | --- | --- | --- |
 | Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
 | Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
-| Should fix | All but `/ask` | 200% zoom on a phone (195px) | Nav needs 253px: page scrolls sideways, Menu off-screen | `src/components/Nav.css:17, 22, 144` | Below ~260px hide the nav Submit or shrink the logo |
-| Should fix | All | 200% zoom on a phone | Footer link columns overlap ("COMPE/TITION") | `src/components/Footer.css:221` | `repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr))` |
-| Should fix | Privacy | 200% zoom on a phone | "PRIVACY." runs off the screen (52px display floor) | `src/pages/Privacy.css:17`, `src/styles/tokens.css:157` | Floor about 40px, or container units |
-| Nice to have | `/ask` | All | Input, Send and disclaimer outside any landmark | `src/pages/Ask.jsx` (`.ask-composer`) | Move into `<main>` or a labelled region |
-| Nice to have | Home | < 768 | Swipe-card list: unnamed Tab stop in Chrome, not focusable in Safari | `src/components/TimelineCards.jsx:73` | `tabIndex={0}` + `aria-label="Timeline stages"` |
-| Nice to have | Home | ≥ 768 | Pinned timeline announces every stage while scrolling past | `src/pages/Home.jsx:526-528` | Announce only when a tab is picked |
-| Nice to have | `/ask` | Phones | A tapped chip disappears and focus drops to `<body>` | `src/pages/Ask.jsx` (`ask`, chips) | Focus the log or h1 with `preventScroll` |
 | Nice to have | `/ask` | All | After an error the question is gone | `src/lib/useChat.js:91-97` | Retry button, or restore the text |
-| Nice to have | All | ≥ 1024 | Desktop Settings button has no `aria-controls` | `src/components/Nav.jsx:524-531` | `aria-controls="site-drawer"` |
-| Nice to have | Home | All | "OPEN CATEGORIES" typed in capitals | `src/pages/Home.jsx` (Open categories overline) | Sentence case + CSS uppercase |
-| Nice to have | Home | 320 | With user text spacing applied after load, the reel cuts "Motion/Animation" | `src/components/CategoryReel.jsx:59-72` | Also observe the text element |
-| Nice to have | FAQ, Timeline | 1024 touch | Chip hit areas 41–43px tall, "AI" 32px wide | `src/components/SectionNav.css:48-57` | `inset: -10px -6px` |
-| Nice to have | Privacy, `/ask` | Touch | Small inline links (email, disclaimer Privacy); exempt as running text | Privacy page, `/ask` disclaimer | Optional `padding-block: 12px` + negative margin on touch |
+
+### Won't fix
+
+Nice to haves, decided Dec 20.
+
+| Page | Width | What's wrong | File | Suggested fix |
+| --- | --- | --- | --- | --- |
+| `/ask` | All | Input, Send and disclaimer outside any landmark | `src/pages/Ask.jsx` (`.ask-composer`) | Move into `<main>` or a labelled region |
+| Home | < 768 | Swipe-card list: unnamed Tab stop in Chrome, not focusable in Safari | `src/components/TimelineCards.jsx:73` | `tabIndex={0}` + `aria-label="Timeline stages"` |
+| Home | ≥ 768 | Pinned timeline announces every stage while scrolling past | `src/pages/Home.jsx:526-528` | Announce only when a tab is picked |
+| `/ask` | Phones | A tapped chip disappears and focus drops to `<body>` | `src/pages/Ask.jsx` (`ask`, chips) | Focus the log or h1 with `preventScroll` |
+| All | ≥ 1024 | Desktop Settings button has no `aria-controls` | `src/components/Nav.jsx:524-531` | `aria-controls="site-drawer"` |
+| Home | All | "OPEN CATEGORIES" typed in capitals | `src/pages/Home.jsx` (Open categories overline) | Sentence case + CSS uppercase |
+| Home | 320 | With user text spacing applied after load, the reel cuts "Motion/Animation" | `src/components/CategoryReel.jsx:59-72` | Also observe the text element |
+| FAQ, Timeline | 1024 touch | Chip hit areas 41–43px tall, "AI" 32px wide | `src/components/SectionNav.css:48-57` | `inset: -10px -6px` |
+| Privacy, `/ask` | Touch | Small inline links (email, disclaimer Privacy); exempt as running text | Privacy page, `/ask` disclaimer | Optional `padding-block: 12px` + negative margin on touch |
 
 Passed: titles, one h1 and heading order, landmarks, skip link, focus and title on page change, keyboard reach with no traps, drawer as a modal with focus return, theme saved, reduced motion (intro, reel, reveals, wheel), no sideways scroll from 320 to 1920 or in landscape, reflow at 320, 1440 cap at 1920.
 
