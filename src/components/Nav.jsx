@@ -79,7 +79,7 @@ export default function Nav({ current = 'home', onOpenSettings, settingsOpen = f
         Settings
       </Button>
 
-      <Button color="red" className="nav__button nav__submit" href="#submit">
+      <Button color="red" className="nav__button nav__submit" to="/categories">
         Submit
       </Button>
 

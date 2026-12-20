@@ -121,7 +121,7 @@ export default function Timeline() {
               </h2>
               <p className="timeline-stage__body" data-reveal>{stage.body}</p>
               {stage.cta && (
-                <Button color="cinder" href={stage.cta.href}>
+                <Button color="cinder" to={stage.cta.to}>
                   {stage.cta.label}
                 </Button>
               )}

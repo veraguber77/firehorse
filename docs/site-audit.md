@@ -182,6 +182,6 @@ Fixed (added): title, description, Open Graph and Twitter tags per page (written
 - Pixel comparison with the starting commit (1280 and 390, both themes, every page and selection): only the logos (sharper), anti-aliasing on the home horse's edge and the 404 page differ.
 - Responsive sizes on the merged build (five pages, nine sizes from 360 to 1440, both themes): no sideways scroll, no text under 12px, tap targets at least 44px below 1024. The wheel's ALL circle is cut by the edge on purpose.
 
-**Placeholder links:** `#submit` (nav, home hero, footer, brief bands, Timeline), `#create-account` (Timeline). The footer's Prizes, Judges and About go to the FAQ (`/faq#prizes`, `/faq#judging`, `/faq#about`). There are no external links yet, so no `rel` to check.
+**Placeholder links:** none left. Submit (nav, home hero, footer, brief bands, Timeline) and Create your account (Timeline) go to `/categories` (Dec 20) until entries open. The footer's Prizes, Judges and About go to the FAQ (`/faq#prizes`, `/faq#judging`, `/faq#about`). There are no external links yet, so no `rel` to check.
 
 **TODOs:** `motion`: the step cycle, the category reel and the FAQ teaser's answer crossfade (CSS for now) (`Home.jsx`).

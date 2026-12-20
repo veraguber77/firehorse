@@ -5,6 +5,13 @@ import Button from './Button.jsx'
 import GradientArt from './GradientArt.jsx'
 
 /**
+ * "Submit to {category}" under each brief. Hidden until entries can be submitted: on this page
+ * it could only link back to the Categories page itself. Set to true to bring it back (its styles
+ * are still in BriefBand.css), and point it at the real submit address.
+ */
+const SHOW_SUBMIT_BUTTON = false
+
+/**
  * Category brief band — Figma "Categories / Brief band" (262:4488, dark 322:10265).
  * `showGradient` adds the Figma gradient background (used for Web App on the All view).
  */
@@ -51,12 +58,14 @@ export default function BriefBand({ category, showGradient = false }) {
           ))}
         </ol>
 
-        <div className="brief__actions" data-reveal>
-          {/* Figma: Cinder button on every band, cream (white, black label) on the black Motion band. */}
-          <Button className="brief__button" color={category.id === 'motion' ? 'cream' : 'cinder'} href="#submit">
-            Submit to {name}
-          </Button>
-        </div>
+        {SHOW_SUBMIT_BUTTON && (
+          <div className="brief__actions" data-reveal>
+            {/* Figma: Cinder button on every band, cream (white, black label) on the black Motion band. */}
+            <Button className="brief__button" color={category.id === 'motion' ? 'cream' : 'cinder'} to="/categories">
+              Submit to {name}
+            </Button>
+          </div>
+        )}
       </div>
 
       <div className="brief__rule" aria-hidden="true" />

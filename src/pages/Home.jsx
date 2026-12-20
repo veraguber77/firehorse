@@ -101,7 +101,7 @@ export default function Home() {
           <span className="home-hero__accent">Fire Horse.</span>
         </h1>
         <div className="home-hero__ctas">
-          <Button color="red" href="#submit">
+          <Button color="red" to="/categories">
             Submit an Entry
           </Button>
           <Button

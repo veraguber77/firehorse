@@ -7,7 +7,7 @@ const COLORS = ['red', 'orange', 'lightBlue', 'darkBlue', 'cinder', 'cream']
  * Button — Figma "Button — Flat (Ember rise)" (414:1895). Flat fill, 8px radius, no outline
  * or shadow; on hover a glow rises from the bottom edge (see Button.css).
  *
- *   <Button color="red" href="#submit">Submit an entry</Button>
+ *   <Button color="red" to="/categories">Submit an Entry</Button>
  *   <Button color="cinder" onClick={...}>View categories<ArrowIcon direction="down" /></Button>
  *   <Button variant="text" to="/faq">See all questions</Button>
  *

@@ -44,7 +44,7 @@ export default function Footer() {
           <p className="footer__cta-text" data-reveal>
             Submissions close {deadline.date} at {deadline.time}. Free to enter, open to designers worldwide.
           </p>
-          <Button color="red" className="footer__cta-button" href="#submit">
+          <Button color="red" className="footer__cta-button" to="/categories">
             Submit an Entry
           </Button>
         </div>
