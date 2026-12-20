@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
+import { DEFAULT_SITE_URL } from '../pageMeta.js'
 
-const siteUrl = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '')
+const siteUrl = import.meta.env.VITE_SITE_URL?.replace(/\/+$/, '') || DEFAULT_SITE_URL
 
 function setAttribute(selector, name, value) {
   document.head.querySelector(selector)?.setAttribute(name, value)
@@ -16,8 +17,10 @@ export function usePageMeta(meta) {
     setAttribute('meta[name="description"]', 'content', meta.description)
     setAttribute('meta[property="og:title"]', 'content', meta.title)
     setAttribute('meta[property="og:description"]', 'content', meta.description)
+    setAttribute('meta[name="twitter:title"]', 'content', meta.title)
+    setAttribute('meta[name="twitter:description"]', 'content', meta.description)
 
-    if (siteUrl && meta.path) {
+    if (meta.path) {
       setAttribute('link[rel="canonical"]', 'href', siteUrl + meta.path)
       setAttribute('meta[property="og:url"]', 'content', siteUrl + meta.path)
     }

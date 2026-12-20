@@ -10,12 +10,18 @@ import { getStage } from './timeline.js'
 
 const deadline = getStage('deadline')
 
+/**
+ * The live address, used for canonical links, og:url, the sitemap and the sharing image.
+ * VITE_SITE_URL overrides it (e.g. once there's a custom domain). index.html spells it out too.
+ */
+export const DEFAULT_SITE_URL = 'https://firehorse-tan.vercel.app'
+
 export const pageMeta = {
   home: {
     path: '/',
     title: 'Firehorse — 2026/2027 design competition',
     description:
-      `Firehorse is an open design competition across five categories. Free to enter, judged by senior designers. Submissions close ${deadline.date}.`,
+      `Firehorse is a free design competition for the 2026 Year of the Fire Horse. Five categories, AI optional, you stay in control. Entries close ${deadline.listDate}.`,
     preload: ['home/gradient-hero.webp', 'home/horse-head.svg'],
   },
   categories: {
@@ -43,14 +49,14 @@ export const pageMeta = {
     path: '/ask',
     title: 'Ask — Firehorse',
     description:
-      'Ask the Firehorse assistant about the 2026 competition: categories, dates, rules and judging.',
+      'Ask the Firehorse assistant about the 2026/2027 competition: categories, dates, rules and judging.',
     preload: [],
   },
   privacy: {
     path: '/privacy',
     title: 'Privacy — Firehorse',
     description:
-      'What the Firehorse site keeps about you: a theme choice in your browser, a chat that stays in your tab, and no tracking.',
+      'What the Firehorse site does with your data: settings saved in your browser, chat questions sent to Anthropic’s Claude API, spam checks, and no tracking.',
     preload: [],
   },
 }

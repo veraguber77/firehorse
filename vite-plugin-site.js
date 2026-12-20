@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { notFoundMeta, pageMeta } from './src/pageMeta.js'
+import { DEFAULT_SITE_URL, notFoundMeta, pageMeta } from './src/pageMeta.js'
 
 const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -12,40 +12,40 @@ const escapeHtml = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
  *   only see these. The host serves /timeline from timeline.html (cleanUrls in vercel.json).
  * Each also preloads its own first-screen art (`preload` in src/pageMeta.js).
  * - 404.html, which the host sends with a real 404 status for any other address.
- * - robots.txt, and sitemap.xml once the site's address is known.
+ * - robots.txt and sitemap.xml.
  *
- * `siteUrl` is the one place the production address comes from (VITE_SITE_URL). While it's
- * empty, everything that needs an absolute address (canonical, og:url, sitemap, social image)
- * is left out. `socialImage` is a path in public/, e.g. /social.png (VITE_SOCIAL_IMAGE).
+ * The sharing tags themselves (canonical, og:*, twitter:*, the 1200 × 630 public/og-image.png)
+ * are written out in index.html for the home page; this swaps in each page's text and address.
+ * `siteUrl` is the live address: VITE_SITE_URL, else DEFAULT_SITE_URL (src/pageMeta.js).
  */
-export function sitePlugin({ siteUrl = '', socialImage = '' } = {}) {
+export function sitePlugin({ siteUrl = DEFAULT_SITE_URL } = {}) {
   let outDir
   let base
   const builtFiles = new Map() // src/assets/... -> its hashed file name
 
   function headFor(html, meta) {
     const set = (current, pattern, value) => current.replace(pattern, (_, before, after) => before + escapeHtml(value) + after)
-    let page = html
+    // index.html spells out the default address; a different VITE_SITE_URL replaces it everywhere.
+    let page = html.replaceAll(DEFAULT_SITE_URL, siteUrl)
     page = set(page, /(<title>)[^<]*(<\/title>)/, meta.title)
     page = set(page, /(<meta name="description" content=")[^"]*(")/, meta.description)
     page = set(page, /(<meta property="og:title" content=")[^"]*(")/, meta.title)
     page = set(page, /(<meta property="og:description" content=")[^"]*(")/, meta.description)
+    page = set(page, /(<meta name="twitter:title" content=")[^"]*(")/, meta.title)
+    page = set(page, /(<meta name="twitter:description" content=")[^"]*(")/, meta.description)
+    if (meta.path) {
+      page = set(page, /(<link rel="canonical" href=")[^"]*(")/, siteUrl + meta.path)
+      page = set(page, /(<meta property="og:url" content=")[^"]*(")/, siteUrl + meta.path)
+    } else {
+      // The 404 page has no address of its own.
+      page = page.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '')
+    }
 
     const extra = meta.preload.map((source) => {
       const file = builtFiles.get(`src/assets/${source}`)
       if (!file) throw new Error(`pageMeta.js preloads src/assets/${source}, which isn't in the build`)
       return `<link rel="preload" as="image" href="${base}${file}" fetchpriority="high" />`
     })
-    if (meta.path && siteUrl) {
-      extra.push(`<link rel="canonical" href="${siteUrl}${meta.path}" />`)
-      extra.push(`<meta property="og:url" content="${siteUrl}${meta.path}" />`)
-      if (socialImage) {
-        extra.push(`<meta property="og:image" content="${siteUrl}${socialImage}" />`)
-        extra.push('<meta property="og:image:width" content="1200" />')
-        extra.push('<meta property="og:image:height" content="630" />')
-        page = page.replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
-      }
-    }
     if (!meta.path) extra.push('<meta name="robots" content="noindex" />')
     return page.replace('</head>', extra.map((tag) => `  ${tag}\n  `).join('') + '</head>')
   }
