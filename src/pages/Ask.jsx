@@ -246,6 +246,13 @@ export default function Ask() {
     }
   }
 
+  // Touch: a tap anywhere in the pill (not only on the 20px-tall field) puts the cursor in it.
+  function onPillClick(event) {
+    if (!window.matchMedia('(pointer: coarse)').matches) return
+    if (event.target.closest('button, input')) return
+    inputRef.current?.focus()
+  }
+
   function onSubmit(event) {
     event.preventDefault()
     if (canSend) ask(draft)
@@ -313,7 +320,7 @@ export default function Ask() {
           {started && (
             <Chips className="ask-chips--composer" questions={remainingQuestions} disabled={pending} onAsk={ask} />
           )}
-          <form className="ask-input" onSubmit={onSubmit}>
+          <form className="ask-input" onSubmit={onSubmit} onClick={onPillClick}>
             <input
               ref={inputRef}
               className="ask-input__field"

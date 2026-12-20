@@ -81,6 +81,10 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 - Fire intro: when the sheet has burned away, focus moves to `#main` (on `/ask`, to its h1), so screen readers start at the page and the next Tab reaches the page's first link. Checked by keyboard on `/`, `/privacy` and `/ask`, both themes. Nothing else about the intro changed.
 - Categories wheel: arrow keys, Home and End now choose the category (the radio pattern), so it reads as checked and Tab returns to it. The 0.7s spin takes over on each press, so fast presses don't pile up; reduced motion snaps. Space and Enter still work.
 
+- Tap targets on touch (`pointer: coarse`), nothing changes on screen: the `/ask` chips on phones (36px) get an invisible 44px hit area, sized from the centre; the rows are 6px apart, so neighbouring areas share 2px and each chip has 42px to itself. The homepage timeline stage tabs (31–34px) get an invisible 44px hit area. The footer Privacy link gets 44 × 44 from inline padding; at 768 its underline is 1px longer (rounding at that position), 390 and 1024 are pixel-identical. A tap anywhere in the `/ask` message box puts the cursor in the input. Checked with touch emulation at 320, 390, 768, 1024 and 844 × 390, both themes; mouse unchanged.
+
+**Deliberate, won't fix:** the homepage word reel loops with no pause control.
+
 **Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
 
 **Decided:** colour and contrast are deliberate and stay as they are: cream on Blaze ("Your turn.", 2086), the Light statement subtext on Afterglow, the 85% Winners text, neutral-500 small text in Light, 55% inactive chips and tabs, the Light wheel labels, cream on Ember and Inferno, and the Light hero "2026".
@@ -91,13 +95,8 @@ No blockers left. Both themes unless noted.
 
 | Severity | Page | Width | What's wrong | File | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
-| Should fix | Home | All | Word reel loops forever with no pause (WCAG 2.2.2) | `src/components/CategoryReel.jsx:86-115` | Pause/play button like the wheel's, or stop after 1–2 loops |
 | Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
 | Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
-| Should fix | `/ask` | < 768 | Suggestion chips 36px tall | `src/pages/Ask.css:468, 488` | 44px under `(pointer: coarse)` |
-| Should fix | `/ask` | All (touch) | Only the middle 20px of the 60px message pill takes a tap | `src/pages/Ask.css:374` | Stretch the input to the pill, or focus it on a form click |
-| Should fix | Home | 768, 1024 tablet, landscape | Timeline stage tabs 31–34px tall on touch | `src/pages/Home.css:906-911` | 44px `::before` hit area under `(pointer: coarse)` |
-| Should fix | All | Touch | Footer "Privacy" tap area 40×15 | `src/components/Footer.css:193` | 44px `::before`, or `inline-flex; min-height: 44px` |
 | Should fix | All but `/ask` | 200% zoom on a phone (195px) | Nav needs 253px: page scrolls sideways, Menu off-screen | `src/components/Nav.css:17, 22, 144` | Below ~260px hide the nav Submit or shrink the logo |
 | Should fix | All | 200% zoom on a phone | Footer link columns overlap ("COMPE/TITION") | `src/components/Footer.css:221` | `repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr))` |
 | Should fix | Privacy | 200% zoom on a phone | "PRIVACY." runs off the screen (52px display floor) | `src/pages/Privacy.css:17`, `src/styles/tokens.css:157` | Floor about 40px, or container units |

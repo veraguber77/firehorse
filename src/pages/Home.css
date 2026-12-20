@@ -929,6 +929,21 @@
   }
 }
 
+/* Touch: an invisible 44px hit area around each tab; the labels don't move. */
+@media (pointer: coarse) {
+  .home-timeline__tab {
+    position: relative;
+  }
+
+  .home-timeline__tab::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    translate: 0 -50%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-timeline__bar::after,
   .home-timeline__tab {

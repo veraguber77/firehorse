@@ -194,6 +194,16 @@
   margin-left: var(--spacing-12);
 }
 
+/* Touch: a 44px hit area around the small link. Vertical padding on an inline link doesn't move
+   the line, and the side padding is taken back by the margins, so it looks the same. */
+@media (pointer: coarse) {
+  .footer__privacy {
+    padding: 14.5px 2px;
+    margin-right: -2px;
+    margin-left: calc(var(--spacing-12) - 2px);
+  }
+}
+
 /* ---------- Tablet: the call to action on top, the link columns in a row ---------- */
 @media (width < 1024px) {
   .footer__main {

@@ -495,6 +495,22 @@
   }
 }
 
+/* Touch phones: the 36px chips get an invisible 44px hit area (the rows are 6px apart, so
+   neighbouring areas overlap by 2px). */
+@media (pointer: coarse) and (width < 768px) {
+  .ask-chip {
+    position: relative;
+  }
+
+  .ask-chip::before {
+    content: '';
+    position: absolute;
+    inset: 50% -3px auto;
+    height: 44px;
+    translate: 0 -50%;
+  }
+}
+
 /* Touch, wider than a phone: 44px chips */
 @media (pointer: coarse) and (width >= 768px) {
   .ask-chip {
