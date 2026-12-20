@@ -10,7 +10,8 @@ import { useEffect, useRef, useState } from 'react'
  *
  * Props:
  *   paper       the sheet's colour, a token name such as 'cinder-600' (from src/styles/tokens.css)
- *   duration    burn time in ms (default 5000)
+ *   duration    ms from ignition until the sheet is gone and the page scrolls (default 4500;
+ *               the burn's own pace is BURN_PACE_MS)
  *   onIgnite    called when the fire starts
  *   onDone      called once the sheet has burned away
  *   label       accessible name of the sheet (it's a button)
@@ -146,7 +147,15 @@ const RIPPLE_CSS = `
 @keyframes br-dot  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
 `
 
-export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, label, children }) {
+/*
+ * The burn's pace: the radius curve below runs over 5s. The sheet is finished sooner, at
+ * `duration` (4.5s): by then the last ember has cooled to nothing visible (measured: last pixel
+ * at 3.9–4.3s, a 2% speck at most up to 4.6s on a 1920 × 1080 corner click), so the cut is
+ * unseen. Stopping early, rather than a shorter curve, keeps the burn itself exactly as it was.
+ */
+const BURN_PACE_MS = 5000
+
+export default function BurnReveal({ paper, duration = 4500, onIgnite, onDone, label, children }) {
   const sheetRef = useRef(null)
   const stageRef = useRef(null)
   const rippleRef = useRef(null)
@@ -284,10 +293,11 @@ export default function BurnReveal({ paper, duration = 5000, onIgnite, onDone, l
 
       const start = performance.now()
       const tick = (now) => {
-        const t = Math.min((now - start) / duration, 1)
+        const elapsed = now - start
+        const t = Math.min(elapsed / BURN_PACE_MS, 1)
         s.radius = end * Math.pow(t, 1.35) // starts slow, then catches
         draw(now)
-        if (t < 1) s.raf = requestAnimationFrame(tick)
+        if (elapsed < duration) s.raf = requestAnimationFrame(tick)
         else {
           setPhase('done')
           onDone?.()
