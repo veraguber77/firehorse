@@ -166,6 +166,7 @@ CLS 0.000 everywhere on mobile. Mobile perf (target 90) and LCP (target 2.5s) **
 - JavaScript 317 KB (100 KB gzipped), mostly React and the router; the pages are a small part, so code splitting was left out.
 - Unreferenced files are all sources (gradient SVGs, logo PNGs): kept.
 - Baseline Lighthouse on the starting commit: not run.
+- Footer jumping when going back to Home: can't reproduce: CLS 0.0000 across 32 runs on Dec 20; seen once, possibly the browser or Vercel toolbar. Recheck on a phone after launch.
 
 ## Search and sharing
 
