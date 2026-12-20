@@ -87,6 +87,8 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 - `/ask`: when no answer comes (a network error, a timeout, or "Firehorse is resting"), the question goes back in the input, so one Enter or Send asks it again (`useChat.js` hands it back, `Ask.jsx` puts it in the input unless something new was typed while waiting). The error message looks the same. The rate-limit and 10-question replies are answers, so their question stays cleared; `api/chat.js` is unchanged. Tested with `/api/chat` mocked in the browser (no real calls): server error reply, failed and timed-out requests, the two limit replies, typing during the wait, Enter and the Send button, a chip on a phone (no keyboard forced open), both themes.
 
+- Categories wheel: labels are `max(4.25cqw, min(0.75rem, 5cqw))`. They grow towards 0.75rem on small wheels and with bigger text settings, but stop at 5cqw: past that, the two labels at the back of the tilted wheel run together ("ILLUSTRATIONMOTION" at 12px on a 174px wheel). Now 12px at 320 (was 11.6), 8.3px at 200% zoom on a 390 phone (was 7.0), 6.8px at 160 (was 5.8); with the text setting doubled, 13.6px at 320 and 16.6px at 390. No labels touch in any wheel position (at least 6.8px apart). On touch, the ALL hub has an invisible tap area of at least 44 × 44 on screen (58px tall before the 40° tilt): 45 × 45 at 195, 46 × 46 at 160. 390px and up look the same as before (screenshots at 390, 768, 1024 touch and 1280 match the previous commit, both themes).
+
 **Deliberate, won't fix:** the homepage word reel loops with no pause control.
 
 **Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
@@ -95,11 +97,10 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 ### Open items
 
-No blockers left. Both themes unless noted.
+No blockers left. Both themes unless noted. One item left.
 
 | Severity | Page | Width | What's wrong | File | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
-| Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
 | Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
 
 ### Won't fix

@@ -210,7 +210,11 @@
   white-space: nowrap;
   color: var(--wheel-off-label);
   font-family: var(--font-heading);
-  font-size: 4.25cqw; /* 8.5% of the radius (this layer is the wheel's width) */
+  /* 8.5% of the radius (this layer is the wheel's width). On small wheels (320px and narrower,
+     and 200% zoom on a phone) and with bigger text settings they grow towards 0.75rem, but no
+     further than 5cqw: past that the two labels at the back of the tilted wheel run together.
+     At 390px and up 4.25cqw is already larger, so nothing changes there. */
+  font-size: max(4.25cqw, min(0.75rem, 5cqw));
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -277,6 +281,21 @@
   cursor: pointer;
   pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Touch: an invisible tap area of at least 44 x 44px on screen. It tilts with the wheel
+   (rotateX 40deg, about 0.766 of its height shows), so it starts 58px tall. */
+@media (pointer: coarse) {
+  .turntable__hub::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 58px);
+    translate: -50% -50%;
+    border-radius: 50%;
+  }
 }
 
 .turntable__hub:focus {
