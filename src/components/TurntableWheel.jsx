@@ -204,7 +204,9 @@ export default function TurntableWheel({ selected, onSelect, pauseSlot = null })
     else if (event.key === 'End') next = count - 1
     if (next !== null) {
       event.preventDefault()
+      // The radio pattern: moving is choosing, so the new one reads as checked and keeps the Tab stop.
       radios.current[next]?.focus()
+      onSelect(categories[next].id)
     }
   }
 

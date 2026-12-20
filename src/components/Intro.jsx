@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import './Intro.css'
 
@@ -60,6 +60,19 @@ export default function Intro() {
     }
   }, [open])
 
+  // Burned away: screen readers and the keyboard start at the page's content, not <body>.
+  // Runs after the inert cleanup above, so #main can take focus.
+  const burned = useRef(false)
+  useEffect(() => {
+    if (open || !burned.current) return
+    const main = document.getElementById('main')
+    main?.focus({ preventScroll: true })
+    // The chat's <main> isn't focusable: there the page starts at its h1.
+    if (main && document.activeElement !== main) {
+      main.querySelector('h1[tabindex="-1"]')?.focus({ preventScroll: true })
+    }
+  }, [open])
+
   if (!open) return null
 
   function markSeen() {
@@ -77,7 +90,15 @@ export default function Intro() {
     <Suspense
       fallback={<div className="intro__waiting" style={{ background: `var(--color-${paper})` }} />}
     >
-      <BurnReveal paper={paper} label="Enter Firehorse" onIgnite={markSeen} onDone={() => setOpen(false)} />
+      <BurnReveal
+        paper={paper}
+        label="Enter Firehorse"
+        onIgnite={markSeen}
+        onDone={() => {
+          burned.current = true
+          setOpen(false)
+        }}
+      />
     </Suspense>,
     document.body,
   )

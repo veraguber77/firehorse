@@ -28,7 +28,7 @@ November 25, 2026. Production build of this branch (started from commit 1621a5b)
 | Timeline current step after a jump | Fixed (position based, shared with the FAQ). Tested at 390 and 1280 in Chrome, Firefox, WebKit |
 | Every control reachable by keyboard, no traps | Pass at 1280 |
 | Focus ring 3:1 on the colour bands | Fixed. Buttons were 1.0 to 2.5 on Inferno, Ember, Blaze, Afterglow; now in the band's ink. ALL's ring moved onto its disc |
-| Wheel: radio group, arrow keys, Home/End, Enter/Space, live readout | Pass (arrows move focus, Enter or Space selects) |
+| Wheel: radio group, arrow keys, Home/End, Enter/Space, live readout | Pass (Dec 20: arrows choose, as the radio pattern expects; Enter or Space also select) |
 | Drawer: focus, Esc, return of focus, name | Pass |
 | Home FAQ teaser (Nov 29): tablist, arrows Up/Down (and Home/End) move focus, Enter or Space selects, answer card live | Pass in Chrome: 1280, 1024, 768, 390, both themes, all five questions; card height never changes; on phones a tap scrolls the card into view |
 | Reduced motion | Pass by reading the CSS and JS: every transition has a rule for it |
@@ -78,6 +78,10 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 - `/ask`: Esc with text in the input clears it and stays; with the input empty it leaves as before.
 - `/ask`: focus goes to the h1 (`tabIndex={-1}`, no ring) on arrival, from an in-site link or a direct visit.
 - `/ask`: the scrolling conversation (a Tab stop in Chrome when it overflows) shows the site focus ring, inset 2px; none on a mouse click.
+- Fire intro: when the sheet has burned away, focus moves to `#main` (on `/ask`, to its h1), so screen readers start at the page and the next Tab reaches the page's first link. Checked by keyboard on `/`, `/privacy` and `/ask`, both themes. Nothing else about the intro changed.
+- Categories wheel: arrow keys, Home and End now choose the category (the radio pattern), so it reads as checked and Tab returns to it. The 0.7s spin takes over on each press, so fast presses don't pile up; reduced motion snaps. Space and Enter still work.
+
+**Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
 
 **Decided:** colour and contrast are deliberate and stay as they are: cream on Blaze ("Your turn.", 2086), the Light statement subtext on Afterglow, the 85% Winners text, neutral-500 small text in Light, 55% inactive chips and tabs, the Light wheel labels, cream on Ember and Inferno, and the Light hero "2026".
 
@@ -87,9 +91,7 @@ No blockers left. Both themes unless noted.
 
 | Severity | Page | Width | What's wrong | File | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
-| Should fix | Fire intro (first visit, `?intro`) | All | No visible hint or focus ring on the sheet; Esc doesn't skip; Tab leaves it for `<body>`; after the burn focus is on `<body>` | `src/components/BurnReveal.jsx:344-355`, `src/components/Intro.jsx:667` | Visible "Click or press Enter" as `children`; Esc calls `onDone`; focus `#main` when done |
 | Should fix | Home | All | Word reel loops forever with no pause (WCAG 2.2.2) | `src/components/CategoryReel.jsx:86-115` | Pause/play button like the wheel's, or stop after 1–2 loops |
-| Should fix | Categories | All | Wheel radios: arrows move focus but don't select; Tab returns to the old choice | `src/components/TurntableWheel.jsx:196-209, 351` | `onSelect` on arrow, or listbox/toolbar semantics |
 | Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
 | Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
 | Should fix | `/ask` | < 768 | Suggestion chips 36px tall | `src/pages/Ask.css:468, 488` | 44px under `(pointer: coarse)` |
