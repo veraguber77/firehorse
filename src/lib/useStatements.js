@@ -38,7 +38,7 @@ export function useStatements(rootRef) {
         const split = SplitText.create(texts, {
           type: 'lines',
           autoSplit: true,
-          aria: 'auto',
+          aria: 'none', // StatementText hides the visible text and adds a plain copy for screen readers
           onSplit: (self) => {
             if (!revealed) gsap.set(self.lines, { opacity: 0, y: 24 })
           },

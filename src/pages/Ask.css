@@ -139,7 +139,18 @@
   padding-block: var(--spacing-40) var(--spacing-24);
 }
 
-.ask-main:focus {
+/* Chrome makes the scrolling conversation a Tab stop: show the ring for keyboard focus,
+   drawn inside so the page edges don't clip it. */
+.ask-main:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ask-main:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Focused on arrival for screen readers only: a heading isn't a control, so no ring. */
+.ask-main h1:focus {
   outline: none;
 }
 

@@ -6,6 +6,7 @@ import Button from '../components/Button.jsx'
 import ArrowIcon from '../components/ArrowIcon.jsx'
 import Gradient from '../components/Gradient.jsx'
 import CategoryReel from '../components/CategoryReel.jsx'
+import StatementText from '../components/StatementText.jsx'
 import TimelineCards from '../components/TimelineCards.jsx'
 import { categories, categoryList, categoryVars } from '../categories.js'
 import { getCurrentStage, getStage, stages as milestones } from '../timeline.js'
@@ -138,7 +139,7 @@ export default function Home() {
           rotate={-114.46}
           inset={NARROW_INSET}
         />
-        <p className="home-beat__text" data-statement-text>This year, Firehorse invites designers to respond.</p>
+        <StatementText className="home-beat__text">This year, Firehorse invites designers to respond.</StatementText>
       </section>
 
       {/* About — once every sixty years */}
@@ -184,8 +185,8 @@ export default function Home() {
           rotate={37.36}
           inset={WIDE_INSET}
         />
-        <p className="home-beat__text" data-statement-text>Stay in control of the horse while riding into the fire.</p>
-        <p className="home-beat__subtext" data-statement-text>AI is powerful and fast. You decide where it goes.</p>
+        <StatementText className="home-beat__text">Stay in control of the horse while riding into the fire.</StatementText>
+        <StatementText className="home-beat__subtext">AI is powerful and fast. You decide where it goes.</StatementText>
       </section>
 
       {/* Category reel */}
@@ -264,7 +265,7 @@ export default function Home() {
           rotate={-139.63}
           inset={WIDE_INSET}
         />
-        <p className="home-beat__text" data-statement-text>Your turn.</p>
+        <StatementText className="home-beat__text">Your turn.</StatementText>
       </section>
 
       {/* Timeline teaser: swipeable cards on phones */}
@@ -282,7 +283,7 @@ export default function Home() {
           rotate={-29.26}
           inset={NARROW_INSET}
         />
-        <p className="home-beat__text" data-statement-text>Let your flame run wild.</p>
+        <StatementText className="home-beat__text">Let your flame run wild.</StatementText>
       </section>
 
       <FaqTeaser />

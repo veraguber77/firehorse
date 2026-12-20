@@ -69,6 +69,49 @@ Measured on rendered pixels at 1280 and 390. Body text needs 4.5, large text 3. 
 | `/ask` "Firehorse" label above its bubbles, 12px | Light | Fixed (Dec 1): Inferno 700, 4.58 (Dark uses Kindling 100) | — |
 | `/ask` typing dots, Inferno on Kindling 600 (there's also screen-reader text) | Light | 2.66, accepted (Dec 1): kept Inferno 600 on request (Dark, Ember on Cinder 500, is 5.20) | — |
 
+## Accessibility and responsiveness scan (Dec 20)
+
+Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/ask`, Privacy, 404) in Dark and Light: WCAG 2.1 AA (axe, keyboard, screen reader tree, reduced motion), widths 320 to 1440 plus phone landscape and 200% zoom on a phone, and the interactive pieces by mouse, keyboard, touch and screen reader. Set `firehorse-intro-seen=1` in localStorage before testing, or the intro makes the page inert and axe reports nothing.
+
+**Fixed (Dec 20)**
+- The gradient statements (Home, Timeline closing) were silent to screen readers: SplitText put a label on the `<p>` and hid every line. Now `src/components/StatementText.jsx` renders the animated sentence `aria-hidden` plus one visually hidden copy; SplitText uses `aria: 'none'`. Each sentence is read once; no pixel change and the same animation, both themes.
+- `/ask`: Esc with text in the input clears it and stays; with the input empty it leaves as before.
+- `/ask`: focus goes to the h1 (`tabIndex={-1}`, no ring) on arrival, from an in-site link or a direct visit.
+- `/ask`: the scrolling conversation (a Tab stop in Chrome when it overflows) shows the site focus ring, inset 2px; none on a mouse click.
+
+**Decided:** colour and contrast are deliberate and stay as they are: cream on Blaze ("Your turn.", 2086), the Light statement subtext on Afterglow, the 85% Winners text, neutral-500 small text in Light, 55% inactive chips and tabs, the Light wheel labels, cream on Ember and Inferno, and the Light hero "2026".
+
+### Open items
+
+No blockers left. Both themes unless noted.
+
+| Severity | Page | Width | What's wrong | File | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| Should fix | Fire intro (first visit, `?intro`) | All | No visible hint or focus ring on the sheet; Esc doesn't skip; Tab leaves it for `<body>`; after the burn focus is on `<body>` | `src/components/BurnReveal.jsx:344-355`, `src/components/Intro.jsx:667` | Visible "Click or press Enter" as `children`; Esc calls `onDone`; focus `#main` when done |
+| Should fix | Home | All | Word reel loops forever with no pause (WCAG 2.2.2) | `src/components/CategoryReel.jsx:86-115` | Pause/play button like the wheel's, or stop after 1–2 loops |
+| Should fix | Categories | All | Wheel radios: arrows move focus but don't select; Tab returns to the old choice | `src/components/TurntableWheel.jsx:196-209, 351` | `onSelect` on arrow, or listbox/toolbar semantics |
+| Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
+| Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
+| Should fix | `/ask` | < 768 | Suggestion chips 36px tall | `src/pages/Ask.css:468, 488` | 44px under `(pointer: coarse)` |
+| Should fix | `/ask` | All (touch) | Only the middle 20px of the 60px message pill takes a tap | `src/pages/Ask.css:374` | Stretch the input to the pill, or focus it on a form click |
+| Should fix | Home | 768, 1024 tablet, landscape | Timeline stage tabs 31–34px tall on touch | `src/pages/Home.css:906-911` | 44px `::before` hit area under `(pointer: coarse)` |
+| Should fix | All | Touch | Footer "Privacy" tap area 40×15 | `src/components/Footer.css:193` | 44px `::before`, or `inline-flex; min-height: 44px` |
+| Should fix | All but `/ask` | 200% zoom on a phone (195px) | Nav needs 253px: page scrolls sideways, Menu off-screen | `src/components/Nav.css:17, 22, 144` | Below ~260px hide the nav Submit or shrink the logo |
+| Should fix | All | 200% zoom on a phone | Footer link columns overlap ("COMPE/TITION") | `src/components/Footer.css:221` | `repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr))` |
+| Should fix | Privacy | 200% zoom on a phone | "PRIVACY." runs off the screen (52px display floor) | `src/pages/Privacy.css:17`, `src/styles/tokens.css:157` | Floor about 40px, or container units |
+| Nice to have | `/ask` | All | Input, Send and disclaimer outside any landmark | `src/pages/Ask.jsx` (`.ask-composer`) | Move into `<main>` or a labelled region |
+| Nice to have | Home | < 768 | Swipe-card list: unnamed Tab stop in Chrome, not focusable in Safari | `src/components/TimelineCards.jsx:73` | `tabIndex={0}` + `aria-label="Timeline stages"` |
+| Nice to have | Home | ≥ 768 | Pinned timeline announces every stage while scrolling past | `src/pages/Home.jsx:526-528` | Announce only when a tab is picked |
+| Nice to have | `/ask` | Phones | A tapped chip disappears and focus drops to `<body>` | `src/pages/Ask.jsx` (`ask`, chips) | Focus the log or h1 with `preventScroll` |
+| Nice to have | `/ask` | All | After an error the question is gone | `src/lib/useChat.js:91-97` | Retry button, or restore the text |
+| Nice to have | All | ≥ 1024 | Desktop Settings button has no `aria-controls` | `src/components/Nav.jsx:524-531` | `aria-controls="site-drawer"` |
+| Nice to have | Home | All | "OPEN CATEGORIES" typed in capitals | `src/pages/Home.jsx` (Open categories overline) | Sentence case + CSS uppercase |
+| Nice to have | Home | 320 | With user text spacing applied after load, the reel cuts "Motion/Animation" | `src/components/CategoryReel.jsx:59-72` | Also observe the text element |
+| Nice to have | FAQ, Timeline | 1024 touch | Chip hit areas 41–43px tall, "AI" 32px wide | `src/components/SectionNav.css:48-57` | `inset: -10px -6px` |
+| Nice to have | Privacy, `/ask` | Touch | Small inline links (email, disclaimer Privacy); exempt as running text | Privacy page, `/ask` disclaimer | Optional `padding-block: 12px` + negative margin on touch |
+
+Passed: titles, one h1 and heading order, landmarks, skip link, focus and title on page change, keyboard reach with no traps, drawer as a modal with focus return, theme saved, reduced motion (intro, reel, reveals, wheel), no sideways scroll from 320 to 1920 or in landscape, reflow at 320, 1440 cap at 1920.
+
 ## Ask Firehorse (`/ask`), Dec 1
 
 New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:1863 / 477:1893, dark 477:1937 / 477:1967). All the chat logic is in `src/lib/useChat.js`; answers come from Claude through `api/chat.js` (see "Ask Firehorse: Claude wiring" below).
@@ -76,11 +119,11 @@ New page from Figma "Ask Firehorse — Welcome" / "— Conversation" (light 477:
 | Check | Result |
 | --- | --- |
 | Entry points: home FAQ card "Ask Firehorse", `/faq` header and "Still have a question?" "Start a chat" | Pass: all go to `/ask` (Link state remembers the page) |
-| X and Esc: back to the page the user came from, at the same scroll spot; direct visit goes to `/faq` | Pass at 1280 and 390, also after a refresh of `/ask` |
+| X and Esc: back to the page the user came from, at the same scroll spot; direct visit goes to `/faq`. Esc with text in the input clears it first (Dec 20) | Pass at 1280 and 390, also after a refresh of `/ask` |
 | Back button returns to where the page was scrolled (all pages now, kept for the tab) | Fixed (added for the chat's X; also covers Firefox, which didn't restore it) |
 | Focus mode: no nav, footer or Settings; theme from the saved setting | Pass |
 | Not in the nav; own title and description in `src/pageMeta.js` (new copy, please check) | Pass |
-| h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, no focus on load (on request: no ring or phone keyboard until the user taps the input), X "Close chat", chips and buttons on the site focus ring | Pass |
+| h1 "Ask Firehorse." (visually hidden once chatting), message list `role="log"` + `aria-live="polite"`, input labelled, focus on the h1 on arrival (Dec 20; no ring, no phone keyboard), the scrolling conversation shows the focus ring when Tab reaches it (Dec 20), X "Close chat", chips and buttons on the site focus ring | Pass |
 | Chips hover to an Inferno fill with a Cinder label (5.89), both themes. A tapped chip doesn't move focus to the input (no phone keyboard); from the keyboard it does | Pass |
 | Enter or a chip sends; empty or spaces-only can't be sent; 500 character limit with a counter from 400 | Pass |
 | Typing indicator until Claude answers (about 1s), then the reply; links like `/faq` work; asked chips disappear | Pass (Dec 6, local) |

@@ -1,6 +1,7 @@
 import Button from '../components/Button.jsx'
 import Gradient from '../components/Gradient.jsx'
 import SectionNav from '../components/SectionNav.jsx'
+import StatementText from '../components/StatementText.jsx'
 import { useRef } from 'react'
 import { useCurrentSection } from '../lib/useCurrentSection.js'
 import { useReveal } from '../lib/useReveal.js'
@@ -142,7 +143,7 @@ export default function Timeline() {
           rotate={-29.26}
           inset={[6.86, 5.74, 7.21, 5.69]}
         />
-        <p className="timeline-closing__title" data-statement-text>Let your flame run wild.</p>
+        <StatementText className="timeline-closing__title">Let your flame run wild.</StatementText>
         <p className="timeline-closing__text" data-reveal>Submissions close {deadline.date}.</p>
       </section>
     </div>

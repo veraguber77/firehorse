@@ -129,6 +129,7 @@ export default function Ask() {
   const pageRef = useRef(null)
   const scrollRef = useRef(null)
   const inputRef = useRef(null)
+  const titleRef = useRef(null)
   const firstScroll = useRef(true)
 
   const started = messages.length > 0
@@ -164,17 +165,24 @@ export default function Ask() {
     else navigate(from ?? '/faq')
   }
 
-  const closeRef = useRef(close)
+  // Esc first clears a half-typed question; only with the input empty does it leave the chat.
+  const escapeRef = useRef(close)
   useLayoutEffect(() => {
-    closeRef.current = close
+    escapeRef.current = () => (draft.length > 0 ? setDraft('') : close())
   })
 
   useEffect(() => {
     function onKeyDown(event) {
-      if (event.key === 'Escape' && !event.defaultPrevented) closeRef.current()
+      if (event.key === 'Escape' && !event.defaultPrevented && !event.isComposing) escapeRef.current()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  // On arrival, keyboard and screen reader users start at the page's title (App leaves focus to
+  // focus pages). The heading draws no ring, and the phone keyboard stays closed.
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true })
   }, [])
 
   // Phones: fit the page to the part of the screen the on-screen keyboard leaves, so the
@@ -260,7 +268,7 @@ export default function Ask() {
 
       <main ref={scrollRef} className="ask-main" id="main">
         <div className="ask-column">
-          <h1 className={started ? 'visually-hidden' : 'ask-title'}>
+          <h1 ref={titleRef} className={started ? 'visually-hidden' : 'ask-title'} tabIndex={-1}>
             Ask <span className="ask-title__accent">Firehorse.</span>
           </h1>
 
