@@ -103,19 +103,31 @@
   color: var(--text-primary); /* black in Light, white in Dark */
 }
 
-/* 48 × 48, 8px radius: Kindling 100 / Cinder 500 with the Ember-rise hover. */
-.ask-header__close.btn {
+/* Ghost icon button: no fill or border at rest, a light surface on hover, none while pressed.
+   Focus uses the site's ring (index.css). */
+.ask-header__close {
   justify-self: end;
-  width: 48px;
-  min-height: 48px;
-  height: 48px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ask-ink);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--ease-standard);
 }
 
-[data-theme='dark'] .ask-header__close.btn {
-  --btn-fill: var(--color-cinder-500);
-  --btn-label: var(--color-kindling-100);
-  --btn-glow: var(--color-afterglow-600);
+@media (hover: hover) {
+  .ask-header__close:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.ask-header__close:active {
+  background: transparent;
 }
 
 /* ---------- Messages (the part that scrolls) ---------- */
@@ -421,12 +433,24 @@
   border-radius: 50%;
 }
 
-/* Firehorse/Caption-Label, centred under the input */
+/* Quieter than the conversation: 13px in the secondary text colour (AA in both themes). */
 .ask-disclaimer {
-  margin-top: 10px;
-  font-size: var(--fs-caption);
-  line-height: 15px;
+  margin-top: var(--spacing-16);
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
   text-align: center;
+  text-wrap: balance;
+}
+
+.ask-disclaimer a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  transition: color var(--motion-fast) var(--ease-standard);
+}
+
+.ask-disclaimer a:hover {
+  color: var(--ask-ink);
 }
 
 /* ---------- Phones ---------- */

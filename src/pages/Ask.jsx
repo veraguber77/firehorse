@@ -102,9 +102,10 @@ function Chips({ questions, disabled, onAsk, className }) {
 }
 
 // Icons drawn at the Figma buttons' own size (48 and 44), so the paths are Figma's exactly.
+// The close button is 44px now: the viewBox crops 2px off each side, so the X keeps its size.
 function CloseIcon() {
   return (
-    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+    <svg width="44" height="44" viewBox="2 2 44 44" fill="none" aria-hidden="true" focusable="false">
       <path d="M18 18L30 30M30 18L18 30" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -252,9 +253,9 @@ export default function Ask() {
         <p className="ask-header__overline" aria-hidden="true">
           Ask Firehorse
         </p>
-        <Button color="cream" className="ask-header__close" aria-label="Close chat" onClick={close}>
+        <button type="button" className="ask-header__close" aria-label="Close chat" onClick={close}>
           <CloseIcon />
-        </Button>
+        </button>
       </header>
 
       <main ref={scrollRef} className="ask-main" id="main">
