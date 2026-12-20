@@ -61,8 +61,10 @@ const message = (role, text) => ({ id: String(nextId++), role, text })
  *   const { messages, pending, sendMessage } = useChat()
  * - `messages`: [{ id, role: 'user' | 'assistant', text }]
  * - `pending`: true while Firehorse is "typing"
- * - `sendMessage(text)`: trims and caps the text; returns false if there was nothing to send
- *   or a reply is still on its way.
+ * - `sendMessage(text, onFailed)`: trims and caps the text; returns false if there was nothing
+ *   to send or a reply is still on its way. If no answer comes (an error, a timeout, or the
+ *   server's ERROR_REPLY), `onFailed(text)` gets the question back so it can be sent again.
+ *   The limit replies (rate, turns) are answers, so they don't call it.
  */
 export function useChat() {
   const [messages, setMessages] = useState(load)
@@ -79,7 +81,7 @@ export function useChat() {
     }
   }, [messages])
 
-  const sendMessage = useCallback((raw) => {
+  const sendMessage = useCallback((raw, onFailed) => {
     const text = String(raw ?? '').trim().slice(0, MAX_LENGTH)
     if (!text || pendingRef.current) return false
 
@@ -94,6 +96,7 @@ export function useChat() {
         setMessages((current) => [...current, message('assistant', reply)])
         pendingRef.current = false
         setPending(false)
+        if (reply === ERROR_REPLY) onFailed?.(text)
       })
     return true
   }, [])

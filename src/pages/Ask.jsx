@@ -240,7 +240,10 @@ export default function Ask() {
   // From a chip, focus moves to the input only for keyboard users (the chip disappears);
   // a tap shouldn't bring up the on-screen keyboard.
   function ask(text, focusInput = true) {
-    if (sendMessage(text)) {
+    // No answer came: the question goes back in the input (unless something new was typed
+    // meanwhile), so Enter or Send asks it again.
+    const restore = (question) => setDraft((current) => (current ? current : question))
+    if (sendMessage(text, restore)) {
       setDraft('')
       if (focusInput) inputRef.current?.focus({ preventScroll: true })
     }

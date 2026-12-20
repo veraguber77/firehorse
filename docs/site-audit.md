@@ -85,6 +85,8 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 - 200% zoom on a phone (rules only at 260px wide and below, so phones at normal zoom, 320px and up, are unchanged: screenshots at 320, 390, 768 and 1280 match the commit before, both themes): the nav drops its Submit button and the Menu button stays on screen (below about 173px the logo also shrinks, keeping its shape). The menu has no Submit link of its own; its Categories link goes to the same page, and the footer has Submit. The footer link columns become one column, so nothing overlaps or breaks mid-word. "PRIVACY." shrinks to fit between the gutters. Checked at 160, 180, 195 and 260 (2× screen) on every page, both themes: no sideways scroll, the menu opens.
 
+- `/ask`: when no answer comes (a network error, a timeout, or "Firehorse is resting"), the question goes back in the input, so one Enter or Send asks it again (`useChat.js` hands it back, `Ask.jsx` puts it in the input unless something new was typed while waiting). The error message looks the same. The rate-limit and 10-question replies are answers, so their question stays cleared; `api/chat.js` is unchanged. Tested with `/api/chat` mocked in the browser (no real calls): server error reply, failed and timed-out requests, the two limit replies, typing during the wait, Enter and the Send button, a chip on a phone (no keyboard forced open), both themes.
+
 **Deliberate, won't fix:** the homepage word reel loops with no pause control.
 
 **Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
@@ -99,7 +101,6 @@ No blockers left. Both themes unless noted.
 | --- | --- | --- | --- | --- | --- |
 | Should fix | Categories | 320, 200% zoom | Wheel labels sized in `cqw` don't grow with text zoom; ALL hub 55×42 (33×25 at 200%) | `src/components/TurntableWheel.css:213, 264` | `max(4.25cqw, 0.75rem)`; hub `min-width: 44px` or hit area |
 | Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
-| Nice to have | `/ask` | All | After an error the question is gone | `src/lib/useChat.js:91-97` | Retry button, or restore the text |
 
 ### Won't fix
 
