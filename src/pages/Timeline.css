@@ -248,6 +248,28 @@
     --frame-x: calc(520px - 50vw);
     --frame-y: calc(50% - 266px); /* from the bottom, like the horse */
   }
+
+  /* Light: lower and further right, so the glow is behind the whole face (white on the cream
+     page). Sized and placed from the horse, so it stays there on every phone. */
+  [data-theme='light'] .timeline-intro .gradient {
+    --below-horse: 219px; /* title and lede, up to the horse's bottom edge */
+    --frame-x: calc(var(--gutter) + 2.245 * var(--horse-size) - 50vw);
+    --frame-y: calc(50% - var(--below-horse) + 0.1 * var(--horse-size));
+  }
+
+  [data-theme='light'] .timeline-intro .gradient__frame {
+    width: calc(3.7 * var(--horse-size));
+  }
+
+  /* The title takes two lines here. */
+  @media (width < 340px) {
+    [data-theme='light'] .timeline-intro .gradient {
+      --below-horse: 283px;
+
+      -webkit-mask-image: linear-gradient(to top, transparent 249px, #000 319px);
+      mask-image: linear-gradient(to top, transparent 249px, #000 319px);
+    }
+  }
 }
 
 /* ---------- Stage bands: one screen tall (800px frames in Figma) ---------- */
