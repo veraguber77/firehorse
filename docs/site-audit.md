@@ -89,6 +89,8 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 - Categories wheel: labels are `max(4.25cqw, min(0.75rem, 5cqw))`. They grow towards 0.75rem on small wheels and with bigger text settings, but stop at 5cqw: past that, the two labels at the back of the tilted wheel run together ("ILLUSTRATIONMOTION" at 12px on a 174px wheel). Now 12px at 320 (was 11.6), 8.3px at 200% zoom on a 390 phone (was 7.0), 6.8px at 160 (was 5.8); with the text setting doubled, 13.6px at 320 and 16.6px at 390. No labels touch in any wheel position (at least 6.8px apart). On touch, the ALL hub has an invisible tap area of at least 44 × 44 on screen (58px tall before the 40° tilt): 45 × 45 at 195, 46 × 46 at 160. 390px and up look the same as before (screenshots at 390, 768, 1024 touch and 1280 match the previous commit, both themes).
 
+- Homepage timeline in phone landscape (row 15): fixed. The section (524px) is taller than the screen, so it didn't pin, and the stages advanced while their text was still coming in; "Submissions open" was gone before it was fully on screen. Below 1024px wide, when the text and tabs fit but the whole section doesn't, it now pins with those two centred (`TimelineTeaser` in `Home.jsx`). Checked in Chrome at 844 × 390, 844 × 340 and 932 × 430: all four stages show, both scroll directions. 768, 1024 and 1280 scroll as before. Not tested in Safari or on a real phone. At 1024 and wider, windows too short for the section still don't pin.
+
 **Deliberate, won't fix:** the homepage word reel loops with no pause control.
 
 **Deliberate, won't fix:** the fire intro shows no visible hint (the pulsing pointer is the hint), has no focus ring on the sheet, and Esc doesn't skip it; how it looks, starts and plays stays as it is.
@@ -97,11 +99,7 @@ Three checks on the dev server, every page (Home, Categories, Timeline, FAQ, `/a
 
 ### Open items
 
-No blockers left. Both themes unless noted. One item left.
-
-| Severity | Page | Width | What's wrong | File | Suggested fix |
-| --- | --- | --- | --- | --- | --- |
-| Should fix | Home | 844×390 landscape, tablets where the section is taller than the screen | Timeline stages advance while their text is off-screen; "Submissions open" never shows by scrolling | `src/pages/Home.jsx:359` | In flow mode trigger on the stack (`top top` → `bottom bottom`), or don't scroll-drive |
+None left.
 
 ### Won't fix
 

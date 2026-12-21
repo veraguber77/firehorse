@@ -351,13 +351,27 @@ function TimelineTeaser() {
       const { wide, motion } = context.conditions
       if (!motion) return
       track.dataset.scroll = 'pin'
-      const pinned = wide && section.offsetHeight <= window.innerHeight
+      let pinned = wide && section.offsetHeight <= window.innerHeight
+      // Phones in landscape: the section is taller than the screen, but its text and tabs fit.
+      // Pin it higher up, with those two centred on the screen (and no gap below the section).
+      let above = 0 // how much of the section's top is off-screen while pinned
+      if (wide && !pinned && window.matchMedia('(width < 1024px)').matches) {
+        const box = section.getBoundingClientRect()
+        const top = stackRef.current.getBoundingClientRect().top - box.top
+        const height = tabRefs.current[0].getBoundingClientRect().bottom - box.top - top
+        const spare = window.innerHeight - height
+        if (spare >= 0) {
+          pinned = true
+          above = Math.round(Math.min(top - spare / 2, box.height - window.innerHeight))
+          section.style.top = `${-above}px`
+        }
+      }
       if (!pinned) track.dataset.scroll = 'flow'
       const stageAt = (progress) =>
         pinned ? Math.round(progress * steps) : Math.min(steps, Math.floor(progress * milestones.length))
       const trigger = ScrollTrigger.create({
         trigger: pinned ? track : section,
-        start: pinned ? 'top top' : 'top 70%',
+        start: pinned ? `top+=${above} top` : 'top 70%',
         end: pinned ? () => `+=${runway.offsetHeight}` : 'top top',
         snap: pinned && {
           snapTo: 1 / steps,
@@ -375,6 +389,7 @@ function TimelineTeaser() {
       follow(stageAt(trigger.progress), true)
       return () => {
         scroll.current = null
+        section.style.top = ''
         delete track.dataset.scroll
       }
     })
