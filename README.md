@@ -77,7 +77,7 @@ src/
   lib/chatConfig.js        Question length, turns, rate limits and fixed replies
   styles/tokens.css        Colors, type, spacing and motion tokens
   categories.js            The five categories and their briefs
-  timeline.js              Competition dates (the single source for every date)
+  timeline.js              Competition dates (the main source for dates)
   faq.js                   FAQ questions and answers
   pageMeta.js              Page titles, descriptions and sharing tags
   routes.js                The list of pages
