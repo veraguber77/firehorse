@@ -5,7 +5,7 @@ A fictional design competition for the 2026 Year of the Fire Horse, a Chinese zo
 > "Stay in control of the horse while riding into the fire."
 
 **Live site:** [firehorse-tan.vercel.app](https://firehorse-tan.vercel.app)
-**Case study:** [link to the case study]
+**Case study:** [veraguber.com/firehorse-case-study](https://www.veraguber.com/firehorse-case-study)
 
 Firehorse is a self-initiated portfolio project. The brand, UX/UI and front end were designed and built by one designer, working with AI tools throughout.
 
